@@ -321,6 +321,13 @@
    "cemetery",
    "substation",
    "roundabout"
+  ],
+  "2026-12-05": [
+   "track",
+   "pool",
+   "cemetery",
+   "golf",
+   "marina"
   ]
  },
  "used": {
@@ -609,6 +616,11 @@
    "date": "2026-11-23",
    "key": null
   },
+  "way/1085680541": {
+   "cat": "golf",
+   "date": "2026-12-05",
+   "key": null
+  },
   "way/1088042257": {
    "cat": "tennis",
    "date": "2026-10-27",
@@ -648,6 +660,11 @@
    "cat": "field",
    "date": "2026-10-21",
    "key": null
+  },
+  "way/1121009493": {
+   "cat": "pool",
+   "date": "2026-12-05",
+   "key": "pool:wavepool"
   },
   "way/1137499006": {
    "cat": "bridge",
@@ -789,6 +806,11 @@
    "date": "2026-10-27",
    "key": null
   },
+  "way/1251799396": {
+   "cat": "track",
+   "date": "2026-12-05",
+   "key": null
+  },
   "way/1251799399": {
    "cat": "track",
    "date": "2026-11-16",
@@ -908,6 +930,11 @@
    "cat": "wastewater",
    "date": "2026-10-23",
    "key": null
+  },
+  "way/1412764249": {
+   "cat": "cemetery",
+   "date": "2026-12-05",
+   "key": "cemetery:handsboro cemetery"
   },
   "way/1413086631": {
    "cat": "cemetery",
@@ -1373,6 +1400,11 @@
    "cat": "pier",
    "date": "2026-11-26",
    "key": "pier:causeway park long pier"
+  },
+  "way/619372818": {
+   "cat": "marina",
+   "date": "2026-12-05",
+   "key": "marina:caribe marina"
   },
   "way/622919502": {
    "cat": "baseball",
