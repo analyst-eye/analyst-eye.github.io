@@ -424,6 +424,9 @@ def bad_shapes(bad):
         elif b["type"] == "relation":
             for m in b.get("members", []):
                 if m.get("geometry"): rings.append([(p["lat"], p["lon"]) for p in m["geometry"]])
+        if not rings and not pts and b.get("bounds"):   # relations come back tags-only (no members): use their bounds box
+            bd = b["bounds"]; s_, w_, n_, e_ = bd["minlat"], bd["minlon"], bd["maxlat"], bd["maxlon"]
+            rings.append([(s_, w_), (s_, e_), (n_, e_), (n_, w_), (s_, w_)])
         out.append((name, rings, pts))
     for bx in BL["bboxes"]:
         s, w, n, e = bx["bbox"]
@@ -464,6 +467,8 @@ def plant_shapes(data):
         elif b["type"] == "relation":
             for m in b.get("members", []):
                 if m.get("geometry"): rings.append([(p["lat"], p["lon"]) for p in m["geometry"]])
+        if not rings and not pts and b.get("bounds"):   # tags-only relation: fall back to its bounds box
+            bd = b["bounds"]; rings.append([(bd["minlat"], bd["minlon"]), (bd["minlat"], bd["maxlon"]), (bd["maxlat"], bd["maxlon"]), (bd["maxlat"], bd["minlon"]), (bd["minlat"], bd["minlon"])])
         if rings or pts: out.append((name, rings, pts))
     return out
 

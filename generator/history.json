@@ -282,7 +282,7 @@
   ],
   "2026-11-29": [
    "runway",
-   "baseball",
+   "tennis",
    "cemetery",
    "water_tower",
    "slipway"
@@ -1016,6 +1016,11 @@
    "date": "2026-11-03",
    "key": null
   },
+  "way/1473733177": {
+   "cat": "tennis",
+   "date": "2026-11-29",
+   "key": null
+  },
   "way/1473932445": {
    "cat": "tennis",
    "date": "2026-10-29",
@@ -1074,6 +1079,11 @@
   "way/1547304817": {
    "cat": "slipway",
    "date": "2026-12-01",
+   "key": null
+  },
+  "way/1548006865": {
+   "cat": "slipway",
+   "date": "2026-11-29",
    "key": null
   },
   "way/1551336384": {
@@ -1139,6 +1149,11 @@
   "way/251370422": {
    "cat": "lighthouse",
    "date": "2026-10-31",
+   "key": null
+  },
+  "way/25494298": {
+   "cat": "runway",
+   "date": "2026-11-29",
    "key": null
   },
   "way/25529460": {
@@ -1336,6 +1351,11 @@
    "date": "2026-10-30",
    "key": "marina:bay st louis municipal harbor"
   },
+  "way/478785839": {
+   "cat": "slipway",
+   "date": "2026-11-29",
+   "key": null
+  },
   "way/479760450": {
    "cat": "pier",
    "date": "2026-11-15",
@@ -1504,6 +1524,11 @@
   "way/689253076": {
    "cat": "field",
    "date": "2026-11-15",
+   "key": null
+  },
+  "way/689405687": {
+   "cat": "baseball",
+   "date": "2026-11-29",
    "key": null
   },
   "way/697889252": {

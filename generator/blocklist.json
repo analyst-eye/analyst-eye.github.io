@@ -46,7 +46,15 @@
   "way/1174078887",
   "way/1174352791",
   "relation/20726495",
-  "way/327443126"
+  "way/327443126",
+  "way/27713749",
+  "way/27713750",
+  "way/27713763",
+  "way/1372413736",
+  "way/352859857",
+  "node/9816323110",
+  "way/689405687",
+  "way/1548006865"
  ],
  "bboxes": [
   {
@@ -191,6 +199,15 @@
     -89.954,
     29.876,
     -89.936
+   ]
+  },
+  {
+   "name": "NOLF Silverhill (KNQB, Navy outlying field; OSM relation 19291116 was missed because tags-only relations had no geometry)",
+   "bbox": [
+    30.545,
+    -87.827,
+    30.577,
+    -87.79
    ]
   }
  ]
