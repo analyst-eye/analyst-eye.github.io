@@ -328,6 +328,13 @@
    "cemetery",
    "golf",
    "marina"
+  ],
+  "2026-12-06": [
+   "stadium",
+   "pier",
+   "cemetery",
+   "storage_tank",
+   "slipway"
   ]
  },
  "used": {
@@ -736,6 +743,11 @@
    "date": "2026-10-20",
    "key": null
   },
+  "way/1173595007": {
+   "cat": "pier",
+   "date": "2026-12-06",
+   "key": null
+  },
   "way/1173737020": {
    "cat": "lighthouse",
    "date": "2026-10-26",
@@ -875,6 +887,11 @@
    "cat": "golf",
    "date": "2026-11-07",
    "key": null
+  },
+  "way/1329344126": {
+   "cat": "stadium",
+   "date": "2026-12-06",
+   "key": "stadium:mike miley stadium"
   },
   "way/1331259624": {
    "cat": "tennis",
@@ -1089,6 +1106,11 @@
   "way/1551336384": {
    "cat": "golf",
    "date": "2026-10-24",
+   "key": null
+  },
+  "way/1563017108": {
+   "cat": "slipway",
+   "date": "2026-12-06",
    "key": null
   },
   "way/1571872703": {
@@ -1631,6 +1653,11 @@
    "date": "2026-11-02",
    "key": "roundabout:dawes road"
   },
+  "way/849823101": {
+   "cat": "cemetery",
+   "date": "2026-12-06",
+   "key": "cemetery:bethel baptist church cemetery"
+  },
   "way/857326540": {
    "cat": "golf",
    "date": "2026-10-28",
@@ -1694,6 +1721,11 @@
   "way/937491302": {
    "cat": "water_tower",
    "date": "2026-10-27",
+   "key": null
+  },
+  "way/959552987": {
+   "cat": "storage_tank",
+   "date": "2026-12-06",
    "key": null
   },
   "way/962695088": {
