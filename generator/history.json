@@ -393,6 +393,11 @@
    "date": "2026-10-24",
    "key": "lighthouse:sand island lighthouse"
   },
+  "node/5509844279": {
+   "cat": "slipway",
+   "date": "2026-11-30",
+   "key": null
+  },
   "node/6185314919": {
    "cat": "slipway",
    "date": "2026-11-06",
@@ -1113,6 +1118,11 @@
    "date": "2026-12-06",
    "key": null
   },
+  "way/1563351622": {
+   "cat": "slipway",
+   "date": "2026-11-30",
+   "key": null
+  },
   "way/1571872703": {
    "cat": "stadium",
    "date": "2026-11-20",
@@ -1222,6 +1232,11 @@
    "cat": "roundabout",
    "date": "2026-11-09",
    "key": "roundabout:eastern shore court"
+  },
+  "way/304807428": {
+   "cat": "roundabout",
+   "date": "2026-11-30",
+   "key": "roundabout:summerset drive"
   },
   "way/318631131": {
    "cat": "stadium",
