@@ -335,6 +335,13 @@
    "cemetery",
    "storage_tank",
    "slipway"
+  ],
+  "2026-12-07": [
+   "wastewater",
+   "stadium",
+   "roundabout",
+   "water_tower",
+   "substation"
   ]
  },
  "used": {
@@ -356,6 +363,11 @@
   "node/1121816573": {
    "cat": "slipway",
    "date": "2026-11-09",
+   "key": null
+  },
+  "node/13156775344": {
+   "cat": "water_tower",
+   "date": "2026-12-07",
    "key": null
   },
   "node/13156775345": {
@@ -763,6 +775,11 @@
    "date": "2026-10-26",
    "key": null
   },
+  "way/1174078854": {
+   "cat": "substation",
+   "date": "2026-12-07",
+   "key": null
+  },
   "way/1174311181": {
    "cat": "bridge",
    "date": "2026-10-30",
@@ -978,6 +995,11 @@
    "date": "2026-10-24",
    "key": null
   },
+  "way/1443305406": {
+   "cat": "wastewater",
+   "date": "2026-12-07",
+   "key": null
+  },
   "way/1443939397": {
    "cat": "tennis",
    "date": "2026-11-06",
@@ -1157,6 +1179,11 @@
    "cat": "substation",
    "date": "2026-10-27",
    "key": "substation:madisonville substation"
+  },
+  "way/187073529": {
+   "cat": "stadium",
+   "date": "2026-12-07",
+   "key": "stadium:ladd peebles stadium"
   },
   "way/191504967": {
    "cat": "runway",
@@ -1596,6 +1623,11 @@
   "way/751876490": {
    "cat": "roundabout",
    "date": "2026-12-04",
+   "key": null
+  },
+  "way/760178086": {
+   "cat": "roundabout",
+   "date": "2026-12-07",
    "key": null
   },
   "way/800672469": {
