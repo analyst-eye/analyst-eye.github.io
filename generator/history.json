@@ -342,6 +342,13 @@
    "roundabout",
    "water_tower",
    "substation"
+  ],
+  "2026-12-08": [
+   "baseball",
+   "pier",
+   "golf",
+   "water_tower",
+   "slipway"
   ]
  },
  "used": {
@@ -418,6 +425,11 @@
   "node/6632268918": {
    "cat": "water_tower",
    "date": "2026-10-23",
+   "key": null
+  },
+  "node/6721757407": {
+   "cat": "slipway",
+   "date": "2026-12-08",
    "key": null
   },
   "node/6721757408": {
@@ -1130,6 +1142,11 @@
    "date": "2026-11-29",
    "key": null
   },
+  "way/1551060342": {
+   "cat": "golf",
+   "date": "2026-12-08",
+   "key": null
+  },
   "way/1551336384": {
    "cat": "golf",
    "date": "2026-10-24",
@@ -1280,6 +1297,11 @@
    "date": "2026-11-28",
    "key": "stadium:fogelman arena"
   },
+  "way/328026405": {
+   "cat": "water_tower",
+   "date": "2026-12-08",
+   "key": null
+  },
   "way/333979366": {
    "cat": "runway",
    "date": "2026-11-02",
@@ -1333,6 +1355,11 @@
   "way/361476378": {
    "cat": "slipway",
    "date": "2026-11-23",
+   "key": null
+  },
+  "way/361478145": {
+   "cat": "pier",
+   "date": "2026-12-08",
    "key": null
   },
   "way/362632963": {
@@ -1684,6 +1711,11 @@
    "cat": "tennis",
    "date": "2026-10-27",
    "key": "tennis:tennis court"
+  },
+  "way/834272712": {
+   "cat": "baseball",
+   "date": "2026-12-08",
+   "key": null
   },
   "way/834283452": {
    "cat": "baseball",
