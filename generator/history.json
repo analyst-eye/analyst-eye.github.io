@@ -306,7 +306,7 @@
    "tennis",
    "roundabout",
    "cemetery",
-   "small_plane"
+   "storage_tank"
   ],
   "2026-12-03": [
    "field",
@@ -1160,6 +1160,11 @@
   "way/1551336384": {
    "cat": "golf",
    "date": "2026-10-24",
+   "key": null
+  },
+  "way/1555116961": {
+   "cat": "storage_tank",
+   "date": "2026-12-02",
    "key": null
   },
   "way/1563017108": {

@@ -62,7 +62,16 @@
   "relation/7765336",
   "way/1178696644",
   "way/362632970",
-  "way/28344782"
+  "way/28344782",
+  "node/wide:msyC5",
+  "way/wide:msyRamp",
+  "way/wide:pibRamp",
+  "way/1115090471",
+  "way/628771220",
+  "way/829445485",
+  "way/1586511605",
+  "way/705835931",
+  "way/704440128"
  ],
  "bboxes": [
   {
