@@ -303,9 +303,9 @@
   ],
   "2026-12-02": [
    "bridge",
-   "track",
+   "tennis",
    "roundabout",
-   "marina",
+   "cemetery",
    "small_plane"
   ],
   "2026-12-03": [
@@ -802,6 +802,11 @@
    "date": "2026-11-27",
    "key": "solar:tci alvar solar farm"
   },
+  "way/1178696644": {
+   "cat": "storage_tank",
+   "date": "2026-12-02",
+   "key": null
+  },
   "way/1211938426": {
    "cat": "water_tower",
    "date": "2026-11-10",
@@ -820,6 +825,11 @@
   "way/1235192325": {
    "cat": "track",
    "date": "2026-11-25",
+   "key": null
+  },
+  "way/1235192334": {
+   "cat": "track",
+   "date": "2026-12-02",
    "key": null
   },
   "way/1235287758": {
@@ -1217,6 +1227,11 @@
    "date": "2026-11-18",
    "key": null
   },
+  "way/230018277": {
+   "cat": "cemetery",
+   "date": "2026-12-02",
+   "key": "cemetery:floral hills memorial gardens"
+  },
   "way/25018948": {
    "cat": "runway",
    "date": "2026-11-19",
@@ -1261,6 +1276,11 @@
    "cat": "football_field",
    "date": "2026-10-24",
    "key": null
+  },
+  "way/28344782": {
+   "cat": "cemetery",
+   "date": "2026-12-02",
+   "key": "cemetery:st. joseph cemetery"
   },
   "way/28348996": {
    "cat": "stadium",
@@ -1366,6 +1386,11 @@
    "cat": "wastewater",
    "date": "2026-10-29",
    "key": "wastewater:carlos morris wastewater treatment facility"
+  },
+  "way/362632970": {
+   "cat": "storage_tank",
+   "date": "2026-12-02",
+   "key": null
   },
   "way/365269796": {
    "cat": "pier",
@@ -1516,6 +1541,11 @@
    "cat": "marina",
    "date": "2026-12-05",
    "key": "marina:caribe marina"
+  },
+  "way/619600953": {
+   "cat": "tennis",
+   "date": "2026-12-02",
+   "key": null
   },
   "way/622919502": {
    "cat": "baseball",

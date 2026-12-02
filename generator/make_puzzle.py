@@ -1194,6 +1194,11 @@ def make_round(ds, idx, c, cfg, x, cen, shapes, rng, data=None, band=None, decoy
     if c == "marina": ans = dock_point(geom, tparts) or ans
     if c in AREA_CATS and gtype != "polygon":
         log(f"    skip {c} {x['type']}/{x['id']}: no footprint to score"); return None
+    if c == "track":   # some OSM tracks are single lane strips: the answer must cover the whole oval
+        area = abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(geom, geom[1:] + geom[:1]))) / 2 if geom else 0
+        span = max((math.dist(a, b) for a in geom for b in geom), default=0)
+        if gtype != "polygon" or not span or area / span * gsd < 25:   # mean width of the shape, metres
+            log(f"    skip {c} {x['type']}/{x['id']}: mapped as a lane strip, not the whole oval ({(area / span * gsd) if span else 0:.0f} m wide)"); return None
     if c == "marina" and not any(q["gtype"] == "line" for q in tparts):   # outline drawn on the shore office/lot only
         log(f"    skip {c} {x['type']}/{x['id']}: no mapped docks at the marina"); return None
     # same-type features + accepted look-alikes; in decoy rounds the look-alike class is the decoy, not an answer
