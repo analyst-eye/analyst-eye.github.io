@@ -349,6 +349,20 @@
    "golf",
    "water_tower",
    "slipway"
+  ],
+  "2026-12-09": [
+   "marina",
+   "baseball",
+   "roundabout",
+   "pier",
+   "slipway"
+  ],
+  "2026-12-10": [
+   "field",
+   "wastewater",
+   "water_tower",
+   "golf",
+   "substation"
   ]
  },
  "used": {
@@ -415,6 +429,11 @@
   "node/5509844279": {
    "cat": "slipway",
    "date": "2026-11-30",
+   "key": null
+  },
+  "node/6157572697": {
+   "cat": "slipway",
+   "date": "2026-12-09",
    "key": null
   },
   "node/6185314919": {
@@ -717,6 +736,11 @@
    "date": "2026-10-23",
    "key": null
   },
+  "way/1151207646": {
+   "cat": "substation",
+   "date": "2026-12-10",
+   "key": "substation:bayou la batre substation"
+  },
   "way/1151207650": {
    "cat": "substation",
    "date": "2026-11-18",
@@ -962,6 +986,11 @@
    "date": "2026-10-22",
    "key": null
   },
+  "way/13483964": {
+   "cat": "roundabout",
+   "date": "2026-12-09",
+   "key": null
+  },
   "way/13495351": {
    "cat": "roundabout",
    "date": "2026-11-24",
@@ -1090,6 +1119,11 @@
   "way/1471868451": {
    "cat": "water_tower",
    "date": "2026-11-03",
+   "key": null
+  },
+  "way/1472579921": {
+   "cat": "wastewater",
+   "date": "2026-12-10",
    "key": null
   },
   "way/1473733177": {
@@ -1352,6 +1386,11 @@
    "date": "2026-11-28",
    "key": "lighthouse:biloxi lighthouse"
   },
+  "way/338325787": {
+   "cat": "water_tower",
+   "date": "2026-12-10",
+   "key": null
+  },
   "way/342214678": {
    "cat": "field",
    "date": "2026-11-15",
@@ -1547,6 +1586,11 @@
    "date": "2026-12-02",
    "key": null
   },
+  "way/550466784": {
+   "cat": "baseball",
+   "date": "2026-12-09",
+   "key": null
+  },
   "way/566827228": {
    "cat": "pool",
    "date": "2026-10-25",
@@ -1556,6 +1600,11 @@
    "cat": "pier",
    "date": "2026-11-26",
    "key": "pier:causeway park long pier"
+  },
+  "way/604645749": {
+   "cat": "pier",
+   "date": "2026-12-09",
+   "key": "pier:causeway park short pier"
   },
   "way/619372818": {
    "cat": "marina",
@@ -1580,6 +1629,11 @@
   "way/625901824": {
    "cat": "storage_tank",
    "date": "2026-10-20",
+   "key": null
+  },
+  "way/626849718": {
+   "cat": "marina",
+   "date": "2026-12-09",
    "key": null
   },
   "way/626849752": {
@@ -1637,6 +1691,11 @@
    "date": "2026-11-22",
    "key": null
   },
+  "way/672079317": {
+   "cat": "golf",
+   "date": "2026-12-10",
+   "key": null
+  },
   "way/687836685": {
    "cat": "field",
    "date": "2026-11-26",
@@ -1665,6 +1724,11 @@
   "way/689253076": {
    "cat": "field",
    "date": "2026-11-15",
+   "key": null
+  },
+  "way/689258303": {
+   "cat": "field",
+   "date": "2026-12-10",
    "key": null
   },
   "way/689405687": {
