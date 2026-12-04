@@ -317,7 +317,7 @@
   ],
   "2026-12-04": [
    "field",
-   "marina",
+   "solar",
    "cemetery",
    "substation",
    "roundabout"
@@ -757,6 +757,11 @@
    "date": "2026-11-14",
    "key": null
   },
+  "way/1155623492": {
+   "cat": "solar",
+   "date": "2026-12-04",
+   "key": "solar:new orleans solar power plant"
+  },
   "way/1157812262": {
    "cat": "solar",
    "date": "2026-11-28",
@@ -1006,6 +1011,11 @@
    "cat": "cemetery",
    "date": "2026-11-20",
    "key": "cemetery:big point cemetery"
+  },
+  "way/1413099282": {
+   "cat": "cemetery",
+   "date": "2026-12-04",
+   "key": "cemetery:evergreen cemetery"
   },
   "way/1413961932": {
    "cat": "baseball",
