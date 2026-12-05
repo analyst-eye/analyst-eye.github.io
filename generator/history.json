@@ -323,7 +323,7 @@
    "roundabout"
   ],
   "2026-12-05": [
-   "track",
+   "bridge",
    "pool",
    "cemetery",
    "golf",
@@ -666,6 +666,11 @@
    "date": "2026-10-27",
    "key": null
   },
+  "way/1064074423": {
+   "cat": "cemetery",
+   "date": "2026-12-05",
+   "key": null
+  },
   "way/1064934514": {
    "cat": "wastewater",
    "date": "2026-11-23",
@@ -720,6 +725,11 @@
    "cat": "pool",
    "date": "2026-12-05",
    "key": "pool:wavepool"
+  },
+  "way/1137462633": {
+   "cat": "bridge",
+   "date": "2026-12-05",
+   "key": null
   },
   "way/1137499006": {
    "cat": "bridge",
