@@ -377,6 +377,13 @@
    "golf",
    "cemetery",
    "storage_tank"
+  ],
+  "2026-12-13": [
+   "solar",
+   "stadium",
+   "bridge",
+   "cemetery",
+   "slipway"
   ]
  },
  "used": {
@@ -448,6 +455,11 @@
   "node/5509844279": {
    "cat": "slipway",
    "date": "2026-11-30",
+   "key": null
+  },
+  "node/5919531257": {
+   "cat": "slipway",
+   "date": "2026-12-13",
    "key": null
   },
   "node/6157572697": {
@@ -614,6 +626,11 @@
    "cat": "stadium",
    "date": "2026-10-22",
    "key": "stadium:ocean springs greyhound stadium"
+  },
+  "relation/15654448": {
+   "cat": "solar",
+   "date": "2026-12-13",
+   "key": "solar:tci france solar farm"
   },
   "relation/19288325": {
    "cat": "marina",
@@ -940,6 +957,11 @@
    "date": "2026-12-02",
    "key": null
   },
+  "way/1270781677": {
+   "cat": "bridge",
+   "date": "2026-12-13",
+   "key": null
+  },
   "way/1271362938": {
    "cat": "stadium",
    "date": "2026-11-02",
@@ -1024,6 +1046,11 @@
    "cat": "roundabout",
    "date": "2026-10-22",
    "key": null
+  },
+  "way/1345361046": {
+   "cat": "stadium",
+   "date": "2026-12-13",
+   "key": "stadium:hunter stadium"
   },
   "way/13483964": {
    "cat": "roundabout",
@@ -1558,6 +1585,11 @@
   "way/408441914": {
    "cat": "substation",
    "date": "2026-11-27",
+   "key": null
+  },
+  "way/430888185": {
+   "cat": "cemetery",
+   "date": "2026-12-13",
    "key": null
   },
   "way/43243373": {
