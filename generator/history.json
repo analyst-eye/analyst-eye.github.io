@@ -363,6 +363,20 @@
    "water_tower",
    "golf",
    "substation"
+  ],
+  "2026-12-11": [
+   "bridge",
+   "tennis",
+   "roundabout",
+   "cemetery",
+   "substation"
+  ],
+  "2026-12-12": [
+   "field",
+   "bridge",
+   "golf",
+   "cemetery",
+   "storage_tank"
   ]
  },
  "used": {
@@ -696,6 +710,11 @@
    "date": "2026-10-27",
    "key": null
   },
+  "way/1096705393": {
+   "cat": "golf",
+   "date": "2026-12-12",
+   "key": null
+  },
   "way/1105425732": {
    "cat": "marina",
    "date": "2026-10-28",
@@ -1021,6 +1040,11 @@
    "date": "2026-11-05",
    "key": "pool:coastal curl"
   },
+  "way/1384204599": {
+   "cat": "bridge",
+   "date": "2026-12-12",
+   "key": null
+  },
   "way/1384204600": {
    "cat": "bridge",
    "date": "2026-10-28",
@@ -1050,6 +1074,11 @@
    "cat": "cemetery",
    "date": "2026-11-20",
    "key": "cemetery:big point cemetery"
+  },
+  "way/1413091631": {
+   "cat": "cemetery",
+   "date": "2026-12-12",
+   "key": "cemetery:w. r. clark memorial cemetery"
   },
   "way/1413099282": {
    "cat": "cemetery",
@@ -1164,6 +1193,11 @@
   "way/1485090987": {
    "cat": "substation",
    "date": "2026-11-05",
+   "key": null
+  },
+  "way/1488968056": {
+   "cat": "substation",
+   "date": "2026-12-11",
    "key": null
   },
   "way/1489357817": {
@@ -1456,6 +1490,11 @@
    "date": "2026-12-02",
    "key": null
   },
+  "way/362632971": {
+   "cat": "storage_tank",
+   "date": "2026-12-12",
+   "key": null
+  },
   "way/365269796": {
    "cat": "pier",
    "date": "2026-11-03",
@@ -1551,6 +1590,11 @@
    "date": "2026-11-04",
    "key": null
   },
+  "way/482859611": {
+   "cat": "field",
+   "date": "2026-12-12",
+   "key": null
+  },
   "way/485949885": {
    "cat": "lighthouse",
    "date": "2026-11-08",
@@ -1594,6 +1638,11 @@
   "way/548224647": {
    "cat": "bridge",
    "date": "2026-12-02",
+   "key": null
+  },
+  "way/548224667": {
+   "cat": "bridge",
+   "date": "2026-12-11",
    "key": null
   },
   "way/550466784": {
@@ -1796,6 +1845,11 @@
    "date": "2026-11-29",
    "key": "cemetery:harrison cemetery"
   },
+  "way/812696333": {
+   "cat": "cemetery",
+   "date": "2026-12-11",
+   "key": "cemetery:pilgrim rest cemetery"
+  },
   "way/812697514": {
    "cat": "cemetery",
    "date": "2026-11-12",
@@ -1814,6 +1868,11 @@
   "way/821739330": {
    "cat": "roundabout",
    "date": "2026-11-12",
+   "key": null
+  },
+  "way/827568876": {
+   "cat": "tennis",
+   "date": "2026-12-11",
    "key": null
   },
   "way/827568905": {
@@ -1920,6 +1979,11 @@
    "cat": "cemetery",
    "date": "2026-12-04",
    "key": "cemetery:cold springs cemetery"
+  },
+  "way/930515854": {
+   "cat": "roundabout",
+   "date": "2026-12-11",
+   "key": null
   },
   "way/937491302": {
    "cat": "water_tower",
