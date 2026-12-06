@@ -420,6 +420,11 @@
    "date": "2026-11-02",
    "key": null
   },
+  "node/3581055293": {
+   "cat": "slipway",
+   "date": "2026-12-06",
+   "key": null
+  },
   "node/4065659413": {
    "cat": "lighthouse",
    "date": "2026-10-26",
@@ -979,6 +984,11 @@
    "cat": "marina",
    "date": "2026-10-20",
    "key": "marina:river yacht basin marina"
+  },
+  "way/1302519690": {
+   "cat": "pier",
+   "date": "2026-12-06",
+   "key": null
   },
   "way/1307803942": {
    "cat": "marina",
