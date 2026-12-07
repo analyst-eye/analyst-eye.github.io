@@ -384,6 +384,13 @@
    "bridge",
    "cemetery",
    "slipway"
+  ],
+  "2026-12-14": [
+   "wastewater",
+   "stadium",
+   "roundabout",
+   "storage_tank",
+   "substation"
   ]
  },
  "used": {
@@ -677,6 +684,11 @@
    "date": "2026-10-29",
    "key": "stadium:yulman stadium"
   },
+  "relation/4753218": {
+   "cat": "stadium",
+   "date": "2026-12-14",
+   "key": "stadium:prichard municipal stadium"
+  },
   "relation/7765336": {
    "cat": "marina",
    "date": "2026-12-02",
@@ -786,6 +798,11 @@
    "cat": "roundabout",
    "date": "2026-10-23",
    "key": null
+  },
+  "way/1151207645": {
+   "cat": "substation",
+   "date": "2026-12-14",
+   "key": "substation:grand bay substation"
   },
   "way/1151207646": {
    "cat": "substation",
@@ -1085,6 +1102,11 @@
   "way/1384204600": {
    "cat": "bridge",
    "date": "2026-10-28",
+   "key": null
+  },
+  "way/1390304705": {
+   "cat": "wastewater",
+   "date": "2026-12-14",
    "key": null
   },
   "way/139587269": {
@@ -1972,6 +1994,11 @@
    "date": "2026-11-21",
    "key": null
   },
+  "way/862927224": {
+   "cat": "roundabout",
+   "date": "2026-12-14",
+   "key": null
+  },
   "way/862978175": {
    "cat": "runway",
    "date": "2026-11-08",
@@ -2035,6 +2062,11 @@
   "way/959552987": {
    "cat": "storage_tank",
    "date": "2026-12-06",
+   "key": null
+  },
+  "way/962695085": {
+   "cat": "storage_tank",
+   "date": "2026-12-14",
    "key": null
   },
   "way/962695088": {
