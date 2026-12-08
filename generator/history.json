@@ -391,6 +391,13 @@
    "roundabout",
    "storage_tank",
    "substation"
+  ],
+  "2026-12-15": [
+   "pier",
+   "baseball",
+   "golf",
+   "water_tower",
+   "slipway"
   ]
  },
  "used": {
@@ -402,6 +409,11 @@
   "node/10974620331": {
    "cat": "water_tower",
    "date": "2026-11-30",
+   "key": null
+  },
+  "node/10981037022": {
+   "cat": "water_tower",
+   "date": "2026-12-15",
    "key": null
   },
   "node/10981037023": {
@@ -442,6 +454,11 @@
   "node/3581055293": {
    "cat": "slipway",
    "date": "2026-12-06",
+   "key": null
+  },
+  "node/3669428470": {
+   "cat": "slipway",
+   "date": "2026-12-15",
    "key": null
   },
   "node/4065659413": {
@@ -909,6 +926,11 @@
    "date": "2026-12-02",
    "key": null
   },
+  "way/1182325916": {
+   "cat": "golf",
+   "date": "2026-12-15",
+   "key": null
+  },
   "way/1211938426": {
    "cat": "water_tower",
    "date": "2026-11-10",
@@ -1332,6 +1354,11 @@
   "way/1571872703": {
    "cat": "stadium",
    "date": "2026-11-20",
+   "key": null
+  },
+  "way/1579991516": {
+   "cat": "pier",
+   "date": "2026-12-15",
    "key": null
   },
   "way/166082083": {
@@ -1822,6 +1849,11 @@
   "way/672079317": {
    "cat": "golf",
    "date": "2026-12-10",
+   "key": null
+  },
+  "way/685768762": {
+   "cat": "baseball",
+   "date": "2026-12-15",
    "key": null
   },
   "way/687836685": {
