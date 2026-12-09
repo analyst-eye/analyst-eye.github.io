@@ -1671,6 +1671,11 @@
    "date": "2026-10-30",
    "key": "marina:bay st louis municipal harbor"
   },
+  "way/478138770": {
+   "cat": "roundabout",
+   "date": "2026-12-09",
+   "key": "roundabout:lakewood drive"
+  },
   "way/478785839": {
    "cat": "slipway",
    "date": "2026-11-29",
