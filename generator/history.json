@@ -398,6 +398,13 @@
    "golf",
    "water_tower",
    "slipway"
+  ],
+  "2026-12-16": [
+   "baseball",
+   "pier",
+   "roundabout",
+   "water_tower",
+   "slipway"
   ]
  },
  "used": {
@@ -476,6 +483,11 @@
    "date": "2026-10-30",
    "key": null
   },
+  "node/5233068381": {
+   "cat": "slipway",
+   "date": "2026-12-16",
+   "key": null
+  },
   "node/530819568": {
    "cat": "lighthouse",
    "date": "2026-10-24",
@@ -499,6 +511,11 @@
   "node/6185314919": {
    "cat": "slipway",
    "date": "2026-11-06",
+   "key": null
+  },
+  "node/6518884630": {
+   "cat": "water_tower",
+   "date": "2026-12-16",
    "key": null
   },
   "node/6632268918": {
@@ -1326,6 +1343,11 @@
    "date": "2026-11-29",
    "key": null
   },
+  "way/1548912367": {
+   "cat": "baseball",
+   "date": "2026-12-16",
+   "key": null
+  },
   "way/1551060342": {
    "cat": "golf",
    "date": "2026-12-08",
@@ -1494,6 +1516,11 @@
   "way/318631132": {
    "cat": "stadium",
    "date": "2026-11-01",
+   "key": null
+  },
+  "way/32529645": {
+   "cat": "pier",
+   "date": "2026-12-16",
    "key": null
   },
   "way/327443126": {
@@ -1934,6 +1961,11 @@
   "way/760178086": {
    "cat": "roundabout",
    "date": "2026-12-07",
+   "key": null
+  },
+  "way/7852361": {
+   "cat": "roundabout",
+   "date": "2026-12-16",
    "key": null
   },
   "way/800672469": {
