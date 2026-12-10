@@ -1193,6 +1193,11 @@
    "date": "2026-11-23",
    "key": null
   },
+  "way/1428895492": {
+   "cat": "wastewater",
+   "date": "2026-12-10",
+   "key": null
+  },
   "way/1441715492": {
    "cat": "cemetery",
    "date": "2026-10-24",
@@ -1381,6 +1386,11 @@
   "way/1579991516": {
    "cat": "pier",
    "date": "2026-12-15",
+   "key": null
+  },
+  "way/166066620": {
+   "cat": "water_tower",
+   "date": "2026-12-10",
    "key": null
   },
   "way/166082083": {
