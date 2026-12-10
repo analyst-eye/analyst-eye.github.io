@@ -405,6 +405,13 @@
    "roundabout",
    "water_tower",
    "slipway"
+  ],
+  "2026-12-17": [
+   "wastewater",
+   "field",
+   "substation",
+   "golf",
+   "water_tower"
   ]
  },
  "used": {
@@ -481,6 +488,11 @@
   "node/5121178537": {
    "cat": "slipway",
    "date": "2026-10-30",
+   "key": null
+  },
+  "node/5214879191": {
+   "cat": "water_tower",
+   "date": "2026-12-17",
    "key": null
   },
   "node/5233068381": {
@@ -712,6 +724,11 @@
    "cat": "marina",
    "date": "2026-12-04",
    "key": "marina:the launch at cr6"
+  },
+  "relation/21280635": {
+   "cat": "wastewater",
+   "date": "2026-12-17",
+   "key": null
   },
   "relation/21281604": {
    "cat": "marina",
@@ -1028,6 +1045,11 @@
    "date": "2026-11-02",
    "key": "stadium:joe zimmerman stadium"
   },
+  "way/1279785031": {
+   "cat": "golf",
+   "date": "2026-12-17",
+   "key": null
+  },
   "way/1279786566": {
    "cat": "golf",
    "date": "2026-11-17",
@@ -1137,6 +1159,11 @@
    "cat": "pool",
    "date": "2026-11-05",
    "key": "pool:coastal curl"
+  },
+  "way/1382012934": {
+   "cat": "substation",
+   "date": "2026-12-17",
+   "key": null
   },
   "way/1384204599": {
    "cat": "bridge",
@@ -1376,6 +1403,11 @@
   "way/1563351622": {
    "cat": "slipway",
    "date": "2026-11-30",
+   "key": null
+  },
+  "way/1571494675": {
+   "cat": "field",
+   "date": "2026-12-17",
    "key": null
   },
   "way/1571872703": {
