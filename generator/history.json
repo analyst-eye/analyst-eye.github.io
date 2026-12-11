@@ -412,6 +412,13 @@
    "substation",
    "golf",
    "water_tower"
+  ],
+  "2026-12-18": [
+   "pier",
+   "tennis",
+   "roundabout",
+   "cemetery",
+   "substation"
   ]
  },
  "used": {
@@ -1080,6 +1087,11 @@
    "date": "2026-12-01",
    "key": null
   },
+  "way/1286716868": {
+   "cat": "pier",
+   "date": "2026-12-18",
+   "key": null
+  },
   "way/1289220425": {
    "cat": "baseball",
    "date": "2026-10-23",
@@ -1140,6 +1152,11 @@
    "date": "2026-12-09",
    "key": null
   },
+  "way/13483979": {
+   "cat": "roundabout",
+   "date": "2026-12-18",
+   "key": "roundabout:mandeville high boulevard"
+  },
   "way/13495351": {
    "cat": "roundabout",
    "date": "2026-11-24",
@@ -1190,6 +1207,11 @@
    "date": "2026-10-23",
    "key": null
   },
+  "way/1412757844": {
+   "cat": "cemetery",
+   "date": "2026-12-18",
+   "key": "cemetery:union cemetery"
+  },
   "way/1412764249": {
    "cat": "cemetery",
    "date": "2026-12-05",
@@ -1238,6 +1260,11 @@
   "way/1443939397": {
    "cat": "tennis",
    "date": "2026-11-06",
+   "key": null
+  },
+  "way/1444267290": {
+   "cat": "tennis",
+   "date": "2026-12-18",
    "key": null
   },
   "way/1446458356": {
@@ -1668,6 +1695,11 @@
   "way/380865653": {
    "cat": "substation",
    "date": "2026-10-29",
+   "key": null
+  },
+  "way/380865666": {
+   "cat": "substation",
+   "date": "2026-12-18",
    "key": null
   },
   "way/39616030": {
