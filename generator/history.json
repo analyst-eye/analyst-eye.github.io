@@ -376,7 +376,7 @@
    "bridge",
    "golf",
    "cemetery",
-   "storage_tank"
+   "water_tower"
   ],
   "2026-12-13": [
    "solar",
@@ -472,6 +472,11 @@
    "date": "2026-11-02",
    "key": null
   },
+  "node/13505917983": {
+   "cat": "slipway",
+   "date": "2026-12-12",
+   "key": null
+  },
   "node/3581055293": {
    "cat": "slipway",
    "date": "2026-12-06",
@@ -490,6 +495,11 @@
   "node/4285566122": {
    "cat": "slipway",
    "date": "2026-11-01",
+   "key": null
+  },
+  "node/4344437596": {
+   "cat": "water_tower",
+   "date": "2026-12-12",
    "key": null
   },
   "node/5121178537": {
@@ -1552,6 +1562,11 @@
    "date": "2026-10-24",
    "key": null
   },
+  "way/28328713": {
+   "cat": "cemetery",
+   "date": "2026-12-12",
+   "key": "cemetery:lafayette cemetery number 1"
+  },
   "way/28344782": {
    "cat": "cemetery",
    "date": "2026-12-02",
@@ -1856,6 +1871,11 @@
    "cat": "pool",
    "date": "2026-10-25",
    "key": "pool:one club gulf shores"
+  },
+  "way/573648324": {
+   "cat": "golf",
+   "date": "2026-12-12",
+   "key": null
   },
   "way/604645747": {
    "cat": "pier",
