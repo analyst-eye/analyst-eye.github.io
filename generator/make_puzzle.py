@@ -13,6 +13,7 @@ Usage:
 
 Optional: XAI_API_KEY (and AE_GROK_MODEL) -> polish analyst notes with Grok; falls back to templates.
 """
+import copy
 import argparse, base64, datetime as dt, hashlib, io, json, math, os, random, re, sys, time
 from zoneinfo import ZoneInfo
 
@@ -775,9 +776,10 @@ def safe_make_round(ds, idx, c, cfg, x, cen, shapes, rng, *a, **kw):
     except Exception as ex:
         log(f"    skip {c} {x.get('id')}: {type(ex).__name__}: {ex}"); return None
 
-def build_day(date, data, shapes, hist):
+def build_day(date, data, shapes, hist, attempt=0):
     ds = date.isoformat()
-    rng = random.Random(int(hashlib.sha256(f"analyst-eye/{ds}".encode()).hexdigest(), 16))
+    seed = f"analyst-eye/{ds}" if attempt == 0 else f"analyst-eye/{ds}#{attempt}"   # attempt 0 keeps the original seed
+    rng = random.Random(int(hashlib.sha256(seed.encode()).hexdigest(), 16))
     pool, names_used, used = build_pool(data, hist, date); cats = sorted(pool)
     log(f"[{ds}] pool: " + ", ".join(f"{c}={len(pool[c])}" for c in cats))
     # Ramp: rounds 1-2 easy, 3-4 medium, 5 hard (TIERS on the 0-100 difficulty score).
@@ -1389,6 +1391,10 @@ def write_index():
     json.dump(idx, open(os.path.join(PUZ, "index.json"), "w"), indent=1)
     open(os.path.join(PUZ, "index.js"), "w").write("window.AE_INDEX=%s;\n" % json.dumps(idx))
 
+DAY_ATTEMPTS = 4
+RETRY_DEADLINE_S = 38 * 60   # no new attempt after this (job timeout is 60 min)
+T_START = time.time()
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--date"); ap.add_argument("--start"); ap.add_argument("--days", type=int)
@@ -1397,6 +1403,7 @@ def main():
     ap.add_argument("--replace", help="DATE:N  swap one round (same type), e.g. 2026-10-21:3. Add the bad id to blocklist osm_ids first.")
     ap.add_argument("--refresh", nargs="+", metavar="DATE", help="recompute accepted same-type features + task text for existing days")
     a = ap.parse_args()
+    global T_START; T_START = time.time()
     if a.refresh:
         data = fetch_osm(stale_ok=True); [refresh_day(d, data) for d in a.refresh]
         hist = load_history()
@@ -1415,10 +1422,19 @@ def main():
     data = fetch_osm(); shapes = bad_shapes(data["bad"]); hist = load_history()
     failures = 0
     for d in todo:
-        try:
-            build_day(d, data, shapes, hist); save_history(hist)
-        except Exception as e:
-            failures += 1; log(f"[{d}] FAILED: {e}")
+        # A day can paint itself into a corner (e.g. early rounds take the only types left for Hard under the
+        # weekly cap). Re-roll the whole day with a new seed a few times before giving up; history is rolled back.
+        for attempt in range(DAY_ATTEMPTS):
+            if attempt and time.time() - T_START > RETRY_DEADLINE_S:
+                log(f"[{d}] out of time for another attempt"); failures += 1; break
+            snap = copy.deepcopy(hist)
+            try:
+                build_day(d, data, shapes, hist, attempt); save_history(hist); break
+            except Exception as e:
+                hist.clear(); hist.update(snap)
+                log(f"[{d}] attempt {attempt + 1}/{DAY_ATTEMPTS} failed: {e}")
+        else:
+            failures += 1; log(f"[{d}] FAILED after {DAY_ATTEMPTS} attempts")
     for f in os.listdir(IMG):
         if f.startswith("_tmp-"): os.remove(os.path.join(IMG, f))
     write_index()
