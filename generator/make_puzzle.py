@@ -784,7 +784,7 @@ def build_day(date, data, shapes, hist, attempt=0):
     log(f"[{ds}] pool: " + ", ".join(f"{c}={len(pool[c])}" for c in cats))
     # Ramp: rounds 1-2 easy, 3-4 medium, 5 hard (TIERS on the 0-100 difficulty score).
     # One round per type per day; each type at most max_per_week times in any 7 days (previous 6 days counted).
-    # If a tier can't be filled: widen the band, then relax the weekly cap; give up (day fails) after that.
+    # If a tier can't be filled: widen the band, then relax the weekly cap (Hard one step further); give up (day fails) after that.
     cap0 = S.get("max_per_week", 2)
     recent = {}
     for i in range(1, 7):
@@ -796,7 +796,9 @@ def build_day(date, data, shapes, hist, attempt=0):
         dmode = ("attach" if si in ATTACH_EASY else None) if tier == "easy" else ("need" if si in NEED_DECOY else "attach")
         if dmode == "need":   # first Medium and the Hard round: try a decoy round first, fall back to a normal one
             got = decoy_round(ds, len(rounds) + 1, pool, recent, chosen, cap0, lo, hi, shapes, rng, data, used, names_used, view)
-        for cap, widen in (() if got else ((cap0, 0), (cap0, 5), (cap0 + 1, 5), (cap0 + 1, 10))):
+        stages = ((cap0, 0), (cap0, 5), (cap0 + 1, 5), (cap0 + 1, 10))
+        if tier == "hard": stages += ((cap0 + 2, 10),)   # last resort: the few Hard-capable types can saturate the weekly cap
+        for cap, widen in (() if got else stages):
             band = (max(0, lo - widen), min(100, hi + widen))
             ok_cats = [c for c in cats if recent.get(c, 0) < cap and not fam_clash(c, chosen) and not CATS[c].get("decoy_only")]
             rng.shuffle(ok_cats)   # likely types first (by prior), random within
@@ -1391,7 +1393,7 @@ def write_index():
     json.dump(idx, open(os.path.join(PUZ, "index.json"), "w"), indent=1)
     open(os.path.join(PUZ, "index.js"), "w").write("window.AE_INDEX=%s;\n" % json.dumps(idx))
 
-DAY_ATTEMPTS = 4
+DAY_ATTEMPTS = 2
 RETRY_DEADLINE_S = 38 * 60   # no new attempt after this (job timeout is 60 min)
 T_START = time.time()
 
