@@ -419,6 +419,13 @@
    "roundabout",
    "cemetery",
    "substation"
+  ],
+  "2026-12-19": [
+   "bridge",
+   "field",
+   "golf",
+   "cemetery",
+   "substation"
   ]
  },
  "used": {
@@ -782,6 +789,11 @@
    "date": "2026-11-18",
    "key": null
   },
+  "way/1049799615": {
+   "cat": "golf",
+   "date": "2026-12-19",
+   "key": null
+  },
   "way/1049911181": {
    "cat": "golf",
    "date": "2026-10-27",
@@ -860,6 +872,11 @@
   "way/1137499006": {
    "cat": "bridge",
    "date": "2026-12-01",
+   "key": null
+  },
+  "way/1137499007": {
+   "cat": "bridge",
+   "date": "2026-12-19",
    "key": null
   },
   "way/1137503028": {
@@ -966,6 +983,11 @@
    "cat": "bridge",
    "date": "2026-10-30",
    "key": null
+  },
+  "way/1174506257": {
+   "cat": "substation",
+   "date": "2026-12-19",
+   "key": "substation:abita springs substation"
   },
   "way/1176577573": {
    "cat": "solar",
@@ -1140,6 +1162,11 @@
   "way/1332700155": {
    "cat": "field",
    "date": "2026-12-04",
+   "key": null
+  },
+  "way/1332700157": {
+   "cat": "field",
+   "date": "2026-12-19",
    "key": null
   },
   "way/1332700158": {
@@ -1365,6 +1392,11 @@
   "way/1485090987": {
    "cat": "substation",
    "date": "2026-11-05",
+   "key": null
+  },
+  "way/1486736859": {
+   "cat": "cemetery",
+   "date": "2026-12-19",
    "key": null
   },
   "way/1488968056": {
