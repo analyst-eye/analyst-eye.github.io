@@ -426,6 +426,13 @@
    "golf",
    "cemetery",
    "substation"
+  ],
+  "2026-12-20": [
+   "stadium",
+   "bridge",
+   "cemetery",
+   "small_plane",
+   "slipway"
   ]
  },
  "used": {
@@ -463,6 +470,11 @@
    "cat": "water_tower",
    "date": "2026-11-15",
    "key": null
+  },
+  "node/13229166948": {
+   "cat": "slipway",
+   "date": "2026-12-20",
+   "key": "slipway:possum walk kayak launch"
   },
   "node/13241035755": {
    "cat": "storage_tank",
@@ -676,7 +688,7 @@
   },
   "node/wide:pib2": {
    "cat": "small_plane",
-   "date": "2026-11-05",
+   "date": "2026-12-20",
    "key": null
   },
   "node/wide:pib3": {
@@ -977,6 +989,11 @@
   "way/1174012053": {
    "cat": "bridge",
    "date": "2026-10-26",
+   "key": null
+  },
+  "way/1174012863": {
+   "cat": "bridge",
+   "date": "2026-12-20",
    "key": null
   },
   "way/1174078854": {
@@ -2119,6 +2136,11 @@
    "date": "2026-11-29",
    "key": "cemetery:harrison cemetery"
   },
+  "way/812694954": {
+   "cat": "cemetery",
+   "date": "2026-12-20",
+   "key": "cemetery:galloway cemetery"
+  },
   "way/812696333": {
    "cat": "cemetery",
    "date": "2026-12-11",
@@ -2298,6 +2320,11 @@
    "cat": "pier",
    "date": "2026-10-31",
    "key": null
+  },
+  "way/971206899": {
+   "cat": "stadium",
+   "date": "2026-12-20",
+   "key": "stadium:holy cross park"
   },
   "way/97157126": {
    "cat": "pool",
