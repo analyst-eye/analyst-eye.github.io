@@ -382,8 +382,8 @@
    "solar",
    "stadium",
    "bridge",
-   "cemetery",
-   "slipway"
+   "golf",
+   "cemetery"
   ],
   "2026-12-14": [
    "wastewater",
@@ -864,6 +864,11 @@
    "date": "2026-12-05",
    "key": "pool:wavepool"
   },
+  "way/1137452639": {
+   "cat": "bridge",
+   "date": "2026-12-13",
+   "key": null
+  },
   "way/1137462633": {
    "cat": "bridge",
    "date": "2026-12-05",
@@ -1072,6 +1077,11 @@
   "way/1251814378": {
    "cat": "track",
    "date": "2026-12-02",
+   "key": null
+  },
+  "way/1266396147": {
+   "cat": "golf",
+   "date": "2026-12-13",
    "key": null
   },
   "way/1270781677": {
