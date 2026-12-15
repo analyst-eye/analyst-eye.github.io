@@ -394,7 +394,7 @@
   ],
   "2026-12-15": [
    "pier",
-   "baseball",
+   "stadium",
    "golf",
    "water_tower",
    "slipway"
@@ -541,6 +541,11 @@
   "node/5233068381": {
    "cat": "slipway",
    "date": "2026-12-16",
+   "key": null
+  },
+  "node/5262915774": {
+   "cat": "water_tower",
+   "date": "2026-12-15",
    "key": null
   },
   "node/5302785912": {
@@ -1657,6 +1662,11 @@
    "cat": "stadium",
    "date": "2026-11-30",
    "key": "stadium:kirsch-rooney stadium"
+  },
+  "way/28349048": {
+   "cat": "stadium",
+   "date": "2026-12-15",
+   "key": "stadium:tad gormley stadium"
   },
   "way/300593903": {
    "cat": "wastewater",

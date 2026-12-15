@@ -167,6 +167,7 @@ def is_plant_area(t):
 # Substations inside a plant yard often have no visible gear and can sit on a near-sensitive site.
 # Screen them against industrial areas fetched with the sensitive-site query (no extra Overpass call on a fresh fetch).
 PLANT_MARGIN_M = 100
+PLANT_SCREEN = ("substation", "water_tower", "storage_tank")   # structures that also sit inside plant yards (e.g. gas compressor stations)
 PLANT_BBOX_PAD = 0.002   # ~200 m, so a candidate on the region edge still sees a nearby works
 PLANT_SELS = ['nwr["landuse"="industrial"]', 'nwr["man_made"="works"]', 'nwr["industrial"]']
 
@@ -755,7 +756,7 @@ def build_pool(data, hist, ref_date=None):
         if x["type"] == "relation" and not rings_of(x): continue                 # no usable outline: can't score fairly
         cen = feature_point(x, c)
         if not cen: continue
-        if c == "substation":
+        if c in PLANT_SCREEN:
             okp, _whyp = substation_clear_of_plants(data, x, cen)
             if not okp: continue   # fail safe: reject when the industrial check can't run
         k = f"{c}:{t.get('name','').lower()}" if t.get("name") and not wide_x else None   # catalog names (an airport, a park) repeat by design
@@ -1183,7 +1184,7 @@ def make_round(ds, idx, c, cfg, x, cen, shapes, rng, data=None, band=None, decoy
         xmin = vx - half_merc + rng.uniform(-j, j) * 2 * half_merc; xmax = xmin + 2 * half_merc
         ymax = vy + half_merc + rng.uniform(-j, j) * 2 * half_merc; ymin = ymax - 2 * half_merc
     clat, clon = unmerc((xmin + xmax) / 2, (ymin + ymax) / 2)
-    if c == "substation":
+    if c in PLANT_SCREEN:
         okp, whyp = substation_clear_of_plants(data, x, {"lat": lat, "lon": lon})
         if not okp:
             log(f"    skip {c} {x['type']}/{x['id']}: inside industrial '{whyp}'"); return None
