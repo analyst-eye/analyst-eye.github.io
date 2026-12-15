@@ -433,6 +433,13 @@
    "cemetery",
    "small_plane",
    "slipway"
+  ],
+  "2026-12-21": [
+   "dune",
+   "stadium",
+   "parking_lot",
+   "roundabout",
+   "slipway"
   ]
  },
  "used": {
@@ -534,6 +541,11 @@
   "node/5233068381": {
    "cat": "slipway",
    "date": "2026-12-16",
+   "key": null
+  },
+  "node/5302785912": {
+   "cat": "slipway",
+   "date": "2026-12-21",
    "key": null
   },
   "node/530819568": {
@@ -854,6 +866,11 @@
   "way/1105441669": {
    "cat": "marina",
    "date": "2026-10-23",
+   "key": null
+  },
+  "way/1106661942": {
+   "cat": "roundabout",
+   "date": "2026-12-21",
    "key": null
   },
   "way/1114974351": {
@@ -1509,6 +1526,11 @@
   "way/1571872703": {
    "cat": "stadium",
    "date": "2026-11-20",
+   "key": null
+  },
+  "way/1571872704": {
+   "cat": "stadium",
+   "date": "2026-12-21",
    "key": null
   },
   "way/1579991516": {
@@ -2358,7 +2380,7 @@
   },
   "way/wide:great_sand_dunes": {
    "cat": "dune",
-   "date": "2026-11-06",
+   "date": "2026-12-21",
    "key": null
   },
   "way/wide:lake_providence": {
@@ -2383,7 +2405,7 @@
   },
   "way/wide:parking_lot-w741164785": {
    "cat": "parking_lot",
-   "date": "2026-11-06",
+   "date": "2026-12-21",
    "key": null
   },
   "way/wide:sleeping_bear": {
