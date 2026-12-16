@@ -447,12 +447,24 @@
    "golf",
    "water_tower",
    "small_plane"
+  ],
+  "2026-12-23": [
+   "dune",
+   "parking_lot",
+   "roundabout",
+   "tennis",
+   "slipway"
   ]
  },
  "used": {
   "node/10220872427": {
    "cat": "water_tower",
    "date": "2026-12-03",
+   "key": null
+  },
+  "node/10282421579": {
+   "cat": "slipway",
+   "date": "2026-12-23",
    "key": null
   },
   "node/10974620331": {
@@ -1860,6 +1872,11 @@
    "date": "2026-12-03",
    "key": null
   },
+  "way/406270272": {
+   "cat": "tennis",
+   "date": "2026-12-23",
+   "key": null
+  },
   "way/406270280": {
    "cat": "tennis",
    "date": "2026-10-22",
@@ -2355,6 +2372,11 @@
    "date": "2026-10-27",
    "key": null
   },
+  "way/946416795": {
+   "cat": "roundabout",
+   "date": "2026-12-23",
+   "key": "roundabout:maison lafitte"
+  },
   "way/959552987": {
    "cat": "storage_tank",
    "date": "2026-12-06",
@@ -2417,7 +2439,7 @@
   },
   "way/wide:coral_pink": {
    "cat": "dune",
-   "date": "2026-11-08",
+   "date": "2026-12-23",
    "key": null
   },
   "way/wide:great_sand_dunes": {
@@ -2437,7 +2459,7 @@
   },
   "way/wide:parking_lot-w215115539": {
    "cat": "parking_lot",
-   "date": "2026-11-07",
+   "date": "2026-12-23",
    "key": null
   },
   "way/wide:parking_lot-w328032133": {
