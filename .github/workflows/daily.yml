@@ -67,18 +67,15 @@ jobs:
           git add puzzles generator/history.json p assets/cards
           git diff --cached --quiet && echo "no changes" || (git commit -m "Puzzles $(date -u +%F)" && git push)
 
-  deploy:
+  build:
     needs: [generate]
     if: always() && (needs.generate.result == 'success' || needs.generate.result == 'skipped')
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      pages: write             # publish to GitHub Pages
-      id-token: write          # required by deploy-pages
-      actions: read            # wait-for-artifact step lists this run's artifacts
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      pages: read              # configure-pages reads the Pages base URL
+    outputs:
+      artifact: ${{ steps.name.outputs.artifact }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4.4.0
         with: { ref: main, persist-credentials: false }
@@ -99,20 +96,25 @@ jobs:
           mkdir _site
           cp -r index.html embed.html hidden.html config.js assets puzzles hidden p .nojekyll _site/
           rm -f _site/puzzles/*.json.bak
+      - id: name
+        run: echo "artifact=github-pages-${{ github.run_attempt }}" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa   # v3.0.1
-        with: { path: _site, name: "github-pages-${{ github.run_attempt }}" }   # unique per attempt so "re-run failed jobs" works
-      - name: Wait for Pages artifact to be listable
-        env:
-          GH_TOKEN: ${{ github.token }}
-          ART: github-pages-${{ github.run_attempt }}
-        run: |
-          # deploy-pages has failed right after upload with "Found 0 artifact(s)" (artifact API lag)
-          for i in $(seq 1 24); do
-            n=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts?name=$ART" --jq '.total_count' || echo 0)
-            [ "$n" -ge 1 ] && { echo "artifact visible after $((i*5))s"; exit 0; }
-            sleep 5
-          done
-          echo "artifact still not listed after 120s; trying deploy anyway"
+        with: { path: _site, name: "${{ steps.name.outputs.artifact }}" }
+
+  # Separate job: deploy-pages intermittently finds 0 artifacts when it runs in the
+  # same job right after upload (actions/deploy-pages issue, Oct-Nov 2026).
+  deploy:
+    needs: [build]
+    if: always() && needs.build.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write             # publish to GitHub Pages
+      id-token: write          # required by deploy-pages
+      actions: read            # read the build job's artifact
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e   # v4.0.5
-        with: { artifact_name: "github-pages-${{ github.run_attempt }}" }
+        with: { artifact_name: "${{ needs.build.outputs.artifact }}" }
