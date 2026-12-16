@@ -440,6 +440,13 @@
    "parking_lot",
    "roundabout",
    "slipway"
+  ],
+  "2026-12-22": [
+   "wastewater",
+   "baseball",
+   "golf",
+   "water_tower",
+   "small_plane"
   ]
  },
  "used": {
@@ -603,6 +610,11 @@
    "date": "2026-11-01",
    "key": null
   },
+  "node/8357661245": {
+   "cat": "water_tower",
+   "date": "2026-12-22",
+   "key": null
+  },
   "node/8703564564": {
    "cat": "slipway",
    "date": "2026-11-22",
@@ -700,7 +712,7 @@
   },
   "node/wide:pib1": {
    "cat": "small_plane",
-   "date": "2026-11-07",
+   "date": "2026-12-22",
    "key": null
   },
   "node/wide:pib2": {
@@ -836,6 +848,11 @@
   "way/1064934514": {
    "cat": "wastewater",
    "date": "2026-11-23",
+   "key": null
+  },
+  "way/1080146696": {
+   "cat": "wastewater",
+   "date": "2026-12-22",
    "key": null
   },
   "way/1085680541": {
@@ -1978,6 +1995,11 @@
    "date": "2026-12-09",
    "key": "pier:causeway park short pier"
   },
+  "way/606701227": {
+   "cat": "baseball",
+   "date": "2026-12-22",
+   "key": null
+  },
   "way/619372818": {
    "cat": "marina",
    "date": "2026-12-05",
@@ -2161,6 +2183,11 @@
   "way/801424945": {
    "cat": "golf",
    "date": "2026-11-28",
+   "key": null
+  },
+  "way/801441766": {
+   "cat": "golf",
+   "date": "2026-12-22",
    "key": null
   },
   "way/812688337": {
