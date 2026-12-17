@@ -454,6 +454,13 @@
    "roundabout",
    "tennis",
    "slipway"
+  ],
+  "2026-12-24": [
+   "baseball",
+   "oxbow",
+   "golf",
+   "water_tower",
+   "substation"
   ]
  },
  "used": {
@@ -645,6 +652,11 @@
   "node/9816323110": {
    "cat": "slipway",
    "date": "2026-11-29",
+   "key": null
+  },
+  "node/9816411122": {
+   "cat": "water_tower",
+   "date": "2026-12-24",
    "key": null
   },
   "node/9910673055": {
@@ -960,6 +972,11 @@
   "way/1145591036": {
    "cat": "roundabout",
    "date": "2026-10-23",
+   "key": null
+  },
+  "way/1151179913": {
+   "cat": "substation",
+   "date": "2026-12-24",
    "key": null
   },
   "way/1151207645": {
@@ -1432,6 +1449,11 @@
    "date": "2026-11-24",
    "key": null
   },
+  "way/1467732559": {
+   "cat": "baseball",
+   "date": "2026-12-24",
+   "key": null
+  },
   "way/1469983059": {
    "cat": "baseball",
    "date": "2026-11-12",
@@ -1555,6 +1577,11 @@
   "way/1563351622": {
    "cat": "slipway",
    "date": "2026-11-30",
+   "key": null
+  },
+  "way/1564258552": {
+   "cat": "golf",
+   "date": "2026-12-24",
    "key": null
   },
   "way/1571494675": {
@@ -2454,7 +2481,7 @@
   },
   "way/wide:lake_providence": {
    "cat": "oxbow",
-   "date": "2026-11-09",
+   "date": "2026-12-24",
    "key": null
   },
   "way/wide:parking_lot-w139530597": {
