@@ -408,7 +408,7 @@
   ],
   "2026-12-17": [
    "wastewater",
-   "field",
+   "baseball",
    "substation",
    "golf",
    "water_tower"
@@ -1840,6 +1840,11 @@
   "way/380865666": {
    "cat": "substation",
    "date": "2026-12-18",
+   "key": null
+  },
+  "way/389765412": {
+   "cat": "baseball",
+   "date": "2026-12-17",
    "key": null
   },
   "way/39616030": {
