@@ -461,6 +461,13 @@
    "golf",
    "water_tower",
    "substation"
+  ],
+  "2026-12-25": [
+   "airliner",
+   "tennis",
+   "cemetery",
+   "water_tower",
+   "slipway"
   ]
  },
  "used": {
@@ -664,6 +671,11 @@
    "date": "2026-10-20",
    "key": null
   },
+  "node/9969000805": {
+   "cat": "water_tower",
+   "date": "2026-12-25",
+   "key": null
+  },
   "node/wide:capulin": {
    "cat": "volcano",
    "date": "2026-11-16",
@@ -736,7 +748,7 @@
   },
   "node/wide:msyH1": {
    "cat": "airliner",
-   "date": "2026-11-10",
+   "date": "2026-12-25",
    "key": null
   },
   "node/wide:pib1": {
@@ -1379,6 +1391,11 @@
    "date": "2026-11-23",
    "key": null
   },
+  "way/1416419819": {
+   "cat": "cemetery",
+   "date": "2026-12-25",
+   "key": "cemetery:gipson cemetery"
+  },
   "way/1428895492": {
    "cat": "wastewater",
    "date": "2026-12-10",
@@ -1602,6 +1619,11 @@
   "way/1579991516": {
    "cat": "pier",
    "date": "2026-12-15",
+   "key": null
+  },
+  "way/1583558914": {
+   "cat": "slipway",
+   "date": "2026-12-25",
    "key": null
   },
   "way/166066620": {
@@ -2282,6 +2304,11 @@
   "way/827568876": {
    "cat": "tennis",
    "date": "2026-12-11",
+   "key": null
+  },
+  "way/827568886": {
+   "cat": "tennis",
+   "date": "2026-12-25",
    "key": null
   },
   "way/827568905": {
