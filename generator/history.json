@@ -468,6 +468,13 @@
    "cemetery",
    "water_tower",
    "slipway"
+  ],
+  "2026-12-26": [
+   "meander",
+   "pier",
+   "roundabout",
+   "substation",
+   "cemetery"
   ]
  },
  "used": {
@@ -693,7 +700,7 @@
   },
   "node/wide:horseshoe_bend": {
    "cat": "meander",
-   "date": "2026-11-10",
+   "date": "2026-12-26",
    "key": null
   },
   "node/wide:lava_butte": {
@@ -1025,6 +1032,11 @@
    "cat": "substation",
    "date": "2026-12-04",
    "key": null
+  },
+  "way/1151416801": {
+   "cat": "substation",
+   "date": "2026-12-26",
+   "key": "substation:fish river regulating station"
   },
   "way/1151416807": {
    "cat": "substation",
@@ -1836,6 +1848,11 @@
    "date": "2026-11-11",
    "key": null
   },
+  "way/360939135": {
+   "cat": "roundabout",
+   "date": "2026-12-26",
+   "key": "roundabout:logan lane"
+  },
   "way/361476366": {
    "cat": "pier",
    "date": "2026-10-26",
@@ -1880,6 +1897,11 @@
    "cat": "stadium",
    "date": "2026-10-26",
    "key": "stadium:larry gilbert stadium"
+  },
+  "way/377341081": {
+   "cat": "cemetery",
+   "date": "2026-12-26",
+   "key": "cemetery:tomb of unknown confederate soldier"
   },
   "way/380865653": {
    "cat": "substation",
@@ -1975,6 +1997,11 @@
    "cat": "roundabout",
    "date": "2026-12-09",
    "key": "roundabout:lakewood drive"
+  },
+  "way/478387904": {
+   "cat": "pier",
+   "date": "2026-12-26",
+   "key": null
   },
   "way/478785839": {
    "cat": "slipway",
