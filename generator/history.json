@@ -973,6 +973,11 @@
    "date": "2026-12-05",
    "key": null
   },
+  "way/1137470979": {
+   "cat": "bridge",
+   "date": "2026-12-20",
+   "key": null
+  },
   "way/1137499006": {
    "cat": "bridge",
    "date": "2026-12-01",
@@ -1932,6 +1937,11 @@
    "cat": "cemetery",
    "date": "2026-10-25",
    "key": "cemetery:mcdonoghville cemetery"
+  },
+  "way/40431243": {
+   "cat": "cemetery",
+   "date": "2026-12-20",
+   "key": "cemetery:silverhill cemetery"
   },
   "way/405689852": {
    "cat": "baseball",
