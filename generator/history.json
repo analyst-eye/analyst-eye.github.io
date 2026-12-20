@@ -475,6 +475,13 @@
    "roundabout",
    "substation",
    "cemetery"
+  ],
+  "2026-12-27": [
+   "stadium",
+   "volcano",
+   "golf",
+   "small_plane",
+   "storage_tank"
   ]
  },
  "used": {
@@ -705,7 +712,7 @@
   },
   "node/wide:lava_butte": {
    "cat": "volcano",
-   "date": "2026-11-12",
+   "date": "2026-12-27",
    "key": null
   },
   "node/wide:msyA1": {
@@ -740,7 +747,7 @@
   },
   "node/wide:msyC4": {
    "cat": "small_plane",
-   "date": "2026-11-12",
+   "date": "2026-12-27",
    "key": null
   },
   "node/wide:msyC5": {
@@ -921,6 +928,11 @@
   "way/1088042263": {
    "cat": "tennis",
    "date": "2026-10-27",
+   "key": null
+  },
+  "way/1093290539": {
+   "cat": "golf",
+   "date": "2026-12-27",
    "key": null
   },
   "way/1096705393": {
@@ -1447,6 +1459,11 @@
    "cat": "wastewater",
    "date": "2026-11-02",
    "key": null
+  },
+  "way/1456320666": {
+   "cat": "stadium",
+   "date": "2026-12-27",
+   "key": "stadium:victory field"
   },
   "way/1460812091": {
    "cat": "substation",
@@ -2266,6 +2283,11 @@
   "way/705835950": {
    "cat": "storage_tank",
    "date": "2026-10-25",
+   "key": null
+  },
+  "way/717765239": {
+   "cat": "storage_tank",
+   "date": "2026-12-27",
    "key": null
   },
   "way/72108363": {
