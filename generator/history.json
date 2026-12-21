@@ -482,6 +482,13 @@
    "golf",
    "small_plane",
    "storage_tank"
+  ],
+  "2026-12-28": [
+   "stadium",
+   "airliner",
+   "roundabout",
+   "cemetery",
+   "slipway"
   ]
  },
  "used": {
@@ -588,6 +595,11 @@
   "node/5214879191": {
    "cat": "water_tower",
    "date": "2026-12-17",
+   "key": null
+  },
+  "node/5214879206": {
+   "cat": "slipway",
+   "date": "2026-12-28",
    "key": null
   },
   "node/5233068381": {
@@ -717,7 +729,7 @@
   },
   "node/wide:msyA1": {
    "cat": "airliner",
-   "date": "2026-11-13",
+   "date": "2026-12-28",
    "key": null
   },
   "node/wide:msyA2": {
@@ -1880,6 +1892,11 @@
    "date": "2026-11-11",
    "key": null
   },
+  "way/356187792": {
+   "cat": "roundabout",
+   "date": "2026-12-28",
+   "key": "roundabout:blakeley ridge drive"
+  },
   "way/360939135": {
    "cat": "roundabout",
    "date": "2026-12-26",
@@ -2140,6 +2157,11 @@
    "date": "2026-12-22",
    "key": null
   },
+  "way/606701320": {
+   "cat": "stadium",
+   "date": "2026-12-28",
+   "key": "stadium:gold mine on airline"
+  },
   "way/619372818": {
    "cat": "marina",
    "date": "2026-12-05",
@@ -2344,6 +2366,11 @@
    "cat": "cemetery",
    "date": "2026-12-20",
    "key": "cemetery:galloway cemetery"
+  },
+  "way/812695935": {
+   "cat": "cemetery",
+   "date": "2026-12-28",
+   "key": "cemetery:blackwell cemetery"
   },
   "way/812696333": {
    "cat": "cemetery",
