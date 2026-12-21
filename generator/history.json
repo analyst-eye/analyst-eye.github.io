@@ -437,7 +437,7 @@
   "2026-12-21": [
    "dune",
    "stadium",
-   "parking_lot",
+   "storage_tank",
    "roundabout",
    "slipway"
   ],
@@ -1280,6 +1280,11 @@
    "date": "2026-12-06",
    "key": null
   },
+  "way/1307322535": {
+   "cat": "stadium",
+   "date": "2026-12-21",
+   "key": "stadium:saint stanislaus football fieild and track"
+  },
   "way/1307803942": {
    "cat": "marina",
    "date": "2026-11-04",
@@ -1538,6 +1543,11 @@
   "way/1474029971": {
    "cat": "tennis",
    "date": "2026-10-30",
+   "key": null
+  },
+  "way/1480960167": {
+   "cat": "storage_tank",
+   "date": "2026-12-21",
    "key": null
   },
   "way/1482917357": {
