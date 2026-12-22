@@ -443,10 +443,10 @@
   ],
   "2026-12-22": [
    "wastewater",
+   "small_plane",
    "baseball",
    "golf",
-   "water_tower",
-   "small_plane"
+   "water_tower"
   ],
   "2026-12-23": [
    "dune",
@@ -1150,6 +1150,11 @@
   "way/1182325916": {
    "cat": "golf",
    "date": "2026-12-15",
+   "key": null
+  },
+  "way/1182488377": {
+   "cat": "golf",
+   "date": "2026-12-22",
    "key": null
   },
   "way/1211938426": {
