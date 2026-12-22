@@ -489,6 +489,13 @@
    "roundabout",
    "cemetery",
    "slipway"
+  ],
+  "2026-12-29": [
+   "mesa",
+   "baseball",
+   "golf",
+   "water_tower",
+   "small_plane"
   ]
  },
  "used": {
@@ -525,6 +532,11 @@
   "node/1121994896": {
    "cat": "slipway",
    "date": "2026-12-16",
+   "key": null
+  },
+  "node/11345609230": {
+   "cat": "water_tower",
+   "date": "2026-12-29",
    "key": null
   },
   "node/13156775344": {
@@ -714,7 +726,7 @@
   },
   "node/wide:devils_tower": {
    "cat": "mesa",
-   "date": "2026-11-14",
+   "date": "2026-12-29",
    "key": null
   },
   "node/wide:horseshoe_bend": {
@@ -794,7 +806,7 @@
   },
   "node/wide:pib4": {
    "cat": "small_plane",
-   "date": "2026-11-14",
+   "date": "2026-12-29",
    "key": null
   },
   "node/wide:shiprock": {
@@ -920,6 +932,11 @@
   "way/1080146696": {
    "cat": "wastewater",
    "date": "2026-12-22",
+   "key": null
+  },
+  "way/1085658885": {
+   "cat": "golf",
+   "date": "2026-12-29",
    "key": null
   },
   "way/1085680541": {
@@ -1340,6 +1357,11 @@
   "way/1334854646": {
    "cat": "roundabout",
    "date": "2026-10-22",
+   "key": null
+  },
+  "way/1336914804": {
+   "cat": "baseball",
+   "date": "2026-12-29",
    "key": null
   },
   "way/1345361046": {
