@@ -131,8 +131,14 @@ function score(p, s, R, t, hint) {
   const total = Math.max(0, Math.round(acc + speed - (hint ? HINT_PEN : 0)));
   return { d: Math.round(d), acc: Math.round(acc), speed: Math.round(speed), hint: !!hint, score: Math.min(100, total), t: Math.round(t * 10) / 10, ti: nb.i, dk: -1 };
 }
-const sq = s => s >= 80 ? "🟦" : s >= 40 ? "🟧" : "⬛";
-const cls = s => s >= 80 ? "good" : s >= 40 ? "ok" : "miss";
+/* four result levels (share grid, round dots, results rows): a fast clean find (90+: full closeness, quick, no hint),
+   found (full closeness credit at any speed, hint or not; 80+ always counts), close (40+), missed (incl. a decoy pin) */
+const level = r => !r || r.dk >= 0 ? "miss" : r.score >= 90 ? "sharp" : (r.score >= 80 || r.acc >= 80) ? "good" : r.score >= 40 ? "ok" : "miss";
+const SQ = { sharp: "🟩", good: "🟦", ok: "🟨", miss: "⬛" };
+const sq = r => SQ[level(r)];
+const cls = r => level(r);
+// clean sweep: every round found (🟩/🟦) without a hint, in today's scored game only (never practice or a replay)
+const cleanSweep = () => !G.practice && !G.tier && G.results.length === G.P.rounds.length && G.results.every(r => !r.hint && (level(r) === "sharp" || level(r) === "good"));
 const TIER_NAME = { easy: "Easy", medium: "Medium", hard: "Hard" };
 const TIER_SHORT = { easy: "Easy", medium: "Med", hard: "Hard" };
 const isTier = t => Object.prototype.hasOwnProperty.call(TIER_NAME, t);
@@ -179,9 +185,10 @@ function vsText(mine, theirs) {
 const HID = ((window.AE_HIDDEN_INDEX || {}).dates || []).filter(d => isDay(d) && d <= TODAY).sort();
 function bonusHTML() {
   const d = HID[HID.length - 1];
-  if (EMBED || !d || (Date.parse(TODAY + "T12:00:00Z") - Date.parse(d + "T12:00:00Z")) / 864e5 > 6) return "";
+  if (EMBED || !d) return "";
+  const current = (Date.parse(TODAY + "T12:00:00Z") - Date.parse(d + "T12:00:00Z")) / 864e5 <= 6;   // a round is "this week's" for 7 days
   const v = store.get("ae:hidden:" + d), played = v && typeof v.score === "number" && isFinite(v.score);
-  return `<a class="bonusbar" href="hidden.html"><b>Weekly bonus: Hidden</b>${played ? ` · you scored ${Math.round(num(v.score, 0, 100))}/100` : ""}<span>${played ? "See the reveal again" : "Something is under the trees. One photo, one tap, then the LiDAR reveal."}</span></a>`;
+  return `<a class="bonusbar${current ? "" : " old"}" href="hidden.html"><b>${current ? "Weekly bonus: Hidden" : "Hidden · LiDAR bonus"}</b>${played ? ` · you scored ${Math.round(num(v.score, 0, 100))}/100` : ""}<span>${played ? "See the reveal again" : current ? "Something is under the trees. One photo, one tap, then the LiDAR reveal." : "Something is hidden under the trees. Find it, then see it with LiDAR."}</span></a>`;
 }
 const dayPage = ds => `${SITE}p/${ds}.html`;
 
@@ -257,16 +264,17 @@ function replayToday() {
 }
 
 /* ---------- header: title, round dots, score ---------- */
+const embedFullLink = () => EMBED ? ` <a class="efull" href="${esc(SITE)}" target="_blank" rel="noopener">Full site ↗</a>` : "";
 function hud() {
   const tot = G.results.reduce((a, r) => a + r.score, 0);
   const N = G.P.rounds.length;
   const dots = G.P.rounds.map((_, i) => {
     const r = G.results[i];
-    return `<span class="${r ? cls(r.score) : i === G.i ? "cur" : ""}"></span>`;
+    return `<span class="${r ? cls(r) : i === G.i ? "cur" : ""}"></span>`;
   }).join("");
   // Home is offered everywhere except today's own start screen and mid-round of the scored game (no peek-then-restart-the-clock)
   const canHome = G.practice || (G.screen !== "intro" && G.screen !== "round");
-  return `<div class="hud"><span class="hudl">${brandHTML(canHome, G.practice ? ' <span class="tag practice">Practice</span>' : "")}</span>
+  return `<div class="hud"><span class="hudl">${brandHTML(canHome, G.practice ? ' <span class="tag practice">Practice</span>' : "")}${embedFullLink()}</span>
     <span class="dots" aria-label="round ${Math.min(G.i + 1, N)} of ${N}">${dots}</span>
     <span class="hudr"><span class="pts"><b>${tot}</b> pts</span><button class="iconbtn" id="help" aria-label="How to play">?</button></span></div>`;
 }
@@ -526,7 +534,7 @@ function reveal(res, Z) {
   const meters = Math.round(res.d * r.gsd_m), last = G.i >= G.P.rounds.length - 1;
   const side = document.querySelector(".side");
   const dc = res.dk >= 0 && (s.decoys || [])[res.dk];
-  side.innerHTML = `<div class="verdict ${dc ? "decoy" : cls(res.score)}"><span class="word">${dc ? "Decoy!" : verdict(res.score)}</span> <span class="big">${res.score}</span></div>
+  side.innerHTML = `<div class="verdict ${dc ? "decoy" : cls(res)}"><span class="word">${dc ? "Decoy!" : verdict(res.score)}</span> <span class="big">${res.score}</span></div>
     ${dc ? `<p class="note">${esc(dc.clue)}</p>` : `<p class="note">${esc(s.note)}</p>`}${(s.alts || []).length ? `<p class="dim small">There were ${targets(s).length} in this photo. Any of them counts.</p>` : ""}
     ${(s.decoys || []).length ? `<p class="dim small"><span class="dkey"></span>Decoys</p>` : ""}
     <details class="more"><summary>Details</summary><div>${res.d === 0 ? "Right on it" : `${meters} m away`} · closeness ${res.acc}/80 · speed +${res.speed}${res.hint ? ` · hint −${HINT_PEN}` : ""}</div></details>
@@ -544,6 +552,26 @@ function recordStats() {
   st.maxStreak = Math.max(st.maxStreak, st.streak); st.last = G.ds;
   if (total > st.best) { st.best = total; st.bestDate = G.ds; }
   store.set("ae:stats", st);
+  countDone(total);
+}
+/* Anonymous GoatCounter events (cookie-free). Completion: one per finished scored daily game, sent once when its stats are
+   first recorded (never practice, past days or replays): "daily-done-<#>-s<score band>-f<rounds found>", e.g.
+   "daily-done-65-s350-399-f11011"; "-embed" is appended for the X player. Share: "share-<copy|native|x>-<#>".
+   No exact score, times, tap positions or ids. */
+function gcEvent(path, title) {
+  const send = () => { try { window.goatcounter.count({ path, title, event: true }); } catch (e) {} return true; };
+  const ready = () => window.goatcounter && typeof window.goatcounter.count === "function";
+  if (ready()) return send();
+  let tries = 0; const t = setInterval(() => { if (ready() ? send() : ++tries > 20) clearInterval(t); }, 500);   // count.js loads async
+}
+function countDone(total) {
+  const n = G.P.number || dayNum(G.ds), lo = Math.min(450, Math.floor(num(total, 0, 500) / 50) * 50);
+  const found = G.results.map(r => (level(r) === "sharp" || level(r) === "good") ? 1 : 0).join("");
+  gcEvent(`daily-done-${n}-s${lo}-${lo === 450 ? 500 : lo + 49}-f${found}${EMBED ? "-embed" : ""}`, `Analyst Eye #${n} finished`);
+}
+function countShare(kind) {
+  const n = G.tier ? "practice" : (G.P.number || dayNum(G.ds));
+  gcEvent(`share-${kind}-${n}${EMBED ? "-embed" : ""}`, `Analyst Eye share (${kind})`);
 }
 
 /* the dare: the fastest clean find (no hint preferred), else a plain "beat me" */
@@ -563,53 +591,96 @@ function shareText() {
   const total = G.results.reduce((a, r) => a + r.score, 0), hints = G.results.filter(r => r.hint).length;
   const st = loadStats();
   return [G.tier ? `Analyst Eye practice (${TIER_NAME[G.tier]}) 🛰️ ${total}/${G.P.rounds.length * 100}` : `Analyst Eye #${G.P.number || dayNum(G.ds)}${G.practice ? " (practice)" : ""} 🛰️ ${total}/500`,
-    G.results.map(r => sq(r.score)).join(""),
-    [hints ? `💡${hints}` : "", (!G.practice && st && st.streak > 1) ? `🔥${st.streak}` : ""].filter(Boolean).join(" "),
+    G.results.map(sq).join(""),
+    [cleanSweep() ? "🎯 Clean sweep" : "", hints ? `💡${hints}` : "", (!G.practice && st && st.streak > 1) ? `🔥${st.streak}` : ""].filter(Boolean).join(" "),
     canChallenge() ? dareLine() : "",
     shareLink()].filter(Boolean).join("\n");
 }
 
-function archiveHTML() {
+function archiveHTML(noPractice) {
   const past = avail.filter(d => d < TODAY).slice(-30).reverse();
   if (!past.length) return "";
   if (EMBED) return `<a class="btn ghost" href="${esc(SITE)}" target="_blank" rel="noopener">Past puzzles ↗</a>`;
   const q = t => { const u = new URLSearchParams(location.search); u.delete("date"); u.set("practice", t); return "?" + u.toString(); };
-  return `<h3 class="kicker" style="margin:14px 0 4px">Practice by difficulty</h3>
-    <div class="seg">${["easy", "medium", "hard"].map(t => `<a href="${esc(q(t))}" target="_self">${TIER_NAME[t]}</a>`).join("")}</div>
+  return `${noPractice ? "" : `<h3 class="kicker" style="margin:14px 0 4px">Practice by difficulty</h3>
+    <div class="seg">${["easy", "medium", "hard"].map(t => `<a href="${esc(q(t))}" target="_self">${TIER_NAME[t]}</a>`).join("")}</div>`}
     <h3 class="kicker" style="margin:14px 0 4px">Play past days</h3>
     <ul class="list">${past.map(d => { const sc = loadStats().hist[d];
       return `<li><a href="?date=${d}" target="_self">#${dayNum(d)} · ${esc(nice(d))}${sc != null ? ` · ${sc}` : ""}</a></li>`; }).join("")}</ul>`;
+}
+
+/* results screen, full site: quick ways to keep playing after today's game */
+function keepHTML() {
+  if (EMBED) return "";
+  const y = addDays(TODAY, -1), hasY = avail.includes(y);
+  const past = avail.some(d => d < TODAY);
+  if (!hasY && !past && !HID.length) return "";
+  const q = t => { const u = new URLSearchParams(location.search); u.delete("date"); u.delete("c"); u.set("practice", t); return "?" + u.toString(); };
+  const ys = hasY ? loadStats().hist[y] : null;
+  return `<div class="keep" id="keep"><h3 class="kicker">Keep playing</h3><div class="row keepbtns">
+    ${hasY ? `<a class="btn" id="playyday" href="?date=${y}" target="_self">▶ Play yesterday · #${dayNum(y)}${ys != null ? ` <small>· ${ys}</small>` : ""}</a>` : ""}
+    ${HID.length ? `<a class="btn" id="keephidden" href="hidden.html">🛰 Hidden · LiDAR bonus</a>` : ""}</div>
+    ${past ? `<div class="keepline"><span class="dim small">Practice by difficulty</span><div class="seg">${["easy", "medium", "hard"].map(t => `<a href="${esc(q(t))}" target="_self">${TIER_NAME[t]}</a>`).join("")}</div></div>` : ""}</div>`;
+}
+
+/* "Tomorrow's hardest find: a lighthouse." Only the target type (label) of tomorrow's hardest round, never its photo,
+   clue or answer; omitted when tomorrow's file isn't published yet. Not part of the share text or the /p/ page meta tags. */
+const withArticle = l => { const w = String(l).toLowerCase(); return /s$/.test(w) ? w : (/^[aeiou]/.test(w) ? "an " : "a ") + w; };
+function showTeaser() {
+  const el = document.getElementById("teaser"), nx = addDays(TODAY, 1);
+  if (!el || !(IDX.dates || []).includes(nx)) return;
+  loadPuzzle(nx).then(P => {
+    const r = (P.rounds || []).reduce((a, x) => (!a || (x.dscore || 0) > (a.dscore || 0)) ? x : a, null);
+    if (!r || typeof r.label !== "string" || !r.label || !document.body.contains(el)) return;
+    el.textContent = `Tomorrow's hardest find: ${withArticle(r.label)}.`; el.hidden = false;
+  }, () => {});
 }
 
 function end() {
   G.i = G.P.rounds.length; G.screen = "end";
   const N = G.P.rounds.length, total = G.results.reduce((a, r) => a + r.score, 0), text = shareText();
   const st = loadStats();
+  // return hooks, today's finished scored game on the full site only (not practice, past days, replays or the X player)
+  const daily = !EMBED && !G.practice && !G.tier && G.ds === TODAY && G.results.length === N;
+  const nudge = daily && !store.get("ae:nudge");   // shown once, ever; the flag is set as soon as it has been shown
+  if (nudge) store.set("ae:nudge", 1);
+  const host = SITE.replace(/^https?:\/\//, "").replace(/\/$/, "");
+  const canNative = typeof navigator.share === "function";
   const intent = "https://x.com/intent/tweet?text=" + encodeURIComponent(text);
   const title = G.tier ? `Practice · ${TIER_NAME[G.tier]}` : `Analyst Eye #${G.P.number || dayNum(G.ds)} · ${nice(G.ds)}${G.practice ? " · practice" : ""}`;
   const rows = G.P.rounds.map((r, i) => { const x = G.results[i] || { score: 0 };
     return `<li class="rrow"><button type="button" class="rbtn" aria-expanded="false" data-i="${i}">
-      <span class="sqr ${cls(x.score)}" aria-hidden="true"></span><span class="rname">${esc(r.label)}</span>
+      <span class="sqr ${cls(G.results[i])}" aria-hidden="true"></span><span class="rname">${esc(r.label)}</span>
       <span class="rtier t-${esc(r.tier || "")}">${TIER_SHORT[r.tier] || ""}</span><span class="rpts">${x.score}</span><span class="chev" aria-hidden="true">›</span></button>
       <div class="rdetail" hidden></div></li>`; }).join("");
   const stats = G.practice ? `Practice doesn't count toward your stats`
     : `Played ${st.played} · Streak ${st.streak} · Best ${st.best} · Next puzzle in ${untilMidnight()}`;
   const again = G.ds === TODAY && !G.tier && avail.includes(TODAY) && todayDone();
-  h(`<div class="hud"><span class="hudl">${brandHTML(true, G.practice ? ' <span class="tag practice">Practice</span>' : "")}</span><button class="iconbtn" id="help" aria-label="How to play">?</button></div>
+  const keep = keepHTML();
+  h(`<div class="hud"><span class="hudl">${brandHTML(true, G.practice ? ' <span class="tag practice">Practice</span>' : "")}${embedFullLink()}</span><button class="iconbtn" id="help" aria-label="How to play">?</button></div>
     <section class="results" aria-label="Results">
-      <div class="rhead"><div class="kicker">${esc(title)}</div><div class="total"><b>${total}</b><span>/${N * 100}</span></div></div>
+      <div class="rhead"><div class="kicker">${esc(title)}${cleanSweep() ? `<span class="sweep">🎯 Clean sweep</span>` : ""}</div><div class="total"><b>${total}</b><span>/${N * 100}</span></div></div>
       ${chal() ? `<p class="vs ${total > chal().total ? "win" : total < chal().total ? "lose" : ""}" id="vs">Friend: ${chal().total} · <b>${esc(vsText(total, chal().total))}</b></p>` : ""}
       <ol class="rtable">${rows}</ol>
-      <div class="row"><a class="btn x grow" id="sharex" href="${esc(intent)}" target="_blank" rel="noopener">𝕏 Share on X</a>
-        <button type="button" class="btn ghost iconcopy" id="copy" aria-label="Copy result" title="Copy result"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button></div>
+      <div class="row sharebtns">${canNative ? `<button type="button" class="btn primary grow" id="sharenative">Share result</button>` : ""}<a class="btn ${canNative ? "ghost" : "x grow"}" id="sharex" href="${esc(intent)}" target="_blank" rel="noopener">𝕏 Share on X</a>
+        <button type="button" class="btn ghost copybtn" id="copy" aria-label="Copy result" title="Copy result"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>Copy</button></div>
+      <p class="legend" aria-label="Grid key"><span class="sqr sharp"></span>fast find 90+ <span class="sqr good"></span>found <span class="sqr ok"></span>close <span class="sqr miss"></span>missed</p>
       <div class="nav"><button type="button" class="lnk" id="homebtn">← Home</button>${again ? `<button type="button" class="lnk" id="again">↻ Play again${G.practice ? "" : " <small>(practice)</small>"}</button>` : ""}</div>
       <p class="quiet" id="stats">${stats}</p>
-      ${bonusHTML()}
+      ${daily ? `<p class="quiet teaser" id="teaser" hidden></p>` : ""}
+      ${nudge ? `<p class="nudge" id="nudge"><span>🔖 Bookmark <a href="${esc(SITE)}" target="_self">${esc(host)}</a>: new puzzle at midnight Central</span><button type="button" class="nudgex" id="nudgex" aria-label="Dismiss">×</button></p>` : ""}
+      ${keep}
+      ${EMBED ? bonusHTML() : ""}
       ${EMBED ? `<p class="quiet"><a href="${esc(SITE)}" target="_blank" rel="noopener">Past puzzles ↗</a></p>` : ""}
     </section>
-    ${EMBED ? "" : `<div class="results more">${archiveHTML()}</div>`}`);
+    ${EMBED ? "" : `<div class="results more">${archiveHTML(!!keep)}</div>`}`);
   bindHud();
-  document.getElementById("copy").onclick = () => copy(text);
+  document.getElementById("copy").onclick = () => { copy(text); countShare("copy"); };
+  const sx = document.getElementById("sharex"); sx.addEventListener("click", () => countShare("x"));
+  const sn = document.getElementById("sharenative");
+  if (sn) sn.onclick = () => { countShare("native"); try { navigator.share({ text }).catch(() => {}); } catch (e) { copy(text); } };
+  const nb = document.getElementById("nudgex"); if (nb) nb.onclick = () => { const n = document.getElementById("nudge"); if (n) n.remove(); };
+  if (daily) showTeaser();
   document.getElementById("homebtn").onclick = goHome;
   const ag = document.getElementById("again"); if (ag) ag.onclick = replayToday;
   app.querySelectorAll(".rbtn").forEach(btn => btn.onclick = () => {
