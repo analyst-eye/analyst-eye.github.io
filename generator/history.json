@@ -496,6 +496,13 @@
    "golf",
    "water_tower",
    "small_plane"
+  ],
+  "2026-12-30": [
+   "wastewater",
+   "parking_lot",
+   "roundabout",
+   "tennis",
+   "slipway"
   ]
  },
  "used": {
@@ -553,6 +560,11 @@
    "cat": "slipway",
    "date": "2026-12-20",
    "key": "slipway:possum walk kayak launch"
+  },
+  "node/13229166951": {
+   "cat": "slipway",
+   "date": "2026-12-30",
+   "key": "slipway:logtown boat launch"
   },
   "node/13241035755": {
    "cat": "storage_tank",
@@ -997,6 +1009,11 @@
   "way/1118446617": {
    "cat": "field",
    "date": "2026-10-21",
+   "key": null
+  },
+  "way/1118605988": {
+   "cat": "roundabout",
+   "date": "2026-12-30",
    "key": null
   },
   "way/1121009493": {
@@ -1484,6 +1501,11 @@
    "date": "2026-12-07",
    "key": null
   },
+  "way/1443939396": {
+   "cat": "tennis",
+   "date": "2026-12-30",
+   "key": null
+  },
   "way/1443939397": {
    "cat": "tennis",
    "date": "2026-11-06",
@@ -1557,6 +1579,11 @@
   "way/1471868451": {
    "cat": "water_tower",
    "date": "2026-11-03",
+   "key": null
+  },
+  "way/1472579640": {
+   "cat": "wastewater",
+   "date": "2026-12-30",
    "key": null
   },
   "way/1472579921": {
@@ -2651,7 +2678,7 @@
   },
   "way/wide:parking_lot-w328032133": {
    "cat": "parking_lot",
-   "date": "2026-11-14",
+   "date": "2026-12-30",
    "key": null
   },
   "way/wide:parking_lot-w741164785": {
