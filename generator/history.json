@@ -503,6 +503,13 @@
    "roundabout",
    "tennis",
    "slipway"
+  ],
+  "2026-12-31": [
+   "field",
+   "pier",
+   "golf",
+   "parking_lot",
+   "water_tower"
   ]
  },
  "used": {
@@ -699,6 +706,11 @@
   "node/8703564564": {
    "cat": "slipway",
    "date": "2026-11-22",
+   "key": null
+  },
+  "node/8923708785": {
+   "cat": "water_tower",
+   "date": "2026-12-31",
    "key": null
   },
   "node/9780285019": {
@@ -1020,6 +1032,11 @@
    "cat": "pool",
    "date": "2026-12-05",
    "key": "pool:wavepool"
+  },
+  "way/113616714": {
+   "cat": "field",
+   "date": "2026-12-31",
+   "key": null
   },
   "way/1137452639": {
    "cat": "bridge",
@@ -1821,6 +1838,11 @@
    "date": "2026-11-09",
    "key": null
   },
+  "way/261122707": {
+   "cat": "pier",
+   "date": "2026-12-31",
+   "key": "pier:city park fishing pier"
+  },
   "way/262766647": {
    "cat": "substation",
    "date": "2026-11-19",
@@ -2411,6 +2433,11 @@
    "date": "2026-11-28",
    "key": null
   },
+  "way/801427351": {
+   "cat": "golf",
+   "date": "2026-12-31",
+   "key": null
+  },
   "way/801441766": {
    "cat": "golf",
    "date": "2026-12-22",
@@ -2668,7 +2695,7 @@
   },
   "way/wide:parking_lot-w139530597": {
    "cat": "parking_lot",
-   "date": "2026-11-15",
+   "date": "2026-12-31",
    "key": null
   },
   "way/wide:parking_lot-w215115539": {
