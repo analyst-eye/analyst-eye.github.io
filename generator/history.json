@@ -510,6 +510,13 @@
    "golf",
    "parking_lot",
    "water_tower"
+  ],
+  "2027-01-01": [
+   "baseball",
+   "airliner",
+   "substation",
+   "water_tower",
+   "slipway"
   ]
  },
  "used": {
@@ -596,6 +603,11 @@
   "node/3581055293": {
    "cat": "slipway",
    "date": "2026-12-06",
+   "key": null
+  },
+  "node/3669409127": {
+   "cat": "slipway",
+   "date": "2027-01-01",
    "key": null
   },
   "node/3669428470": {
@@ -805,7 +817,7 @@
   },
   "node/wide:msyE1": {
    "cat": "airliner",
-   "date": "2026-11-17",
+   "date": "2027-01-01",
    "key": null
   },
   "node/wide:msyH1": {
@@ -1208,6 +1220,11 @@
    "date": "2026-12-22",
    "key": null
   },
+  "way/1185981122": {
+   "cat": "water_tower",
+   "date": "2027-01-01",
+   "key": "water_tower:dauphin island water tower"
+  },
   "way/1211938426": {
    "cat": "water_tower",
    "date": "2026-11-10",
@@ -1343,6 +1360,11 @@
    "date": "2026-10-20",
    "key": "marina:river yacht basin marina"
   },
+  "way/1295022706": {
+   "cat": "substation",
+   "date": "2027-01-01",
+   "key": null
+  },
   "way/1302519690": {
    "cat": "pier",
    "date": "2026-12-06",
@@ -1371,6 +1393,11 @@
   "way/1331259624": {
    "cat": "tennis",
    "date": "2026-11-10",
+   "key": null
+  },
+  "way/1332700154": {
+   "cat": "baseball",
+   "date": "2027-01-01",
    "key": null
   },
   "way/1332700155": {
