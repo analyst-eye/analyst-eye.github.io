@@ -190,13 +190,13 @@ function renderOutline(card) {
   if (card.outline_type === "circle" && Array.isArray(card.outline) && card.outline.length === 3) {
     const [x, y, r] = card.outline;
     cx = x; cy = y; topY = y - r;
+    const halo = document.createElementNS(ns, "circle");
+    halo.setAttribute("cx", x); halo.setAttribute("cy", y); halo.setAttribute("r", r);
+    halo.setAttribute("fill", "none"); halo.setAttribute("stroke", "rgba(5,8,11,0.78)"); halo.setAttribute("stroke-width", "8");
+    svg.appendChild(halo);
     const c = document.createElementNS(ns, "circle");
-    c.setAttribute("cx", x);
-    c.setAttribute("cy", y);
-    c.setAttribute("r", r);
-    c.setAttribute("fill", "rgba(255,176,46,0.10)");
-    c.setAttribute("stroke", stroke);
-    c.setAttribute("stroke-width", "4");
+    c.setAttribute("cx", x); c.setAttribute("cy", y); c.setAttribute("r", r);
+    c.setAttribute("fill", "rgba(255,176,46,0.12)"); c.setAttribute("stroke", stroke); c.setAttribute("stroke-width", "4");
     svg.appendChild(c);
   } else if (Array.isArray(card.outline) && card.outline.length >= 2) {
     const xs = card.outline.map(p => p[0]);
@@ -205,11 +205,21 @@ function renderOutline(card) {
     cy = (Math.min(...ys) + Math.max(...ys)) / 2;
     topY = Math.min(...ys);
     const pts = card.outline.map(p => p[0] + "," + p[1]).join(" ");
-    const el = document.createElementNS(ns, card.outline_type === "polygon" ? "polygon" : "polyline");
+    const tag = card.outline_type === "polygon" ? "polygon" : "polyline";
+    const isLine = card.outline_type !== "polygon";
+    const halo = document.createElementNS(ns, tag);
+    halo.setAttribute("points", pts);
+    halo.setAttribute("fill", "none");
+    halo.setAttribute("stroke", "rgba(5,8,11,0.82)");
+    halo.setAttribute("stroke-width", isLine ? "12" : "8");
+    halo.setAttribute("stroke-linejoin", "round");
+    halo.setAttribute("stroke-linecap", "round");
+    svg.appendChild(halo);
+    const el = document.createElementNS(ns, tag);
     el.setAttribute("points", pts);
-    el.setAttribute("fill", card.outline_type === "polygon" ? "rgba(255,176,46,0.12)" : "none");
+    el.setAttribute("fill", isLine ? "none" : "rgba(255,176,46,0.12)");
     el.setAttribute("stroke", stroke);
-    el.setAttribute("stroke-width", "4.5");
+    el.setAttribute("stroke-width", isLine ? "6" : "4.5");
     el.setAttribute("stroke-linejoin", "round");
     el.setAttribute("stroke-linecap", "round");
     svg.appendChild(el);
@@ -344,6 +354,14 @@ function handleChoice(vote) {
       badge.textContent = "✕ Not quite · Gold check";
     }
     $("goldReason").textContent = card.gold_reason || "Gold check complete.";
+    let featCy = 320;
+    if (card.outline_type === "circle" && Array.isArray(card.outline)) featCy = card.outline[1];
+    else if (Array.isArray(card.outline) && card.outline.length) {
+      const ys = card.outline.map(p => p[1]);
+      featCy = (Math.min(...ys) + Math.max(...ys)) / 2;
+    }
+    ov.style.top = featCy > 340 ? "46px" : "auto";
+    ov.style.bottom = featCy > 340 ? "auto" : "10px";
     ov.hidden = false;
     awaitingGoldNext = true;
     setActionsEnabled(false);

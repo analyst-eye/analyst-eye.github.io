@@ -554,7 +554,10 @@ def build_gold_cards(bl_ids, target_gold=60):
         orig_size = puz.get("size", 900)
         for rd in puz.get("rounds", []):
             cat = rd.get("category")
-            if cat not in PUZZLE_CAT_INFO or cat not in WRONG_PAIRS:
+            # Exclude faint/ambiguous hard-round categories (cemetery, lighthouse, slipway, bridge overpasses, small water towers)
+            if cat not in PUZZLE_CAT_INFO or cat not in WRONG_PAIRS or cat in ("cemetery", "lighthouse", "slipway", "bridge", "water_tower"):
+                continue
+            if rd.get("tier") not in ("easy", "medium"):
                 continue
             try:
                 sec = decode_puzzle_secret(rd["secret"], ds)
