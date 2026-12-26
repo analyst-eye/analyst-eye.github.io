@@ -614,12 +614,14 @@ function keepHTML() {
   if (EMBED) return "";
   const y = addDays(TODAY, -1), hasY = avail.includes(y);
   const past = avail.some(d => d < TODAY);
-  if (!hasY && !past && !HID.length) return "";
+  const swipeOn = !!(C.SWIPE_ENABLED || qs.get("swipe") === "1");
+  if (!hasY && !past && !HID.length && !swipeOn) return "";
   const q = t => { const u = new URLSearchParams(location.search); u.delete("date"); u.delete("c"); u.set("practice", t); return "?" + u.toString(); };
   const ys = hasY ? loadStats().hist[y] : null;
   return `<div class="keep" id="keep"><h3 class="kicker">Keep playing</h3><div class="row keepbtns">
     ${hasY ? `<a class="btn" id="playyday" href="?date=${y}" target="_self">▶ Play yesterday · #${dayNum(y)}${ys != null ? ` <small>· ${ys}</small>` : ""}</a>` : ""}
-    ${HID.length ? `<a class="btn" id="keephidden" href="hidden.html">🛰 Hidden · LiDAR bonus</a>` : ""}</div>
+    ${HID.length ? `<a class="btn" id="keephidden" href="hidden.html">🛰 Hidden · LiDAR bonus</a>` : ""}
+    ${swipeOn ? `<a class="btn" id="keepswipe" href="swipe.html">◫ Keep swiping · Map check</a>` : ""}</div>
     ${past ? `<div class="keepline"><span class="dim small">Practice by difficulty</span><div class="seg">${["easy", "medium", "hard"].map(t => `<a href="${esc(q(t))}" target="_self">${TIER_NAME[t]}</a>`).join("")}</div></div>` : ""}</div>`;
 }
 

@@ -1,0 +1,29 @@
+name = "analyst-eye-swipe-worker"
+main = "src/index.js"
+compatibility_date = "2025-10-01"
+
+# account_id is intentionally omitted — set via CLOUDFLARE_ACCOUNT_ID env or wrangler login after AJ approves preview.
+
+[[d1_databases]]
+binding = "DB"
+database_name = "analyst-eye-swipe"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+# Built-in Cloudflare rate limiter (no IP addresses stored in D1 or logs)
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "1001"
+simple = { limit = 60, period = 60 }
+
+[vars]
+ALLOWED_ORIGIN = "https://analyst-eye.github.io"
+MAPROULETTE_BASE_URL = "https://maproulette.org"
+MAPROULETTE_CHALLENGE_ID = "REPLACE_WITH_CHALLENGE_ID"
+MIN_YES_NO_VOTES = "7"
+MIN_CONSENSUS_RATIO = "0.80"
+MAX_UNSURE_RATIO = "0.40"
+DAILY_PUSH_CAP = "20"
+DRY_RUN = "true"
+
+# Required Worker secret (set via `wrangler secret put MAPROULETTE_API_KEY`, NEVER commit):
+#   MAPROULETTE_API_KEY

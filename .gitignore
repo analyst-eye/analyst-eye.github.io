@@ -1,4 +1,7 @@
 generator/.cache/
+generator/swipe/.cache/
+worker/node_modules/
+worker/.wrangler/
 __pycache__/
 *.pyc
 .DS_Store

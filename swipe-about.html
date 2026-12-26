@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1117">
+<title>About Analyst Eye Swipe</title>
+<meta name="description" content="How Analyst Eye Swipe cards work, what data is stored, and how agreed map issues reach OpenStreetMap mappers via MapRoulette.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css?v=12">
+<link rel="stylesheet" href="assets/swipe.css?v=1">
+</head>
+<body class="about-body">
+<main class="about-wrap">
+  <header class="hud" style="margin-bottom:10px">
+    <a class="brand brand-link" href="swipe.html">← Analyst Eye <small>· Swipe</small></a>
+    <a class="pill" href="./" style="text-decoration:none">Daily game</a>
+  </header>
+
+  <h1>How Analyst Eye Swipe works</h1>
+  <p class="lead">A quick map-checking mode that compares OpenStreetMap features against public USDA aerial photos.</p>
+
+  <h2>Where the cards come from</h2>
+  <p>Each card pairs an OpenStreetMap feature (such as a pier, swimming pool, water tower, roundabout, boat ramp, or sports court) with a recent USDA NAIP aerial photo cut from the USGS National Map ImageServer. Feature geometry and timestamps are filtered locally from public Geofabrik extracts for Louisiana, Mississippi, and Alabama. Military sites, prisons, refineries, nuclear plants, shipyards, industrial plants, and sensitive locations are excluded with a buffer.</p>
+
+  <h2>What a swipe does</h2>
+  <ul>
+    <li><b>Yes (swipe right):</b> the aerial photo matches what OpenStreetMap says is there.</li>
+    <li><b>No (swipe left):</b> the map looks wrong or outdated compared with the photo.</li>
+    <li><b>Not sure (swipe up):</b> skipped from agreement counts (use this when trees, shadows, or image quality make it unclear).</li>
+  </ul>
+  <p>About one in five cards is a hidden <b>gold check</b> with a known answer from previously reviewed Analyst Eye puzzles. Gold checks give instant feedback and calibrate your accuracy in your browser. Votes on real cards are only sent once your local gold accuracy is at least 70% over 5 or more gold checks.</p>
+
+  <div class="about-card">
+    <h2 style="margin-top:0">Privacy &amp; anonymous counts</h2>
+    <p style="margin-bottom:0">Analyst Eye Swipe stores <b>counts per card only</b> (yes, no, and not sure totals). There are no accounts, no names, no player IDs, no cookies, and no IP addresses or device IDs stored. Your rank, streak, and seen-card list stay strictly in your own browser's <code>localStorage</code>.</p>
+  </div>
+
+  <h2>How agreed cards reach OpenStreetMap</h2>
+  <p>When a card receives enough calibrated votes (at least 7 yes/no votes, with at least 80% agreement and under 40% "not sure") indicating that the map looks wrong, it is added automatically as a single task to one ongoing <b>MapRoulette</b> challenge. Human OpenStreetMap volunteers review the aerial imagery and decide whether to edit the map or mark the task "Not an Issue."</p>
+  <p><b>No automated edits:</b> Analyst Eye never edits OpenStreetMap directly and never posts automated OSM Notes. Every map change is made by a human mapper.</p>
+
+  <h2>Imagery dates, license &amp; attribution</h2>
+  <ul>
+    <li><b>Map data:</b> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, available under the Open Database License (ODbL).</li>
+    <li><b>Aerial imagery:</b> USDA National Agriculture Imagery Program (NAIP) via USGS The National Map (public domain). Because NAIP flights happen every few years, a feature may have changed since the flight date shown on the card.</li>
+  </ul>
+
+  <h2>Contact &amp; feedback</h2>
+  <p>Questions, bug reports, or mapper feedback: open an issue on the <a href="https://github.com/analyst-eye/analyst-eye.github.io/issues" target="_blank" rel="noopener">Analyst Eye GitHub repository</a>.</p>
+</main>
+</body>
+</html>
