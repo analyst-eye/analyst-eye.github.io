@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1117">
+<title>Analyst Eye · Swipe</title>
+<meta name="description" content="Check real OpenStreetMap features against USDA NAIP aerial photos, one quick swipe at a time.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css?v=12">
+<link rel="stylesheet" href="assets/swipe.css?v=1">
+</head>
+<body class="swipe-body">
+<main class="app swipe" id="swipeApp">
+  <header class="hud">
+    <a class="brand brand-link" href="./" aria-label="Back to Analyst Eye daily game">Analyst Eye <small>· Swipe</small></a>
+    <div class="hudr">
+      <button type="button" class="pill pill-btn" id="streakBtn" aria-label="View streak and rank">Streak <b id="streakNum">0</b></button>
+      <button type="button" class="pill pill-btn" id="rankBtn" aria-label="View rank details"><span id="rankLabel">Recruit</span></button>
+    </div>
+  </header>
+
+  <div class="mode">
+    <span class="lbl" id="modeLabel">Map check · Gulf Coast</span>
+    <span class="cnt" id="modeCount">Card 1 · today 0</span>
+  </div>
+
+  <section class="deck" id="deck" aria-live="polite">
+    <div class="behind" id="behindCard" aria-hidden="true"></div>
+    <article class="card" id="activeCard">
+      <div class="photo" id="photoBox">
+        <img id="cardImg" src="" alt="USDA NAIP aerial photo for map check" draggable="false">
+        <svg class="outline-svg" id="outlineSvg" viewBox="0 0 640 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+        <div class="corner c1" aria-hidden="true"></div>
+        <div class="corner c2" aria-hidden="true"></div>
+        <div class="corner c3" aria-hidden="true"></div>
+        <div class="corner c4" aria-hidden="true"></div>
+        <div class="claim-tag" id="claimTag">Claim</div>
+        <div class="mapped-pill" id="mappedPill" hidden>Mapped: pier</div>
+        <div class="swipe-stamp" id="swipeStamp" aria-hidden="true"></div>
+        <div class="date" id="naipDate">NAIP</div>
+
+        <div class="gold-overlay" id="goldOverlay" hidden role="status">
+          <div class="gold-badge" id="goldBadge">✓ Correct · Gold check</div>
+          <p class="gold-reason" id="goldReason"></p>
+          <button type="button" class="btn primary gold-next" id="goldNextBtn">Next card →</button>
+        </div>
+      </div>
+      <div class="claim">
+        <p class="q" id="claimQ">Loading cards…</p>
+        <p class="sub" id="claimSub">Fetching the map check deck.</p>
+      </div>
+    </article>
+
+    <div class="empty-card" id="emptyCard" hidden>
+      <p class="kicker">Deck complete</p>
+      <h2>You reviewed every card in this deck.</h2>
+      <p class="dim">Your swipes helped review <b id="doneReviewed">0</b> features across Louisiana, Mississippi, and Alabama.</p>
+      <div class="row" style="margin-top:16px">
+        <a class="btn primary" href="./">Back to daily puzzle</a>
+        <button type="button" class="btn" id="resetDeckBtn">Review again</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="status-line" id="statusLine" aria-live="polite"></div>
+
+  <div class="actions" role="group" aria-label="Swipe actions">
+    <button type="button" class="act no" id="btnNo" aria-label="No, swipe left">
+      <span class="ic" aria-hidden="true">←</span>No<small>Swipe left</small>
+    </button>
+    <button type="button" class="act unsure" id="btnUnsure" aria-label="Not sure, swipe up">
+      <span class="ic" aria-hidden="true">↑</span>Not sure<small>Swipe up</small>
+    </button>
+    <button type="button" class="act yes" id="btnYes" aria-label="Yes, swipe right">
+      <span class="ic" aria-hidden="true">→</span>Yes<small>Swipe right</small>
+    </button>
+  </div>
+
+  <div class="stats" aria-label="Session stats">
+    <div class="st-col"><span>Today</span><b id="statToday">0</b><small>Swipes</small></div>
+    <div class="st-col"><span>Gold accuracy</span><b id="statAcc">—</b><small id="statCalib">Calibrating</small></div>
+    <div class="st-col"><span>Reviewed</span><b id="statReviewed">0</b><small id="statImpactLbl">Features</small></div>
+  </div>
+
+  <footer class="foot2">
+    Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors · Imagery USDA NAIP · <a href="swipe-about.html">How it works</a>
+  </footer>
+</main>
+
+<!-- Rank, Streak & Impact Drawer -->
+<div class="modal-backdrop" id="rankModal" hidden role="dialog" aria-modal="true" aria-labelledby="rankModalTitle">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <div>
+        <div class="kicker">Analyst profile · local only</div>
+        <h2 id="rankModalTitle">Recruit</h2>
+      </div>
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close">✕</button>
+    </div>
+
+    <div class="rank-progress-wrap">
+      <div class="rank-progress-top">
+        <span id="rankNextText">Answer 5 gold cards to reach Spotter</span>
+        <span class="mono" id="rankGoldCount">0 / 50 gold</span>
+      </div>
+      <div class="rank-bar"><i id="rankBarFill" style="width:0%"></i></div>
+    </div>
+
+    <div class="profile-grid">
+      <div class="pbox">
+        <span class="plbl">Daily streak</span>
+        <strong id="mStreak">0 days</strong>
+        <small id="mStreakSub">0 / 10 swipes today</small>
+      </div>
+      <div class="pbox">
+        <span class="plbl">Gold accuracy</span>
+        <strong id="mAcc">—</strong>
+        <small id="mVoteWeight">Calibrating votes</small>
+      </div>
+    </div>
+
+    <div class="impact-box" id="impactBox">
+      <span class="plbl">Map impact</span>
+      <p id="mImpactText">Your swipes helped review 0 features across the Gulf Coast.</p>
+    </div>
+
+    <div class="stamps-section">
+      <span class="plbl">Rare-find stamps</span>
+      <div class="stamps-grid" id="stampsGrid"></div>
+    </div>
+
+    <div class="modal-foot">
+      <a class="btn" href="swipe-about.html">How it works &amp; privacy</a>
+      <a class="btn" href="./">Daily puzzle</a>
+    </div>
+  </div>
+</div>
+
+<script src="config.js?v=12"></script>
+<script src="assets/swipe.js?v=1"></script>
+</body>
+</html>

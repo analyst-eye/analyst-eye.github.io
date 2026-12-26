@@ -94,7 +94,7 @@ jobs:
       - name: Stage site
         run: |
           mkdir _site
-          cp -r index.html embed.html hidden.html config.js assets puzzles hidden p .nojekyll _site/
+          cp -r index.html embed.html hidden.html swipe.html swipe-about.html config.js assets puzzles hidden p swipe .nojekyll _site/
           rm -f _site/puzzles/*.json.bak
       - id: name
         run: echo "artifact=github-pages-${{ github.run_attempt }}" >> "$GITHUB_OUTPUT"

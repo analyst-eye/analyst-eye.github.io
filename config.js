@@ -8,5 +8,7 @@ window.AE_CONFIG = {
   LAUNCH_DATE: "2026-10-20",          // puzzle #1 (US Central date)
   TIMEZONE: "America/Chicago",
   ROUND_SECONDS: 30,
-  HINT_PENALTY: 25
+  HINT_PENALTY: 25,
+  SWIPE_ENABLED: true,               // OFF by default until AJ approves preview; test with ?swipe=1
+  SWIPE_API_URL: "https://analyst-eye-swipe-worker.analyst-eye.workers.dev"                   // Cloudflare Worker URL set after Worker deploy
 };
