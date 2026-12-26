@@ -28,3 +28,17 @@
 - Re-shot and visually confirmed all 6 phone screenshots (390×844 @2x) in `preview/`:
   - `swipe-screen.png` (full-length pier with haloed thick amber line), `gold-correct.png` (bright blue pool), `gold-wrong.png` (unmistakable baseball diamond falsely claimed as pier, unobstructed below top-anchored feedback), `rank-streak.png`, `results-entry.png`, `swipe-about.png`.
 - Committed locally to `swipe-mode`. Nothing pushed to `main`, nothing deployed, no MapRoulette API calls made.
+
+## Stage 5: Production Launch (First-Day Dry Run) — COMPLETE (Dec 26, 2026)
+- **MapRoulette API v3 + Challenge:**
+  - Updated `worker/src/index.js` and `worker/test/worker.test.js` to MapRoulette API v3 (`PUT /api/v3/challenges/:id/tasks`, `Authorization: Bearer`, NDJSON full-set upload preserving existing open tasks, exact 9 allowed GeoJSON properties, zero personal data). **9/9 Vitest tests passing.**
+  - Created public MapRoulette challenge **#57670** (*Gulf Coast Aerial Check — Analyst Eye*, 0 tasks, `https://maproulette.org/browse/challenges/57670`) via ephemeral `ADMIN_TOKEN` setup route, then deleted the route and secret.
+  - Redeployed Cloudflare Worker `analyst-eye-swipe-worker` (version `e6a206f6-170e-4333-b730-61753fae2a00`) with `MAPROULETTE_CHALLENGE_ID = "57670"` and `DRY_RUN = "true"` (thresholds unchanged: 7 votes / 80% / 40% unsure / 20/day).
+- **Site & GitHub Pages Deploy:**
+  - Enabled `SWIPE_ENABLED: true` and `SWIPE_API_URL` in `config.js`; added `swipe.html swipe-about.html swipe` to `Stage site` in `.github/workflows/daily.yml`.
+  - Added `worker/scripts/dry-run-report.sh` to inspect `status = 'dry_run'` rows in remote D1.
+  - Rebased `swipe-mode` cleanly onto `origin/main` (`467716c`, `puzzles/` untouched), merged to `main` (`e1ce6a3`), pushed, and verified Pages deploy run **51982007112** succeeded.
+- **Live Verification & D1 Cleanup:**
+  - `/swipe.html`, `/swipe-about.html`, `/swipe/deck.json` (331 cards), and `https://maproulette.org/browse/challenges/57670` all returned HTTP 200.
+  - Headless Chrome (390×844@2x) confirmed live daily Puzzle #68, live results screen with `Keep swiping · Map check`, `/swipe.html`, and `/swipe-about.html` all render cleanly with 0 console errors.
+  - Verified live `POST /vote` (Origin `https://analyst-eye.github.io` -> 200), `GET /stats` (totals only), cross-origin `POST /vote` (`https://evil.example` -> 403), and remote D1 schema (counts only). Deleted test row `ae-ms-4236948a` from `card_votes`; confirmed D1 count = `0` and `GET /stats` `total_votes = 0`.
