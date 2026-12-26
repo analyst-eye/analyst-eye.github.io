@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { createHandler, evaluateConsensus, buildMapRouletteTaskPayload } from "../src/index.js";
+import { createHandler, evaluateConsensus, buildMapRouletteTaskFeature, buildMapRouletteNdjson } from "../src/index.js";
 
 /**
  * Minimal in-memory D1 mock implementing the exact queries used by src/index.js.
@@ -58,6 +58,19 @@ function createMockD1() {
             return { total_votes, cards_with_votes, cards_confirmed_ok, cards_pushed, pushed_today };
           }
           throw new Error("Unhandled first() SQL: " + s);
+        },
+        async all() {
+          const s = sql.replace(/\s+/g, " ").trim();
+          if (s.startsWith("SELECT card_id, yes, no, unsure FROM card_votes WHERE status IN ('pushed', 'pushing')")) {
+            const results = [];
+            for (const r of rows.values()) {
+              if (r.status === "pushed" || r.status === "pushing") {
+                results.push({ card_id: r.card_id, yes: r.yes, no: r.no, unsure: r.unsure });
+              }
+            }
+            return { results };
+          }
+          throw new Error("Unhandled all() SQL: " + s);
         },
         async run() {
           const s = sql.replace(/\s+/g, " ").trim();
@@ -165,12 +178,12 @@ function voteReq(body, origin = "https://analyst-eye.github.io") {
   });
 }
 
-describe("Analyst Eye Swipe Worker", () => {
+describe("Analyst Eye Swipe Worker (MapRoulette API v3)", () => {
   let db, mockFetch, handler;
 
   beforeEach(() => {
     db = createMockD1();
-    mockFetch = vi.fn(async () => new Response(JSON.stringify({ id: 99001 }), { status: 200 }));
+    mockFetch = vi.fn(async () => new Response(JSON.stringify({ created: 1, updated: 0, unchanged: 0, reopened: 0, closed: 0, open_tasks: 1 }), { status: 200 }));
     handler = createHandler(TEST_MANIFEST, mockFetch);
   });
 
@@ -222,13 +235,9 @@ describe("Analyst Eye Swipe Worker", () => {
     const cfg = { minYesNoVotes: 7, minConsensusRatio: 0.80, maxUnsureRatio: 0.40 };
     const meta = TEST_MANIFEST["ae-ms-11111111"];
 
-    // Only 6 yes/no votes
     expect(evaluateConsensus({ yes: 0, no: 6, unsure: 0 }, meta, cfg).reached).toBe(false);
-    // 7 votes but only 71.4% agreement
     expect(evaluateConsensus({ yes: 2, no: 5, unsure: 0 }, meta, cfg).reached).toBe(false);
-    // 7 yes/no votes with 85.7% agreement, but 5 unsure out of 12 total = 41.7% (>= 40%)
     expect(evaluateConsensus({ yes: 1, no: 6, unsure: 5 }, meta, cfg).reached).toBe(false);
-    // 7 yes/no votes, 6 no (85.7%), 4 unsure out of 11 (36.4% < 40%) -> reached & wrong
     const ok = evaluateConsensus({ yes: 1, no: 6, unsure: 4 }, meta, cfg);
     expect(ok.reached).toBe(true);
     expect(ok.mapLooksWrong).toBe(true);
@@ -246,7 +255,7 @@ describe("Analyst Eye Swipe Worker", () => {
     expect(mockFetch).not.toHaveBeenCalled();
   });
 
-  it("pushes valid MapRoulette task payload when map looks wrong and deduplicates future votes", async () => {
+  it("pushes valid MapRoulette v3 NDJSON task payload with Bearer auth, preserves prior tasks, and deduplicates", async () => {
     const env = makeEnv(db);
     await handler.fetch(voteReq({ card_id: "ae-ms-11111111", vote: "yes" }), env);
     for (let i = 0; i < 5; i++) {
@@ -254,50 +263,60 @@ describe("Analyst Eye Swipe Worker", () => {
     }
     expect(mockFetch).not.toHaveBeenCalled();
 
-    // 7th yes/no vote (6 no, 1 yes -> 85.7% no) triggers push
+    // 7th yes/no vote (6 no, 1 yes -> 85.7% no) triggers v3 PUT
     const res = await handler.fetch(voteReq({ card_id: "ae-ms-11111111", vote: "no" }), env);
     const body = await res.json();
     expect(body.status).toBe("pushed");
-    expect(body.maproulette_task_id).toBe("99001");
+    expect(body.maproulette_task_id).toBe("ae-ms-11111111");
     expect(mockFetch).toHaveBeenCalledTimes(1);
 
     const [calledUrl, calledInit] = mockFetch.mock.calls[0];
-    expect(calledUrl).toBe("https://maproulette.org/api/v2/task");
-    expect(calledInit.method).toBe("POST");
-    expect(calledInit.headers.apiKey).toBe("test-secret-key");
+    expect(calledUrl).toBe("https://maproulette.org/api/v3/challenges/42424/tasks");
+    expect(calledInit.method).toBe("PUT");
+    expect(calledInit.headers.Authorization).toBe("Bearer test-secret-key");
+    expect(calledInit.headers["Content-Type"]).toBe("application/x-ndjson");
 
-    const sent = JSON.parse(calledInit.body);
-    expect(sent.name).toBe("way/987654");
-    expect(sent.parent).toBe(42424);
-    expect(sent.geometries.type).toBe("FeatureCollection");
-    expect(sent.geometries.features).toHaveLength(1);
-    const feat = sent.geometries.features[0];
-    expect(feat.id).toBe("way/987654");
+    const lines1 = calledInit.body.split("\n");
+    expect(lines1).toHaveLength(1);
+    const feat = JSON.parse(lines1[0]);
+    expect(feat.type).toBe("Feature");
+    expect(feat.id).toBe("ae-ms-11111111");
     expect(feat.geometry).toEqual({ type: "Point", coordinates: [-89.24567, 30.31234] });
     expect(feat.properties["@id"]).toBe("way/987654");
     expect(feat.properties.ae_claim).toBe("This is a pier.");
     expect(feat.properties.ae_yes).toBe(1);
     expect(feat.properties.ae_no).toBe(6);
     expect(feat.properties.ae_unsure).toBe(0);
-    // Ensure NO personal data fields exist
-    expect(Object.keys(feat.properties).sort()).toEqual(["@id", "ae_card_id", "ae_card_type", "ae_claim", "ae_naip_date", "ae_no", "ae_osm_version", "ae_unsure", "ae_yes"]);
+    // Exact 9 allowed keys, NO personal data and NO reserved mr:* keys
+    expect(Object.keys(feat.properties).sort()).toEqual([
+      "@id", "ae_card_id", "ae_card_type", "ae_claim",
+      "ae_naip_date", "ae_no", "ae_osm_version", "ae_unsure", "ae_yes",
+    ]);
 
     // Extra vote after push must NEVER push again (de-duplication)
     const res2 = await handler.fetch(voteReq({ card_id: "ae-ms-11111111", vote: "no" }), env);
     expect((await res2.json()).status).toBe("pushed");
     expect(mockFetch).toHaveBeenCalledTimes(1);
+
+    // Second card reaches consensus -> v3 PUT must include BOTH cards in NDJSON so card 1 stays open
+    for (let i = 0; i < 7; i++) {
+      await handler.fetch(voteReq({ card_id: "ae-la-22222222", vote: "no" }), env);
+    }
+    expect(mockFetch).toHaveBeenCalledTimes(2);
+    const lines2 = mockFetch.mock.calls[1][1].body.split("\n");
+    expect(lines2).toHaveLength(2);
+    const ids = lines2.map((l) => JSON.parse(l).id).sort();
+    expect(ids).toEqual(["ae-la-22222222", "ae-ms-11111111"]);
   });
 
   it("enforces the daily push cap", async () => {
     const env = makeEnv(db, { DAILY_PUSH_CAP: "1" });
 
-    // Card 1 reaches consensus and pushes (uses cap 1/1)
     for (let i = 0; i < 7; i++) {
       await handler.fetch(voteReq({ card_id: "ae-ms-11111111", vote: "no" }), env);
     }
     expect(mockFetch).toHaveBeenCalledTimes(1);
 
-    // Card 2 reaches consensus on the same day -> capped!
     let lastRes;
     for (let i = 0; i < 7; i++) {
       lastRes = await handler.fetch(voteReq({ card_id: "ae-la-22222222", vote: "no" }), env);

@@ -7,7 +7,7 @@ compatibility_date = "2025-10-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "analyst-eye-swipe"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "c008ad03-be8b-49a1-a961-c5a96d49fecb"
 
 # Built-in Cloudflare rate limiter (no IP addresses stored in D1 or logs)
 [[ratelimits]]
@@ -18,7 +18,7 @@ simple = { limit = 60, period = 60 }
 [vars]
 ALLOWED_ORIGIN = "https://analyst-eye.github.io"
 MAPROULETTE_BASE_URL = "https://maproulette.org"
-MAPROULETTE_CHALLENGE_ID = "REPLACE_WITH_CHALLENGE_ID"
+MAPROULETTE_CHALLENGE_ID = "57670"
 MIN_YES_NO_VOTES = "7"
 MIN_CONSENSUS_RATIO = "0.80"
 MAX_UNSURE_RATIO = "0.40"

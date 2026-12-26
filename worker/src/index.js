@@ -1,5 +1,5 @@
 /**
- * Analyst Eye — Swipe Mode Anonymous Vote & MapRoulette Worker
+ * Analyst Eye — Swipe Mode Anonymous Vote & MapRoulette Worker (API v3)
  *
  * Privacy invariant: stores counts per card_id ONLY in D1.
  * Never reads or stores IP addresses, player IDs, names, or device identifiers.
@@ -53,44 +53,39 @@ export function evaluateConsensus(counts, cardMeta, cfg) {
   };
 }
 
-export function buildMapRouletteTaskPayload(cardId, cardMeta, counts, challengeId) {
+export function buildMapRouletteTaskFeature(cardId, cardMeta, counts) {
   const osmId = cardMeta.osm_id;
   const claim = cardMeta.claim;
   const naipDate = cardMeta.naip_date || "unknown";
-  const instruction =
-    `Analyst Eye players flagged this ${cardMeta.mapped_label || "feature"} (${osmId}) as not matching USDA NAIP imagery (${naipDate}). ` +
-    `Claim shown: "${claim}" (${counts.no} no, ${counts.yes} yes, ${counts.unsure} not sure). ` +
-    `Please compare the OSM feature against current aerial imagery and update or mark "Not an Issue" if the map is already right.`;
-
   return {
-    name: osmId,
-    parent: challengeId,
-    instruction,
-    geometries: {
-      type: "FeatureCollection",
-      features: [
-        {
-          type: "Feature",
-          id: osmId,
-          geometry: {
-            type: "Point",
-            coordinates: [Number(cardMeta.lon), Number(cardMeta.lat)],
-          },
-          properties: {
-            "@id": osmId,
-            ae_card_id: cardId,
-            ae_claim: claim,
-            ae_card_type: cardMeta.card_type || "verify",
-            ae_osm_version: Number(cardMeta.osm_version || 1),
-            ae_naip_date: naipDate,
-            ae_yes: Number(counts.yes || 0),
-            ae_no: Number(counts.no || 0),
-            ae_unsure: Number(counts.unsure || 0),
-          },
-        },
-      ],
+    type: "Feature",
+    id: cardId,
+    geometry: {
+      type: "Point",
+      coordinates: [Number(cardMeta.lon), Number(cardMeta.lat)],
+    },
+    properties: {
+      "@id": osmId,
+      ae_card_id: cardId,
+      ae_claim: claim,
+      ae_card_type: cardMeta.card_type || "verify",
+      ae_osm_version: Number(cardMeta.osm_version || 1),
+      ae_naip_date: naipDate,
+      ae_yes: Number(counts.yes || 0),
+      ae_no: Number(counts.no || 0),
+      ae_unsure: Number(counts.unsure || 0),
     },
   };
+}
+
+export function buildMapRouletteNdjson(rows, manifest) {
+  const lines = [];
+  for (const r of rows) {
+    const meta = manifest[r.card_id];
+    if (!meta) continue;
+    lines.push(JSON.stringify(buildMapRouletteTaskFeature(r.card_id, meta, r)));
+  }
+  return lines.join("\n");
 }
 
 function corsHeaders(allowedOrigin) {
@@ -242,12 +237,12 @@ async function handleVote(request, env, cfg, manifest, fetchImpl) {
     return jsonResp({ ok: true, status: "already_processing" }, 200, cfg.allowedOrigin);
   }
 
-  const payload = buildMapRouletteTaskPayload(cardId, cardMeta, row, cfg.mrChallengeId);
+  const feature = buildMapRouletteTaskFeature(cardId, cardMeta, row);
 
   if (cfg.dryRun) {
-    console.log("[DRY_RUN] Would POST MapRoulette task:", JSON.stringify({
-      url: `${cfg.mrBaseUrl}/api/v2/task`,
-      payload,
+    console.log("[DRY_RUN] Would PUT MapRoulette v3 task:", JSON.stringify({
+      url: `${cfg.mrBaseUrl}/api/v3/challenges/${cfg.mrChallengeId}/tasks`,
+      feature,
     }));
     await env.DB.prepare(
       `UPDATE card_votes SET status = 'dry_run', pushed_at = ?, maproulette_task_id = 'dry-run' WHERE card_id = ?`
@@ -261,32 +256,28 @@ async function handleVote(request, env, cfg, manifest, fetchImpl) {
   }
 
   try {
-    const resp = await fetchImpl(`${cfg.mrBaseUrl}/api/v2/task`, {
-      method: "POST",
+    // MapRoulette API v3 PUT /challenges/:id/tasks replaces the full task set matched by Feature.id.
+    // Upload all pushed + currently pushing cards together so existing open tasks are never closed.
+    const allPushedRes = await env.DB.prepare(
+      `SELECT card_id, yes, no, unsure FROM card_votes WHERE status IN ('pushed', 'pushing') ORDER BY pushed_at ASC, card_id ASC`
+    ).all();
+    const rowsToUpload = allPushedRes?.results || [row];
+    const ndjson = buildMapRouletteNdjson(rowsToUpload, manifest);
+
+    const resp = await fetchImpl(`${cfg.mrBaseUrl}/api/v3/challenges/${cfg.mrChallengeId}/tasks`, {
+      method: "PUT",
       headers: {
-        "Content-Type": "application/json",
-        "apiKey": cfg.mrApiKey,
+        "Content-Type": "application/x-ndjson",
+        "Authorization": `Bearer ${cfg.mrApiKey}`,
       },
-      body: JSON.stringify(payload),
+      body: ndjson,
     });
 
     if (resp.status === 200 || resp.status === 201) {
-      let taskId = "created";
-      try {
-        const data = await resp.json();
-        if (data && data.id != null) taskId = String(data.id);
-      } catch {}
       await env.DB.prepare(
         `UPDATE card_votes SET status = 'pushed', pushed_at = ?, maproulette_task_id = ? WHERE card_id = ?`
-      ).bind(nowIso, taskId, cardId).run();
-      return jsonResp({ ok: true, status: "pushed", maproulette_task_id: taskId }, 200, cfg.allowedOrigin);
-    }
-
-    if (resp.status === 304) {
-      await env.DB.prepare(
-        `UPDATE card_votes SET status = 'pushed', pushed_at = ?, maproulette_task_id = 'existing' WHERE card_id = ?`
-      ).bind(nowIso, cardId).run();
-      return jsonResp({ ok: true, status: "pushed", maproulette_task_id: "existing" }, 200, cfg.allowedOrigin);
+      ).bind(nowIso, cardId, cardId).run();
+      return jsonResp({ ok: true, status: "pushed", maproulette_task_id: cardId }, 200, cfg.allowedOrigin);
     }
 
     // Transient or API error: release lock so a later vote can retry
