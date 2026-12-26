@@ -42,3 +42,13 @@
   - `/swipe.html`, `/swipe-about.html`, `/swipe/deck.json` (331 cards), and `https://maproulette.org/browse/challenges/57670` all returned HTTP 200.
   - Headless Chrome (390×844@2x) confirmed live daily Puzzle #68, live results screen with `Keep swiping · Map check`, `/swipe.html`, and `/swipe-about.html` all render cleanly with 0 console errors.
   - Verified live `POST /vote` (Origin `https://analyst-eye.github.io` -> 200), `GET /stats` (totals only), cross-origin `POST /vote` (`https://evil.example` -> 403), and remote D1 schema (counts only). Deleted test row `ae-ms-4236948a` from `card_votes`; confirmed D1 count = `0` and `GET /stats` `total_votes = 0`.
+
+## Stage 5B: Pre-Live Hardening (PUT Semantics, Project Parent & Token Keep-Alive) — COMPLETE (Dec 26, 2026)
+- **Project parent (66843 -> 66846):** Verified in `maproulette/maproulette-backend` (`api-v3/src/db/challenges.rs:183–200` and `openapi.json` `ChallengePatch`) that API v3 has no project endpoints and no `parent` field (`additionalProperties: false`); v3 always creates challenges in the user's home project (`Home_<osm_id>`, id `66843`). Challenge 57670 remains under parent `66843` until moved in the MapRoulette web UI (or via legacy v2 API using a v2 `apiKey`).
+- **MapRoulette v3 `PUT /api/v3/challenges/:id/tasks` semantics:** Verified directly in `api-v3/src/db/uploads.rs:224–300`:
+  - There is no additive single-task endpoint in API v3; `PUT /challenges/{id}/tasks` is the sole task write endpoint.
+  - Re-sent tasks with status `Fixed (1)`, `Not an Issue (2)`, `Skipped (3)`, `Already Fixed (5)`, or `Can't Complete (6)` keep their exact status, comments, and mapper history (`status = CASE WHEN c.reopen THEN 0 ELSE t.status END` where `reopen = t.status IN (4, 9)`).
+  - Omitted open tasks (`0`, `3`) are closed (`status = 9`); omitted resolved tasks stay resolved.
+  - Froze `yes/no/unsure` counts in D1 once `status != 'open'` so re-sent pushed cards produce byte-for-byte identical NDJSON lines (`t.geojson IS DISTINCT FROM s.geojson` is false -> counted `unchanged`, zero DB rewrite).
+- **90-day PAT keep-alive:** Verified in `api-v3/src/db/credentials.rs:28–29, 50–59` and `api-v3/src/auth/mod.rs:181–185` that authenticated reads (including `GET /api/v3/me`) call `credentials::touch` and refresh `last_used_at = now()`. Added daily Cloudflare Cron Trigger (`0 12 * * *`) in `worker/wrangler.toml` + `scheduled()` handler in `worker/src/index.js` calling `GET /api/v3/me` with `Authorization: Bearer` (logs status only, never token).
+- **Tests & Deploy:** **10/10 Vitest tests passing**; redeployed Worker version `4ecda198-6c72-4343-9f57-9d7c542ba178` with `DRY_RUN = "true"`; verified live `GET /stats` returns 200 with 0 votes.

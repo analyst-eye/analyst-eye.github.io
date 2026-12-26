@@ -135,6 +135,33 @@ export function createHandler(manifestOverride = null, fetchFn = null) {
 
       return jsonResp({ error: "Not found" }, 404, cfg.allowedOrigin);
     },
+
+    async scheduled(_event, env) {
+      const cfg = getConfig(env);
+      if (!cfg.mrApiKey) {
+        console.warn("[KEEPALIVE] MAPROULETTE_API_KEY not configured");
+        return { ok: false, reason: "unconfigured" };
+      }
+      const impl = fetchFn || globalThis.fetch;
+      try {
+        const resp = await impl(`${cfg.mrBaseUrl}/api/v3/me`, {
+          method: "GET",
+          headers: {
+            "Authorization": `Bearer ${cfg.mrApiKey}`,
+            "Accept": "application/json",
+          },
+        });
+        if (resp.ok) {
+          console.log(`[KEEPALIVE] MapRoulette token OK (HTTP ${resp.status})`);
+          return { ok: true, status: resp.status };
+        }
+        console.error(`[KEEPALIVE] MapRoulette token check failed (HTTP ${resp.status})`);
+        return { ok: false, status: resp.status };
+      } catch {
+        console.error("[KEEPALIVE] MapRoulette token check network error");
+        return { ok: false, reason: "network_error" };
+      }
+    },
   };
 }
 
@@ -196,9 +223,9 @@ async function handleVote(request, env, cfg, manifest, fetchImpl) {
     `INSERT INTO card_votes (card_id, yes, no, unsure, status)
      VALUES (?, ?, ?, ?, 'open')
      ON CONFLICT(card_id) DO UPDATE SET
-       yes = yes + excluded.yes,
-       no = no + excluded.no,
-       unsure = unsure + excluded.unsure
+       yes = CASE WHEN card_votes.status = 'open' THEN card_votes.yes + excluded.yes ELSE card_votes.yes END,
+       no = CASE WHEN card_votes.status = 'open' THEN card_votes.no + excluded.no ELSE card_votes.no END,
+       unsure = CASE WHEN card_votes.status = 'open' THEN card_votes.unsure + excluded.unsure ELSE card_votes.unsure END
      RETURNING card_id, yes, no, unsure, status, pushed_at, maproulette_task_id`
   ).bind(cardId, incYes, incNo, incUnsure).first();
 

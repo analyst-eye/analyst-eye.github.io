@@ -27,3 +27,7 @@ DRY_RUN = "true"
 
 # Required Worker secret (set via `wrangler secret put MAPROULETTE_API_KEY`, NEVER commit):
 #   MAPROULETTE_API_KEY
+
+# Daily harmless authenticated read (GET /api/v3/me) to keep MapRoulette PAT last_used_at fresh (<90d idle limit)
+[triggers]
+crons = ["0 12 * * *"]

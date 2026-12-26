@@ -29,9 +29,11 @@ function createMockD1() {
               pushed_at: null,
               maproulette_task_id: null,
             };
-            cur.yes += incYes;
-            cur.no += incNo;
-            cur.unsure += incUnsure;
+            if (cur.status === "open") {
+              cur.yes += incYes;
+              cur.no += incNo;
+              cur.unsure += incUnsure;
+            }
             rows.set(cardId, cur);
             return { ...cur };
           }
@@ -298,7 +300,9 @@ describe("Analyst Eye Swipe Worker (MapRoulette API v3)", () => {
     expect((await res2.json()).status).toBe("pushed");
     expect(mockFetch).toHaveBeenCalledTimes(1);
 
-    // Second card reaches consensus -> v3 PUT must include BOTH cards in NDJSON so card 1 stays open
+    // Second card reaches consensus -> v3 PUT includes BOTH cards so card 1 stays open,
+    // AND card 1's NDJSON line is byte-for-byte identical to the first upload (even after extra votes)
+    // so MapRoulette's db/uploads.rs marks it unchanged and never rewrites/resets it.
     for (let i = 0; i < 7; i++) {
       await handler.fetch(voteReq({ card_id: "ae-la-22222222", vote: "no" }), env);
     }
@@ -307,6 +311,8 @@ describe("Analyst Eye Swipe Worker (MapRoulette API v3)", () => {
     expect(lines2).toHaveLength(2);
     const ids = lines2.map((l) => JSON.parse(l).id).sort();
     expect(ids).toEqual(["ae-la-22222222", "ae-ms-11111111"]);
+    const card1LineInSecondUpload = lines2.find((l) => JSON.parse(l).id === "ae-ms-11111111");
+    expect(card1LineInSecondUpload).toBe(lines1[0]);
   });
 
   it("enforces the daily push cap", async () => {
@@ -359,5 +365,35 @@ describe("Analyst Eye Swipe Worker (MapRoulette API v3)", () => {
       daily_push_cap: 20,
       mapper_confirmed: 0,
     });
+  });
+
+  it("scheduled() keep-alive calls GET /api/v3/me with Bearer auth and never logs the token", async () => {
+    const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
+    const errSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+    const env = makeEnv(db, { MAPROULETTE_API_KEY: "mrt_super_secret_token_value" });
+
+    const res = await handler.scheduled({}, env);
+    expect(res).toEqual({ ok: true, status: 200 });
+    expect(mockFetch).toHaveBeenCalledTimes(1);
+    const [url, init] = mockFetch.mock.calls[0];
+    expect(url).toBe("https://maproulette.org/api/v3/me");
+    expect(init.method).toBe("GET");
+    expect(init.headers.Authorization).toBe("Bearer mrt_super_secret_token_value");
+    expect(logSpy).toHaveBeenCalledWith("[KEEPALIVE] MapRoulette token OK (HTTP 200)");
+    for (const call of [...logSpy.mock.calls, ...errSpy.mock.calls]) {
+      expect(call.join(" ")).not.toContain("mrt_super_secret_token_value");
+    }
+
+    // Failure path logs status only, never token
+    mockFetch.mockResolvedValueOnce(new Response("Unauthorized", { status: 401 }));
+    const resFail = await handler.scheduled({}, env);
+    expect(resFail).toEqual({ ok: false, status: 401 });
+    expect(errSpy).toHaveBeenCalledWith("[KEEPALIVE] MapRoulette token check failed (HTTP 401)");
+    for (const call of errSpy.mock.calls) {
+      expect(call.join(" ")).not.toContain("mrt_super_secret_token_value");
+    }
+
+    logSpy.mockRestore();
+    errSpy.mockRestore();
   });
 });
