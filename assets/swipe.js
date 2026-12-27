@@ -143,7 +143,7 @@ function updateHUD() {
   $("statImpactLbl").textContent = state.mapperConfirmed > 0 ? "Fixed" : "Reviewed";
 
   if (currentCard) {
-    $("modeLabel").textContent = `Map check · ${currentCard.region || "Gulf Coast"}`;
+    $("modeLabel").textContent = currentCard.region || "Gulf Coast";
     $("modeCount").textContent = `Card ${cardNumber} · today ${todayCount}`;
   }
 
@@ -245,9 +245,84 @@ function renderOutline(card) {
   });
 }
 
+let outlineOn = true;
+const view = { scale: 1, tx: 0, ty: 0 };
+const MIN_SCALE = 1;
+const MAX_SCALE = 4;
+
+function applyView() {
+  const layer = $("zoomLayer");
+  layer.style.transform = `translate3d(${view.tx}px, ${view.ty}px, 0) scale(${view.scale})`;
+  const zoomed = view.scale > 1.01;
+  $("photoBox").classList.toggle("is-zoomed", zoomed);
+  const badge = $("zoomResetBtn");
+  badge.hidden = !zoomed;
+  badge.textContent = (Math.round(view.scale * 10) / 10).toFixed(1).replace(/\.0$/, "") + "×";
+  $("zoomOutBtn").disabled = !zoomed;
+  $("zoomInBtn").disabled = view.scale >= MAX_SCALE - 0.001;
+}
+
+function clampPan() {
+  const box = $("photoBox");
+  const W = box.clientWidth || 1;
+  const H = box.clientHeight || 1;
+  const maxX = Math.max(0, (view.scale - 1) * W / 2);
+  const maxY = Math.max(0, (view.scale - 1) * H / 2);
+  view.tx = Math.max(-maxX, Math.min(maxX, view.tx));
+  view.ty = Math.max(-maxY, Math.min(maxY, view.ty));
+  if (view.scale <= 1.01) {
+    view.scale = 1;
+    view.tx = 0;
+    view.ty = 0;
+  }
+}
+
+function setScale(next, focalX, focalY) {
+  const box = $("photoBox");
+  const rect = box.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+  const fx = (focalX == null ? cx : focalX) - cx;
+  const fy = (focalY == null ? cy : focalY) - cy;
+  const prev = view.scale;
+  const scale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, next));
+  if (prev > 0) {
+    const ratio = scale / prev;
+    view.tx = fx - ratio * (fx - view.tx);
+    view.ty = fy - ratio * (fy - view.ty);
+  }
+  view.scale = scale;
+  clampPan();
+  applyView();
+}
+
+function resetView() {
+  view.scale = 1;
+  view.tx = 0;
+  view.ty = 0;
+  applyView();
+}
+
+function setOutline(on) {
+  outlineOn = !!on;
+  $("photoBox").classList.toggle("outline-hidden", !outlineOn);
+  const btn = $("outlineToggle");
+  btn.setAttribute("aria-pressed", outlineOn ? "true" : "false");
+  btn.setAttribute("aria-label", outlineOn ? "Hide the map outline" : "Show the map outline");
+  $("outlineToggleLbl").textContent = outlineOn ? "Outline on" : "Outline off";
+  btn.classList.toggle("is-off", !outlineOn);
+}
+
+function toggleOutline() {
+  if (!currentCard || awaitingGoldNext) return;
+  setOutline(!outlineOn);
+}
+
 function renderCard(card) {
   currentCard = card;
   awaitingGoldNext = false;
+  setOutline(true);
+  resetView();
   $("goldOverlay").hidden = true;
   setActionsEnabled(true);
 
@@ -394,30 +469,66 @@ function nextAfterGold() {
   renderCard(queue.shift() || null);
 }
 
-// Pointer / Touch swipe gestures
+// Pointer / Touch gestures: swipe, tap-to-toggle outline, pinch-zoom, pan when zoomed.
 function setupGestures() {
   const cardEl = $("activeCard");
+  const photo = $("photoBox");
   const stamp = $("swipeStamp");
-  let startX = 0, startY = 0, dx = 0, dy = 0, dragging = false;
+  const pointers = new Map();
+  let g = null;
 
-  cardEl.addEventListener("pointerdown", e => {
-    if (busy || awaitingGoldNext || !currentCard) return;
-    if (e.target.closest("button")) return;
-    dragging = true;
-    startX = e.clientX;
-    startY = e.clientY;
-    dx = 0; dy = 0;
-    cardEl.classList.add("dragging");
-    cardEl.setPointerCapture(e.pointerId);
-  });
+  const TAP_SLOP = 12;
+  const TAP_MS = 450;
+  const SWIPE_START = 8;
 
-  cardEl.addEventListener("pointermove", e => {
-    if (!dragging) return;
-    dx = e.clientX - startX;
-    dy = e.clientY - startY;
+  function pts() { return Array.from(pointers.values()); }
+  function dist(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
+  function midpoint(a, b) { return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; }
+
+  function clearCardMotion() {
+    cardEl.classList.remove("dragging");
+    cardEl.style.transform = "";
+    stamp.style.opacity = "0";
+  }
+
+  function beginPinch() {
+    const p = pts();
+    if (p.length < 2) return;
+    g.pinched = true;
+    g.mode = "pinch";
+    g.moved = true;
+    clearCardMotion();
+    const a = p[0], b = p[1];
+    g.pinchDist = Math.max(1, dist(a, b));
+    g.pinchScale = view.scale;
+    g.pinchTx = view.tx;
+    g.pinchTy = view.ty;
+    g.pinchMid = midpoint(a, b);
+  }
+
+  function updatePinch() {
+    const p = pts();
+    if (p.length < 2 || !g) return;
+    const a = p[0], b = p[1];
+    const d = Math.max(1, dist(a, b));
+    const mid = midpoint(a, b);
+    const box = photo.getBoundingClientRect();
+    const cx = box.left + box.width / 2;
+    const cy = box.top + box.height / 2;
+    const next = Math.max(MIN_SCALE, Math.min(MAX_SCALE, g.pinchScale * (d / g.pinchDist)));
+    const ratio = next / (g.pinchScale || 1);
+    const fx = g.pinchMid.x - cx;
+    const fy = g.pinchMid.y - cy;
+    view.scale = next;
+    view.tx = fx - ratio * (fx - g.pinchTx) + (mid.x - g.pinchMid.x);
+    view.ty = fy - ratio * (fy - g.pinchTy) + (mid.y - g.pinchMid.y);
+    clampPan();
+    applyView();
+  }
+
+  function paintSwipe(dx, dy) {
     const rot = Math.max(-15, Math.min(15, dx * 0.06));
     cardEl.style.transform = `translate3d(${dx}px, ${dy * 0.6}px, 0) rotate(${rot}deg)`;
-
     const absX = Math.abs(dx);
     if (dy < -55 && Math.abs(dy) > absX * 1.2) {
       stamp.textContent = "Not sure";
@@ -434,30 +545,138 @@ function setupGestures() {
     } else {
       stamp.style.opacity = "0";
     }
+  }
+
+  cardEl.addEventListener("pointerdown", e => {
+    if (busy || awaitingGoldNext || !currentCard) return;
+    if (e.target.closest("button")) return;
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    try { cardEl.setPointerCapture(e.pointerId); } catch (err) {}
+
+    if (!g) {
+      g = {
+        mode: "pending",
+        pinched: false,
+        panned: false,
+        moved: false,
+        startX: e.clientX,
+        startY: e.clientY,
+        startT: performance.now(),
+        onPhoto: !!(e.target.closest && e.target.closest("#photoBox")),
+        dx: 0,
+        dy: 0,
+        panX: view.tx,
+        panY: view.ty,
+        panOriginX: e.clientX,
+        panOriginY: e.clientY
+      };
+    }
+
+    if (pointers.size >= 2) beginPinch();
   });
 
-  function finishDrag() {
-    if (!dragging) return;
-    dragging = false;
-    cardEl.classList.remove("dragging");
-    stamp.style.opacity = "0";
+  cardEl.addEventListener("pointermove", e => {
+    if (!g || !pointers.has(e.pointerId)) return;
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+    if (pointers.size >= 2) {
+      if (g.mode !== "pinch") beginPinch();
+      updatePinch();
+      return;
+    }
+    if (g.pinched) {
+      // One finger left after a pinch: pan if zoomed, never swipe or vote.
+      if (view.scale > 1.01) {
+        view.tx = g.panX + (e.clientX - g.panOriginX);
+        view.ty = g.panY + (e.clientY - g.panOriginY);
+        clampPan();
+        applyView();
+      }
+      return;
+    }
+
+    const dx = e.clientX - g.startX;
+    const dy = e.clientY - g.startY;
+    g.dx = dx;
+    g.dy = dy;
+    if (Math.hypot(dx, dy) > TAP_SLOP) g.moved = true;
+
+    if (view.scale > 1.01) {
+      if (g.moved) {
+        g.mode = "pan";
+        g.panned = true;
+        view.tx = g.panX + (e.clientX - g.panOriginX);
+        view.ty = g.panY + (e.clientY - g.panOriginY);
+        clampPan();
+        applyView();
+      }
+      return;
+    }
+
+    if (g.moved) {
+      g.mode = "swipe";
+      cardEl.classList.add("dragging");
+      paintSwipe(dx, dy);
+    }
+  });
+
+  function endPointer(e, cancelled) {
+    if (!pointers.has(e.pointerId) && !(g && g.pinched)) {
+      // still drop unknown ids
+    }
+    pointers.delete(e.pointerId);
+    if (!g) return;
+
+    if (pointers.size > 0) {
+      // A finger lifted but the gesture continues. If this was a pinch, never swipe.
+      if (g.pinched) {
+        g.mode = "pinch";
+        const remain = pts()[0];
+        if (remain) {
+          g.panX = view.tx;
+          g.panY = view.ty;
+          g.panOriginX = remain.x;
+          g.panOriginY = remain.y;
+        }
+      }
+      return;
+    }
+
+    const gesture = g;
+    g = null;
+    clearCardMotion();
+
+    if (cancelled) return;
+    if (gesture.pinched || gesture.panned || gesture.mode === "pinch" || gesture.mode === "pan") return;
+    const dx = gesture.dx;
+    const dy = gesture.dy;
+    const dt = performance.now() - gesture.startT;
+    const travel = Math.hypot(dx, dy);
+
+    if (!gesture.moved && travel <= TAP_SLOP && dt <= TAP_MS) {
+      if (gesture.onPhoto) toggleOutline();
+      return;
+    }
 
     if (dy < -85 && Math.abs(dy) > Math.abs(dx) * 1.15) {
-      cardEl.style.transform = "";
       handleChoice("unsure");
     } else if (dx > 85) {
-      cardEl.style.transform = "";
       handleChoice("yes");
     } else if (dx < -85) {
-      cardEl.style.transform = "";
       handleChoice("no");
-    } else {
-      cardEl.style.transform = "";
     }
   }
 
-  cardEl.addEventListener("pointerup", finishDrag);
-  cardEl.addEventListener("pointercancel", finishDrag);
+  cardEl.addEventListener("pointerup", e => endPointer(e, false));
+  cardEl.addEventListener("pointercancel", e => endPointer(e, true));
+
+  photo.addEventListener("wheel", e => {
+    if (!currentCard || awaitingGoldNext) return;
+    e.preventDefault();
+    const factor = e.deltaY < 0 ? 1.12 : 1 / 1.12;
+    setScale(view.scale * factor, e.clientX, e.clientY);
+  }, { passive: false });
 }
 
 // Modal controls
@@ -486,6 +705,11 @@ document.addEventListener("keydown", e => {
   if (e.key === "ArrowUp")    { e.preventDefault(); handleChoice("unsure"); }
   if (e.key === "ArrowRight") { e.preventDefault(); handleChoice("yes"); }
 });
+
+$("outlineToggle").onclick = e => { e.stopPropagation(); toggleOutline(); };
+$("zoomInBtn").onclick = e => { e.stopPropagation(); setScale(view.scale * 1.45); };
+$("zoomOutBtn").onclick = e => { e.stopPropagation(); setScale(view.scale / 1.45); };
+$("zoomResetBtn").onclick = e => { e.stopPropagation(); resetView(); };
 
 $("btnNo").onclick = () => handleChoice("no");
 $("btnUnsure").onclick = () => handleChoice("unsure");
@@ -519,6 +743,15 @@ if (API_URL) {
 
 // Load deck
 setupGestures();
+window.AE_SWIPE_DEBUG = {
+  get scale() { return view.scale; },
+  get tx() { return view.tx; },
+  get ty() { return view.ty; },
+  get outlineOn() { return outlineOn; },
+  get cardId() { return currentCard && currentCard.id; },
+  get reviewed() { return state.reviewed || 0; },
+  get cardNumber() { return cardNumber; }
+};
 fetch("swipe/deck.json")
   .then(r => { if (!r.ok) throw new Error("Deck load failed"); return r.json(); })
   .then(data => {

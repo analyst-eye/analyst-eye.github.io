@@ -190,6 +190,12 @@ function bonusHTML() {
   const v = store.get("ae:hidden:" + d), played = v && typeof v.score === "number" && isFinite(v.score);
   return `<a class="bonusbar${current ? "" : " old"}" href="hidden.html"><b>${current ? "Weekly bonus: Hidden" : "Hidden · LiDAR bonus"}</b>${played ? ` · you scored ${Math.round(num(v.score, 0, 100))}/100` : ""}<span>${played ? "See the reveal again" : current ? "Something is under the trees. One photo, one tap, then the LiDAR reveal." : "Something is hidden under the trees. Find it, then see it with LiDAR."}</span></a>`;
 }
+/* Swipe mode entry on the home screen, same banner pattern as the LiDAR bonus */
+function swipeEntryHTML() {
+  const on = !!(C.SWIPE_ENABLED || qs.get("swipe") === "1");
+  if (EMBED || !on) return "";
+  return `<a class="bonusbar swipebar" id="homeswipe" href="swipe.html"><b>Swipe mode · Map check</b><span>Check aerial photos against the map. Swipe yes, no, or not sure.</span></a>`;
+}
 const dayPage = ds => `${SITE}p/${ds}.html`;
 
 async function init() {
@@ -423,6 +429,7 @@ function intro() {
        ${tierPicker()}
        ${extras}
        ${bonusHTML()}
+       ${swipeEntryHTML()}
        ${EMBED && G.practice ? `<a class="dim small" href="${esc(SITE)}" target="_blank" rel="noopener">Open full site ↗</a>` : ""}
      </div></div>`);
   app.classList.add("is-intro");

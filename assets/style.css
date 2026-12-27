@@ -272,3 +272,13 @@ body[data-mode=embed] .brand{letter-spacing:.08em}
  body[data-mode=embed]:not(.split) .hudl{flex-direction:column;align-items:flex-start;gap:3px}
  body[data-mode=embed]:not(.split) .efull{margin-left:0}
 }
+
+/* Swipe mode entry on the home screen: same banner as the LiDAR bonus, stacked under it */
+.bonusbar.swipebar{margin-top:6px;padding:6px 12px}
+.bonusbar + .bonusbar.swipebar{margin-top:8px}
+.bonusbar.swipebar span{font-size:12.5px;line-height:1.3}
+@media (max-width: 520px){
+  .bonusbar{margin:8px 0;padding:8px 12px}
+  .bonusbar span{font-size:12.5px;line-height:1.3}
+  body:not(.split) .intro .imeta{padding:16px 0 8px}
+}
