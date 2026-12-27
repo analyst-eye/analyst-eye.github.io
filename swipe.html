@@ -7,8 +7,8 @@
 <title>Analyst Eye · Swipe</title>
 <meta name="description" content="Check real OpenStreetMap features against USDA NAIP aerial photos, one quick swipe at a time.">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css?v=12">
-<link rel="stylesheet" href="assets/swipe.css?v=1">
+<link rel="stylesheet" href="assets/style.css?v=13">
+<link rel="stylesheet" href="assets/swipe.css?v=2">
 </head>
 <body class="swipe-body">
 <main class="app swipe" id="swipeApp">
@@ -21,24 +21,35 @@
   </header>
 
   <div class="mode">
-    <span class="lbl" id="modeLabel">Map check · Gulf Coast</span>
+    <span class="lbl" id="modeLabel">Gulf Coast</span>
     <span class="cnt" id="modeCount">Card 1 · today 0</span>
   </div>
+  <p class="swipe-prompt" id="swipePrompt">Does the outlined shape match what you see in the photo?</p>
 
   <section class="deck" id="deck" aria-live="polite">
     <div class="behind" id="behindCard" aria-hidden="true"></div>
     <article class="card" id="activeCard">
       <div class="photo" id="photoBox">
-        <img id="cardImg" src="" alt="USDA NAIP aerial photo for map check" draggable="false">
-        <svg class="outline-svg" id="outlineSvg" viewBox="0 0 640 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+        <div class="zoom-layer" id="zoomLayer">
+          <img id="cardImg" src="" alt="USDA NAIP aerial photo for map check" draggable="false">
+          <svg class="outline-svg" id="outlineSvg" viewBox="0 0 640 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+          <div class="mapped-pill" id="mappedPill" hidden>Mapped: pier</div>
+        </div>
         <div class="corner c1" aria-hidden="true"></div>
         <div class="corner c2" aria-hidden="true"></div>
         <div class="corner c3" aria-hidden="true"></div>
         <div class="corner c4" aria-hidden="true"></div>
         <div class="claim-tag" id="claimTag">Claim</div>
-        <div class="mapped-pill" id="mappedPill" hidden>Mapped: pier</div>
         <div class="swipe-stamp" id="swipeStamp" aria-hidden="true"></div>
         <div class="date" id="naipDate">NAIP</div>
+        <button type="button" class="outline-toggle" id="outlineToggle" aria-pressed="true" aria-label="Hide the map outline">
+          <span class="ot-ic" aria-hidden="true">◉</span><span id="outlineToggleLbl">Outline on</span>
+        </button>
+        <div class="zoom-ctrls" id="zoomCtrls" role="group" aria-label="Zoom photo">
+          <button type="button" class="zc" id="zoomInBtn" aria-label="Zoom in">+</button>
+          <button type="button" class="zc" id="zoomOutBtn" aria-label="Zoom out">−</button>
+          <button type="button" class="zc zoom-badge" id="zoomResetBtn" aria-label="Reset zoom" hidden>1×</button>
+        </div>
 
         <div class="gold-overlay" id="goldOverlay" hidden role="status">
           <div class="gold-badge" id="goldBadge">✓ Correct · Gold check</div>
@@ -63,6 +74,7 @@
     </div>
   </section>
 
+  <p class="gesture-hint" id="gestureHint">Tap the photo to hide the outline · Pinch to zoom · Swipe to answer</p>
   <div class="status-line" id="statusLine" aria-live="polite"></div>
 
   <div class="actions" role="group" aria-label="Swipe actions">
@@ -138,6 +150,6 @@
 </div>
 
 <script src="config.js?v=12"></script>
-<script src="assets/swipe.js?v=1"></script>
+<script src="assets/swipe.js?v=2"></script>
 </body>
 </html>
