@@ -722,7 +722,7 @@ $("rankModal").addEventListener("click", e => { if (e.target === $("rankModal"))
 $("resetDeckBtn").onclick = () => {
   state.seen = [];
   saveState(state);
-  queue = deck.slice();
+  queue = scheduleGoldChecks(deck.slice());
   cardNumber = 1;
   renderCard(queue.shift() || null);
 };
@@ -741,6 +741,76 @@ if (API_URL) {
     .catch(() => {});
 }
 
+
+function shuffleInPlace(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = arr[i];
+    arr[i] = arr[j];
+    arr[j] = tmp;
+  }
+  return arr;
+}
+
+// Place gold checks in irregular slots: one random slot in each 5-card block,
+// with card 1 kept as a real card. Fresh randomness each time the queue is built.
+function scheduleGoldChecks(cards) {
+  const gold = [];
+  const real = [];
+  for (const c of cards) (c && c.gold ? gold : real).push(c);
+  if (!gold.length || !real.length) return cards.slice();
+
+  const total = cards.length;
+  const blockCount = Math.ceil(total / 5);
+  const goldPerBlock = Array(blockCount).fill(0);
+  let placed = 0;
+  const early = Math.min(5, blockCount, gold.length);
+  for (let b = 0; b < early; b++) {
+    goldPerBlock[b] = 1;
+    placed++;
+  }
+  const later = [];
+  for (let b = early; b < blockCount; b++) later.push(b);
+  shuffleInPlace(later);
+  let li = 0;
+  while (placed < gold.length && li < later.length) {
+    goldPerBlock[later[li++]] += 1;
+    placed++;
+  }
+  li = 0;
+  while (placed < gold.length) {
+    const b = later.length ? later[li % later.length] : Math.min(blockCount - 1, early);
+    goldPerBlock[b] += 1;
+    placed++;
+    li++;
+  }
+
+  const out = [];
+  let ri = 0, gi = 0;
+  for (let b = 0; b < blockCount; b++) {
+    const start = b * 5;
+    const size = Math.min(5, total - start);
+    if (size <= 0) break;
+    let gCount = Math.min(goldPerBlock[b], size, gold.length - gi);
+    const positions = [];
+    for (let s = 0; s < size; s++) {
+      if (b === 0 && s === 0 && real.length) continue;
+      positions.push(s);
+    }
+    if (gCount > positions.length) gCount = positions.length;
+    shuffleInPlace(positions);
+    const goldSlots = new Set(positions.slice(0, gCount));
+    for (let s = 0; s < size; s++) {
+      if (goldSlots.has(s) && gi < gold.length) out.push(gold[gi++]);
+      else if (ri < real.length) out.push(real[ri++]);
+      else if (gi < gold.length) out.push(gold[gi++]);
+    }
+  }
+  while (ri < real.length) out.push(real[ri++]);
+  while (gi < gold.length) out.push(gold[gi++]);
+  return out;
+}
+
 // Load deck
 setupGestures();
 window.AE_SWIPE_DEBUG = {
@@ -750,7 +820,16 @@ window.AE_SWIPE_DEBUG = {
   get outlineOn() { return outlineOn; },
   get cardId() { return currentCard && currentCard.id; },
   get reviewed() { return state.reviewed || 0; },
-  get cardNumber() { return cardNumber; }
+  get cardNumber() { return cardNumber; },
+  get goldIndices() {
+    const seq = [];
+    if (currentCard) seq.push(currentCard);
+    for (const c of queue) seq.push(c);
+    return seq.map((c, i) => (c && c.gold ? i : -1)).filter(i => i >= 0);
+  },
+  get orderLength() {
+    return (currentCard ? 1 : 0) + queue.length;
+  }
 };
 fetch("swipe/deck.json")
   .then(r => { if (!r.ok) throw new Error("Deck load failed"); return r.json(); })
@@ -759,6 +838,7 @@ fetch("swipe/deck.json")
     const seenSet = new Set(state.seen || []);
     queue = deck.filter(c => !seenSet.has(c.id));
     if (!queue.length && deck.length) queue = deck.slice();
+    queue = scheduleGoldChecks(queue);
     cardNumber = (state.seen || []).length + 1;
 
     // Optional preview hooks (?card=gold-true / ?card=gold-false / ?modal=1)
