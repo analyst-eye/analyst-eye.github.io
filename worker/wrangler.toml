@@ -23,7 +23,7 @@ MIN_YES_NO_VOTES = "7"
 MIN_CONSENSUS_RATIO = "0.80"
 MAX_UNSURE_RATIO = "0.40"
 DAILY_PUSH_CAP = "20"
-DRY_RUN = "true"
+DRY_RUN = "false"
 
 # Required Worker secret (set via `wrangler secret put MAPROULETTE_API_KEY`, NEVER commit):
 #   MAPROULETTE_API_KEY
