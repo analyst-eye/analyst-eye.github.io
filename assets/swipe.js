@@ -405,11 +405,14 @@ function handleChoice(vote) {
     if (!state.statesSeen.includes(card.region)) state.statesSeen.push(card.region);
   }
   if (!state.seen.includes(card.id)) state.seen.push(card.id);
+  if (vote === "unsure") noteRecent("u");
+  else if (!card.gold) noteRecent("s");
 
   if (card.gold) {
     // Instant gold feedback
     const isCorrect = vote === card.gold_answer;
     if (vote !== "unsure") {
+      noteRecent(isCorrect ? "c" : "w");
       state.goldHistory.push(isCorrect);
       if (state.goldHistory.length > 50) state.goldHistory = state.goldHistory.slice(-50);
     }
@@ -690,6 +693,10 @@ function closeModal() {
 
 // Keyboard shortcuts
 document.addEventListener("keydown", e => {
+  if (!$("shareModal").hidden) {
+    if (e.key === "Escape") closeShare();
+    return;
+  }
   if (!$("rankModal").hidden) {
     if (e.key === "Escape") closeModal();
     return;
@@ -732,6 +739,7 @@ if (API_URL) {
   fetch(API_URL + "/stats", { credentials: "omit" })
     .then(r => r.ok ? r.json() : null)
     .then(d => {
+      if (d && typeof d.cards_pushed === "number") communityFixesQueued = d.cards_pushed;
       if (d && typeof d.mapper_confirmed === "number" && d.mapper_confirmed > 0) {
         state.mapperConfirmed = d.mapper_confirmed;
         saveState(state);
@@ -811,6 +819,308 @@ function scheduleGoldChecks(cards) {
   return out;
 }
 
+// ---- Shareable Swipe Impact Card -------------------------------------------
+// Built entirely on this device from local progress + public community totals.
+// No player ID, no cookies, no tracking parameters, no network calls of its own.
+const SHARE_URL = "https://analyst-eye.github.io/swipe.html";
+const SHARE_URL_SHORT = "analyst-eye.github.io/swipe.html";
+const RECENT_MAX = 12;
+let communityFixesQueued = null; // cards_pushed from /stats; null until known
+let shareReturnFocus = null;
+let sharePngBlob = null;
+
+function noteRecent(mark) {
+  const r = Array.isArray(state.recent) ? state.recent : [];
+  r.push(mark);
+  state.recent = r.slice(-RECENT_MAX);
+}
+
+function shareStats() {
+  const { cur } = computeRank(state);
+  const { streak, todayCount } = computeStreak(state);
+  const h = state.goldHistory || [];
+  const ok = h.filter(Boolean).length;
+  return {
+    rank: cur.name,
+    streak,
+    today: todayCount,
+    goldN: h.length,
+    goldOk: ok,
+    accPct: h.length ? Math.round((ok / h.length) * 100) : null,
+    checked: state.reviewed || 0,
+    fixes: communityFixesQueued,
+    recent: (Array.isArray(state.recent) ? state.recent : []).slice(-10)
+  };
+}
+
+function goldAccText(s) {
+  return s.goldN ? `${s.goldOk}/${s.goldN} (${s.accPct}%)` : "—";
+}
+function fixesText(s) {
+  return s.fixes == null ? "—" : String(s.fixes);
+}
+
+const GRID_EMOJI = { c: "🟩", w: "🟧", u: "⬜", s: "🟦" };
+
+function buildShareText() {
+  const s = shareStats();
+  const lines = [`Analyst Eye · Swipe`, `${s.rank} · streak ${s.streak}`];
+  if (s.recent.length) lines.push(s.recent.map(m => GRID_EMOJI[m] || "🟦").join(""));
+  lines.push(
+    `Rank: ${s.rank}`,
+    `Gold accuracy: ${goldAccText(s)}`,
+    `Cards checked: ${s.checked}`,
+    `Map fixes queued (community): ${fixesText(s)}`,
+    SHARE_URL
+  );
+  return lines.join("\n");
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function drawShareCard() {
+  const s = shareStats();
+  const W = 1080, H = 1350;
+  const cv = document.createElement("canvas");
+  cv.width = W; cv.height = H;
+  const ctx = cv.getContext("2d");
+  const SANS = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
+  const MONO = 'ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace';
+
+  // Background + subtle tactical grid
+  ctx.fillStyle = "#0a1016";
+  ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = "rgba(90,209,230,0.055)";
+  ctx.lineWidth = 2;
+  for (let x = 0; x <= W; x += 54) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = 0; y <= H; y += 54) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+  // Frame + gold corner brackets
+  ctx.strokeStyle = "#1e2e3b";
+  ctx.lineWidth = 3;
+  roundRect(ctx, 36, 36, W - 72, H - 72, 28);
+  ctx.stroke();
+  ctx.strokeStyle = "#ffb02e";
+  ctx.lineWidth = 8;
+  const L = 70, I = 60;
+  [[I, I, 1, 1], [W - I, I, -1, 1], [I, H - I, 1, -1], [W - I, H - I, -1, -1]].forEach(([x, y, sx, sy]) => {
+    ctx.beginPath(); ctx.moveTo(x + sx * L, y); ctx.lineTo(x, y); ctx.lineTo(x, y + sy * L); ctx.stroke();
+  });
+
+  ctx.textBaseline = "alphabetic";
+  ctx.textAlign = "left";
+  // Header
+  ctx.fillStyle = "#ffb02e";
+  ctx.font = `700 46px ${MONO}`;
+  ctx.fillText("ANALYST EYE", 110, 190);
+  const bw = ctx.measureText("ANALYST EYE").width;
+  ctx.fillStyle = "#8aa0b0";
+  ctx.font = `500 40px ${MONO}`;
+  ctx.fillText(" · SWIPE", 110 + bw, 190);
+  ctx.fillStyle = "#5ad1e6";
+  ctx.font = `600 30px ${MONO}`;
+  ctx.fillText("IMPACT CARD", 112, 240);
+
+  // Rank block
+  ctx.fillStyle = "#8aa0b0";
+  ctx.font = `600 28px ${MONO}`;
+  ctx.fillText("RANK", 112, 340);
+  ctx.fillStyle = "#dce7ee";
+  ctx.font = `800 104px ${SANS}`;
+  ctx.fillText(s.rank, 108, 440);
+  ctx.fillStyle = "#8aa0b0";
+  ctx.font = `500 32px ${SANS}`;
+  ctx.fillText(`Streak ${s.streak} ${s.streak === 1 ? "day" : "days"}  ·  ${s.today} swipes today`, 112, 492);
+
+  // Stat tiles (2 x 2)
+  const tiles = [
+    ["GOLD ACCURACY", goldAccText(s), s.goldN ? `${s.goldOk} of ${s.goldN} gold checks right` : "No gold checks yet"],
+    ["CARDS CHECKED", String(s.checked), "Features you reviewed"],
+    ["MAP FIXES QUEUED", fixesText(s), "Community total sent to mappers"],
+    ["GOLD CHECKS", String(s.goldN), "Calibration cards answered"]
+  ];
+  const tw = 410, th = 210, gx = 30, gy = 26, x0 = 110, y0 = 540;
+  tiles.forEach((t, i) => {
+    const x = x0 + (i % 2) * (tw + gx);
+    const y = y0 + Math.floor(i / 2) * (th + gy);
+    ctx.fillStyle = "#111b24";
+    roundRect(ctx, x, y, tw, th, 20); ctx.fill();
+    ctx.strokeStyle = "#1e2e3b"; ctx.lineWidth = 3; ctx.stroke();
+    ctx.fillStyle = "#8aa0b0";
+    ctx.font = `600 26px ${MONO}`;
+    ctx.fillText(t[0], x + 30, y + 50);
+    ctx.fillStyle = i === 2 ? "#5ad1e6" : "#ffb02e";
+    // Auto-fit the big value: start at 68px and shrink until it fits with
+    // comfortable padding on both sides of the tile (never near the right border).
+    const valLeft = 30, valRightPad = 40;
+    let valPx = 68;
+    ctx.font = `800 ${valPx}px ${SANS}`;
+    while (ctx.measureText(t[1]).width > tw - valLeft - valRightPad && valPx > 36) { valPx -= 2; ctx.font = `800 ${valPx}px ${SANS}`; }
+    ctx.fillText(t[1], x + valLeft, y + 136);
+    ctx.fillStyle = "#8aa0b0";
+    let subPx = 24;
+    ctx.font = `500 ${subPx}px ${SANS}`;
+    while (ctx.measureText(t[2]).width > tw - 56 && subPx > 16) { subPx -= 1; ctx.font = `500 ${subPx}px ${SANS}`; }
+    ctx.fillText(t[2], x + 30, y + 180);
+  });
+
+  // Recent checks grid
+  const gyTop = 1040;
+  ctx.fillStyle = "#8aa0b0";
+  ctx.font = `600 26px ${MONO}`;
+  ctx.fillText("RECENT CHECKS", 112, gyTop);
+  const colors = { c: "#22c55e", w: "#f97316", u: "#64748b", s: "#3b82f6" };
+  const cell = 62, gap = 14;
+  if (s.recent.length) {
+    s.recent.forEach((m, i) => {
+      ctx.fillStyle = colors[m] || colors.s;
+      roundRect(ctx, 112 + i * (cell + gap), gyTop + 22, cell, cell, 10);
+      ctx.fill();
+    });
+  } else {
+    ctx.fillStyle = "#8aa0b0";
+    ctx.font = `500 28px ${SANS}`;
+    ctx.fillText("Swipe a few cards to fill this row.", 112, gyTop + 64);
+  }
+  // Legend
+  const legend = [["#22c55e", "Gold right"], ["#f97316", "Gold miss"], ["#64748b", "Not sure"], ["#3b82f6", "Map check"]];
+  let lx = 112;
+  ctx.font = `500 24px ${SANS}`;
+  legend.forEach(([c, label]) => {
+    ctx.fillStyle = c;
+    roundRect(ctx, lx, gyTop + 108, 22, 22, 5); ctx.fill();
+    ctx.fillStyle = "#8aa0b0";
+    ctx.fillText(label, lx + 32, gyTop + 127);
+    lx += 32 + ctx.measureText(label).width + 36;
+  });
+
+  // Footer
+  ctx.strokeStyle = "#1e2e3b"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(110, 1212); ctx.lineTo(W - 110, 1212); ctx.stroke();
+  ctx.fillStyle = "#ffb02e";
+  ctx.font = `700 38px ${MONO}`;
+  ctx.fillText(SHARE_URL_SHORT, 112, 1268);
+  ctx.textAlign = "left";
+  return cv;
+}
+
+function setShareFeedback(msg, ok) {
+  const el = $("shareFeedback");
+  el.textContent = msg || "";
+  el.className = "share-feedback" + (ok ? " ok" : "");
+}
+
+function refreshShareCard() {
+  const text = buildShareText();
+  $("shareTextPreview").textContent = text;
+  const cv = drawShareCard();
+  sharePngBlob = null;
+  $("sharePreview").src = cv.toDataURL("image/png");
+  if (cv.toBlob) cv.toBlob(b => { sharePngBlob = b; }, "image/png");
+  return cv;
+}
+
+function openShare(from) {
+  shareReturnFocus = from || document.activeElement;
+  if (!$("rankModal").hidden) closeModal();
+  refreshShareCard();
+  setShareFeedback("");
+  $("shareModal").hidden = false;
+  $("copyShareBtn").focus({ preventScroll: true });
+}
+function closeShare() {
+  $("shareModal").hidden = true;
+  if (shareReturnFocus && shareReturnFocus.focus) {
+    try { shareReturnFocus.focus({ preventScroll: true }); } catch (e) {}
+  }
+}
+
+function fallbackCopy(text) {
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+    return ok;
+  } catch (e) { return false; }
+}
+
+function copyShareText() {
+  const text = buildShareText();
+  const done = ok => setShareFeedback(ok ? "Copied!" : "Copy failed · select the text above", ok);
+  const btn = $("copyShareBtn");
+  const flash = ok => {
+    done(ok);
+    if (ok) {
+      btn.textContent = "Copied!";
+      btn.classList.add("is-copied");
+      setTimeout(() => { btn.textContent = "Copy text"; btn.classList.remove("is-copied"); }, 1800);
+    }
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => flash(true), () => flash(fallbackCopy(text)));
+  } else {
+    flash(fallbackCopy(text));
+  }
+}
+
+function downloadBlob(blob, name) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+
+async function saveOrShareCard() {
+  const name = "analyst-eye-swipe-impact.png";
+  let blob = sharePngBlob;
+  if (!blob) {
+    const cv = drawShareCard();
+    blob = await new Promise(res => cv.toBlob(res, "image/png"));
+  }
+  if (!blob) { setShareFeedback("Could not build the image", false); return; }
+  const file = new File([blob], name, { type: "image/png" });
+  const coarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+  if (coarse && navigator.share && navigator.canShare) {
+    try {
+      if (navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: "Analyst Eye · Swipe" });
+        setShareFeedback("Shared", true);
+        return;
+      }
+    } catch (e) {
+      if (e && e.name === "AbortError") return;
+    }
+  }
+  downloadBlob(blob, name);
+  setShareFeedback("Card saved as PNG", true);
+}
+
+$("shareBtn").onclick = e => openShare(e.currentTarget);
+$("rankShareBtn").onclick = e => openShare($("rankBtn"));
+$("doneShareBtn").onclick = e => openShare(e.currentTarget);
+$("closeShareBtn").onclick = closeShare;
+$("shareModal").addEventListener("click", e => { if (e.target === $("shareModal")) closeShare(); });
+$("copyShareBtn").onclick = copyShareText;
+$("saveShareBtn").onclick = () => { saveOrShareCard(); };
+
 // Load deck
 setupGestures();
 window.AE_SWIPE_DEBUG = {
@@ -820,6 +1130,8 @@ window.AE_SWIPE_DEBUG = {
   get outlineOn() { return outlineOn; },
   get cardId() { return currentCard && currentCard.id; },
   get reviewed() { return state.reviewed || 0; },
+  get shareText() { return buildShareText(); },
+  sharePng() { return drawShareCard().toDataURL("image/png"); },
   get cardNumber() { return cardNumber; },
   get goldIndices() {
     const seq = [];

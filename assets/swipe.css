@@ -699,3 +699,72 @@ body.about-body {
 
 .foot2 { white-space: nowrap; font-size: 9.5px; }
 @media (max-width: 360px) { .foot2 { white-space: normal; } }
+
+/* Shareable Swipe Impact Card */
+.share-pill { color: var(--amber); border-color: rgba(255, 176, 46, .45); padding: 4px 8px; }
+.share-pill span { font-weight: 700; }
+.share-modal-btn { width: 100%; justify-content: center; margin: 0 0 10px; font-size: 14px; }
+.share-done-btn { margin-top: 10px; justify-content: center; }
+.empty-card .row { justify-content: center; }
+
+.share-backdrop { align-items: center; z-index: 50; }
+.share-sheet {
+  max-width: 380px;
+  max-height: calc(100dvh - 20px);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+}
+.share-sheet .modal-head { margin-bottom: 10px; }
+.share-preview-wrap {
+  display: flex;
+  justify-content: center;
+  min-height: 0;
+  flex: 0 1 auto;
+}
+.share-preview {
+  display: block;
+  height: min(46dvh, 420px);
+  width: auto;
+  max-width: 100%;
+  aspect-ratio: 1080 / 1350;
+  object-fit: contain;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #0a1016;
+}
+.share-text {
+  margin: 10px 0 0;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #0b131a;
+  color: var(--ink);
+  font: 500 11.5px/1.45 var(--mono);
+  white-space: pre;
+  overflow-x: auto;
+  text-align: left;
+}
+.share-actions { display: flex; gap: 8px; margin-top: 10px; }
+.share-actions .btn { flex: 1; justify-content: center; font-size: 14px; padding: 10px 8px; white-space: nowrap; }
+.share-feedback {
+  min-height: 16px;
+  margin: 6px 0 0;
+  text-align: center;
+  font: 600 11px var(--mono);
+  letter-spacing: .04em;
+  color: var(--dim);
+}
+.share-feedback.ok { color: var(--green); }
+@media (max-height: 700px) {
+  .share-preview { height: min(40dvh, 320px); }
+  .share-text { font-size: 10.5px; }
+}
+@media (max-width: 360px) {
+  .share-pill { padding: 4px 6px; }
+  .swipe .brand { font-size: 12.5px; letter-spacing: .1em; }
+}
+.mode { display: flex; align-items: center; gap: 8px; }
+.mode .cnt { margin-left: auto; }
+.mode .share-pill { flex-shrink: 0; padding: 3px 9px; }
+.mode { align-items: center; }
