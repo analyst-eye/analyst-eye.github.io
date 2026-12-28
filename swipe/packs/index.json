@@ -1,0 +1,52 @@
+{
+ "version": 1,
+ "default": "gulf",
+ "packs": [
+  {
+   "id": "gulf",
+   "name": "Gulf Coast",
+   "states": [
+    "LA",
+    "MS",
+    "AL"
+   ],
+   "manifest": "swipe/packs/gulf/manifest.json",
+   "cards": 331,
+   "gold": 61,
+   "imagery_label": "NAIP 2023"
+  },
+  {
+   "id": "fl",
+   "name": "Florida",
+   "states": [
+    "FL"
+   ],
+   "manifest": "swipe/packs/fl/manifest.json",
+   "cards": 285,
+   "gold": 58,
+   "imagery_label": "NAIP 2022–23 (30 cm)"
+  },
+  {
+   "id": "ga",
+   "name": "Georgia",
+   "states": [
+    "GA"
+   ],
+   "manifest": "swipe/packs/ga/manifest.json",
+   "cards": 281,
+   "gold": 54,
+   "imagery_label": "NAIP 2023"
+  },
+  {
+   "id": "sc",
+   "name": "South Carolina",
+   "states": [
+    "SC"
+   ],
+   "manifest": "swipe/packs/sc/manifest.json",
+   "cards": 289,
+   "gold": 59,
+   "imagery_label": "NAIP 2023"
+  }
+ ]
+}

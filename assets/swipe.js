@@ -36,6 +36,7 @@ function addDays(ds, delta) {
 function defaultState() {
   return {
     seen: [],
+    pack: "gulf",        // selected state pack (Phase 2)
     goldHistory: [],     // last 50 booleans
     dailyCounts: {},     // { "YYYY-MM-DD": number }
     reviewed: 0,
@@ -142,8 +143,16 @@ function updateHUD() {
   $("statReviewed").textContent = String(state.reviewed);
   $("statImpactLbl").textContent = state.mapperConfirmed > 0 ? "Fixed" : "Reviewed";
 
+  if ($("packBtn")) {
+    $("packBtn").innerHTML = "";
+    $("packBtn").append(document.createTextNode((currentPack ? currentPack.name : "Gulf Coast") + " "));
+    const caret = document.createElement("span");
+    caret.className = "pack-caret";
+    caret.setAttribute("aria-hidden", "true");
+    caret.textContent = "▾";
+    $("packBtn").append(caret);
+  }
   if (currentCard) {
-    $("modeLabel").textContent = currentCard.region || "Gulf Coast";
     $("modeCount").textContent = `Card ${cardNumber} · today ${todayCount}`;
   }
 
@@ -374,6 +383,11 @@ function submitAnonymousVote(card, vote) {
   if (card.gold) return;
   if (!isCalibrated(state)) {
     setStatus("Saved locally · calibrate on gold cards so votes count", "is-info");
+    return;
+  }
+  if (currentPack && currentPack.id !== "gulf") {
+    // Phase 2 preview: new state packs are not yet in the Worker manifest (Phase 2c), so keep votes local.
+    setStatus("Saved locally · preview pack", "is-info");
     return;
   }
   if (!API_URL) {
@@ -727,7 +741,8 @@ $("rankBtn").onclick = openModal;
 $("closeModalBtn").onclick = closeModal;
 $("rankModal").addEventListener("click", e => { if (e.target === $("rankModal")) closeModal(); });
 $("resetDeckBtn").onclick = () => {
-  state.seen = [];
+  const ids = new Set(deck.map(c => c.id));
+  state.seen = (state.seen || []).filter(id => !ids.has(id));
   saveState(state);
   queue = scheduleGoldChecks(deck.slice());
   cardNumber = 1;
@@ -1121,6 +1136,119 @@ $("shareModal").addEventListener("click", e => { if (e.target === $("shareModal"
 $("copyShareBtn").onclick = copyShareText;
 $("saveShareBtn").onclick = () => { saveOrShareCard(); };
 
+// ---- State packs (Phase 2 preview) ------------------------------------------
+// swipe/packs/index.json lists packs; each pack loads only when picked.
+// Falls back to swipe/deck.json (the Gulf Coast deck) if the pack index is missing.
+let packIndex = null;
+let currentPack = null;
+let packLoadSeq = 0;
+const packCache = {};
+
+function packSeenCount(cards) {
+  const seenSet = new Set(state.seen || []);
+  return cards.filter(c => seenSet.has(c.id)).length;
+}
+
+function startDeck(cards) {
+  deck = cards || [];
+  const seenSet = new Set(state.seen || []);
+  queue = deck.filter(c => !seenSet.has(c.id));
+  if (!queue.length && deck.length) queue = deck.slice();
+  queue = scheduleGoldChecks(queue);
+  cardNumber = packSeenCount(deck) + 1;
+  awaitingGoldNext = false;
+  busy = false;
+  $("goldOverlay").hidden = true;
+
+  const params = new URLSearchParams(location.search);
+  if (params.get("card") === "gold-true") {
+    const g = deck.find(c => c.gold && c.gold_answer === "yes");
+    if (g) queue.unshift(g);
+  } else if (params.get("card") === "gold-false") {
+    const g = deck.find(c => c.gold && c.gold_answer === "no");
+    if (g) queue.unshift(g);
+  }
+  renderCard(queue.shift() || null);
+  if (params.get("modal") === "1") openModal();
+}
+
+function loadPack(id) {
+  const seq = ++packLoadSeq;
+  const meta = packIndex && packIndex.packs.find(p => p.id === id);
+  const url = meta ? meta.manifest : "swipe/deck.json";
+  const apply = data => {
+    if (seq !== packLoadSeq) return;
+    currentPack = meta || { id: "gulf", name: "Gulf Coast" };
+    state.pack = currentPack.id;
+    saveState(state);
+    startDeck(data.cards || []);
+    renderPackList();
+  };
+  if (packCache[url]) { apply(packCache[url]); return Promise.resolve(); }
+  return fetch(url)
+    .then(r => { if (!r.ok) throw new Error("Pack load failed"); return r.json(); })
+    .then(data => { packCache[url] = data; apply(data); })
+    .catch(() => {
+      if (seq !== packLoadSeq) return;
+      $("claimQ").textContent = "Could not load cards";
+      $("claimSub").textContent = "Refresh the page to try again.";
+      setActionsEnabled(false);
+    });
+}
+
+function renderPackList() {
+  const list = $("packList");
+  if (!list || !packIndex) return;
+  list.innerHTML = "";
+  for (const p of packIndex.packs) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "pack-opt";
+    b.setAttribute("role", "radio");
+    b.dataset.pack = p.id;
+    const active = currentPack && currentPack.id === p.id;
+    b.setAttribute("aria-checked", active ? "true" : "false");
+    const left = document.createElement("span");
+    const nm = document.createElement("span");
+    nm.className = "pn";
+    nm.textContent = p.name;
+    const meta = document.createElement("span");
+    meta.className = "pm";
+    const cached = packCache[p.manifest];
+    let prog = "";
+    if (cached) prog = ` · ${packSeenCount(cached.cards || [])}/${(cached.cards || []).length} seen`;
+    meta.textContent = `${p.cards} cards · ${p.gold} gold · ${p.imagery_label || ""}${prog}`;
+    left.append(nm, meta);
+    const tag = document.createElement("span");
+    tag.className = "pk";
+    tag.textContent = active ? "Current" : "Open";
+    b.append(left, tag);
+    b.onclick = () => { closePackPicker(); if (!active) loadPack(p.id); };
+    list.append(b);
+  }
+}
+
+let packReturnFocus = null;
+function openPackPicker() {
+  if (!$("packModal")) return;
+  packReturnFocus = document.activeElement;
+  renderPackList();
+  $("packModal").hidden = false;
+  const cur = $("packList").querySelector('[aria-checked="true"]') || $("packList").querySelector("button");
+  if (cur) cur.focus();
+}
+function closePackPicker() {
+  if (!$("packModal") || $("packModal").hidden) return;
+  $("packModal").hidden = true;
+  if (packReturnFocus && packReturnFocus.focus) packReturnFocus.focus();
+}
+if ($("packBtn")) $("packBtn").onclick = openPackPicker;
+if ($("closePackBtn")) $("closePackBtn").onclick = closePackPicker;
+if ($("packModal")) $("packModal").addEventListener("click", e => { if (e.target === $("packModal")) closePackPicker(); });
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && $("packModal") && !$("packModal").hidden) { e.stopPropagation(); closePackPicker(); }
+}, true);
+
 // Load deck
 setupGestures();
 window.AE_SWIPE_DEBUG = {
@@ -1143,32 +1271,15 @@ window.AE_SWIPE_DEBUG = {
     return (currentCard ? 1 : 0) + queue.length;
   }
 };
-fetch("swipe/deck.json")
-  .then(r => { if (!r.ok) throw new Error("Deck load failed"); return r.json(); })
-  .then(data => {
-    deck = data.cards || [];
-    const seenSet = new Set(state.seen || []);
-    queue = deck.filter(c => !seenSet.has(c.id));
-    if (!queue.length && deck.length) queue = deck.slice();
-    queue = scheduleGoldChecks(queue);
-    cardNumber = (state.seen || []).length + 1;
-
-    // Optional preview hooks (?card=gold-true / ?card=gold-false / ?modal=1)
-    const params = new URLSearchParams(location.search);
-    if (params.get("card") === "gold-true") {
-      const g = deck.find(c => c.gold && c.gold_answer === "yes");
-      if (g) queue.unshift(g);
-    } else if (params.get("card") === "gold-false") {
-      const g = deck.find(c => c.gold && c.gold_answer === "no");
-      if (g) queue.unshift(g);
+fetch("swipe/packs/index.json")
+  .then(r => r.ok ? r.json() : null)
+  .catch(() => null)
+  .then(idx => {
+    if (idx && Array.isArray(idx.packs) && idx.packs.length) {
+      packIndex = idx;
+      const want = idx.packs.some(p => p.id === state.pack) ? state.pack : (idx.default || idx.packs[0].id);
+      return loadPack(want);
     }
-
-    renderCard(queue.shift() || null);
-    if (params.get("modal") === "1") openModal();
-  })
-  .catch(() => {
-    $("claimQ").textContent = "Could not load cards";
-    $("claimSub").textContent = "Refresh the page to try again.";
-    setActionsEnabled(false);
+    return loadPack("gulf");
   });
 })();

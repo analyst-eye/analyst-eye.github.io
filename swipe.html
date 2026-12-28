@@ -8,7 +8,7 @@
 <meta name="description" content="Check real OpenStreetMap features against USDA NAIP aerial photos, one quick swipe at a time.">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css?v=13">
-<link rel="stylesheet" href="assets/swipe.css?v=3">
+<link rel="stylesheet" href="assets/swipe.css?v=4">
 </head>
 <body class="swipe-body">
 <main class="app swipe" id="swipeApp">
@@ -21,7 +21,7 @@
   </header>
 
   <div class="mode">
-    <span class="lbl" id="modeLabel">Gulf Coast</span>
+    <button type="button" class="lbl pack-btn" id="packBtn" aria-haspopup="dialog" aria-controls="packModal" aria-label="Choose a card pack">Gulf Coast <span class="pack-caret" aria-hidden="true">▾</span></button>
     <span class="cnt" id="modeCount">Card 1 · today 0</span>
     <button type="button" class="pill pill-btn share-pill" id="shareBtn" aria-label="Share your swipe impact card" aria-haspopup="dialog"><span aria-hidden="true">↗</span> Share</button>
   </div>
@@ -176,7 +176,22 @@
   </div>
 </div>
 
+<!-- State pack picker (Phase 2 preview; choice saved locally only) -->
+<div class="modal-backdrop" id="packModal" hidden role="dialog" aria-modal="true" aria-labelledby="packModalTitle">
+  <div class="modal-sheet pack-sheet">
+    <div class="modal-head">
+      <div>
+        <div class="kicker">Card packs · saved on this device</div>
+        <h2 id="packModalTitle">Choose a pack</h2>
+      </div>
+      <button type="button" class="modal-close" id="closePackBtn" aria-label="Close pack picker">✕</button>
+    </div>
+    <div class="pack-list" id="packList" role="list"></div>
+    <p class="pack-note">Your gold-check accuracy, rank, and streak carry across packs. Each pack keeps its own progress.</p>
+  </div>
+</div>
+
 <script src="config.js?v=12"></script>
-<script src="assets/swipe.js?v=3"></script>
+<script src="assets/swipe.js?v=4"></script>
 </body>
 </html>

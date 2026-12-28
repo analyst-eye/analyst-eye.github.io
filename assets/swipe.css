@@ -768,3 +768,16 @@ body.about-body {
 .mode .cnt { margin-left: auto; }
 .mode .share-pill { flex-shrink: 0; padding: 3px 9px; }
 .mode { align-items: center; }
+
+/* Phase 2 state-pack picker */
+.mode .pack-btn { background: none; border: 1px solid rgba(79, 209, 224, .35); border-radius: 999px; padding: 3px 9px; cursor: pointer; color: var(--cyan); flex-shrink: 0; }
+.mode .pack-btn:hover, .mode .pack-btn:focus-visible { border-color: var(--cyan); }
+.mode .pack-btn .pack-caret { opacity: .8; margin-left: 2px; }
+.pack-list { display: grid; gap: 8px; margin-top: 12px; }
+.pack-opt { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; text-align: left; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.03); color: inherit; cursor: pointer; }
+.pack-opt:hover, .pack-opt:focus-visible { border-color: var(--cyan); }
+.pack-opt[aria-checked="true"] { border-color: var(--amber); background: rgba(255, 176, 46, .08); }
+.pack-opt .pn { font-weight: 700; font-size: 15px; }
+.pack-opt .pm { display: block; font: 500 11.5px var(--mono); color: var(--dim); margin-top: 3px; letter-spacing: .03em; }
+.pack-opt .pk { font: 600 11px var(--mono); color: var(--amber); text-transform: uppercase; letter-spacing: .08em; white-space: nowrap; }
+.pack-note { font-size: 12px; color: var(--dim); margin: 12px 2px 0; }
