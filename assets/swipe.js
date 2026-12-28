@@ -958,8 +958,13 @@ function drawShareCard() {
     ctx.font = `600 26px ${MONO}`;
     ctx.fillText(t[0], x + 30, y + 50);
     ctx.fillStyle = i === 2 ? "#5ad1e6" : "#ffb02e";
-    ctx.font = `800 76px ${SANS}`;
-    ctx.fillText(t[1], x + 28, y + 136);
+    // Auto-fit the big value: start at 68px and shrink until it fits with
+    // comfortable padding on both sides of the tile (never near the right border).
+    const valLeft = 30, valRightPad = 40;
+    let valPx = 68;
+    ctx.font = `800 ${valPx}px ${SANS}`;
+    while (ctx.measureText(t[1]).width > tw - valLeft - valRightPad && valPx > 36) { valPx -= 2; ctx.font = `800 ${valPx}px ${SANS}`; }
+    ctx.fillText(t[1], x + valLeft, y + 136);
     ctx.fillStyle = "#8aa0b0";
     let subPx = 24;
     ctx.font = `500 ${subPx}px ${SANS}`;
