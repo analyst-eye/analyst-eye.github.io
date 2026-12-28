@@ -517,6 +517,13 @@
    "substation",
    "water_tower",
    "slipway"
+  ],
+  "2027-01-02": [
+   "volcano",
+   "bridge",
+   "tennis",
+   "cemetery",
+   "slipway"
   ]
  },
  "used": {
@@ -528,6 +535,11 @@
   "node/10282421579": {
    "cat": "slipway",
    "date": "2026-12-23",
+   "key": null
+  },
+  "node/10881754050": {
+   "cat": "slipway",
+   "date": "2027-01-02",
    "key": null
   },
   "node/10974620331": {
@@ -752,7 +764,7 @@
   },
   "node/wide:capulin": {
    "cat": "volcano",
-   "date": "2026-11-16",
+   "date": "2027-01-02",
    "key": null
   },
   "node/wide:courthouse_butte": {
@@ -1365,6 +1377,11 @@
    "date": "2027-01-01",
    "key": null
   },
+  "way/1300077379": {
+   "cat": "cemetery",
+   "date": "2027-01-02",
+   "key": "cemetery:new hope cemetery"
+  },
   "way/1302519690": {
    "cat": "pier",
    "date": "2026-12-06",
@@ -1383,6 +1400,11 @@
   "way/1311572991": {
    "cat": "golf",
    "date": "2026-11-07",
+   "key": null
+  },
+  "way/1319257884": {
+   "cat": "bridge",
+   "date": "2027-01-02",
    "key": null
   },
   "way/1329344126": {
@@ -2523,6 +2545,11 @@
   "way/827568905": {
    "cat": "tennis",
    "date": "2026-11-13",
+   "key": null
+  },
+  "way/827568909": {
+   "cat": "tennis",
+   "date": "2027-01-02",
    "key": null
   },
   "way/828318102": {
