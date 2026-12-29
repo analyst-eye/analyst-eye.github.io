@@ -21,3 +21,5 @@ body.hurr-mode .date { z-index: 4; }
   .mode-pick.mode-pick-3 .mode-opt { white-space: normal; line-height: 1.15; }
   .mode-pick.mode-pick-3 .mode-opt[data-mode="hurricane"] { grid-column: 1 / -1; }
 }
+
+body.hurr-mode #swipePrompt, body.hurr-mode #gestureHint { display: none !important; }

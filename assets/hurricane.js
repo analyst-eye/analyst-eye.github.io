@@ -141,6 +141,15 @@ function buildDom() {
   syncPicker();
 }
 
+
+function setPackChip() {
+  const b = $("packBtn");
+  if (!b || !on) return;
+  for (const n of b.childNodes) {
+    if (n.nodeType === 3 && n.nodeValue.trim() && n.nodeValue.trim() !== "Hurricanes") n.nodeValue = "Hurricanes ";
+  }
+}
+
 function syncPicker() {
   const b = $("hurrModeBtn");
   if (b) b.setAttribute("aria-checked", on ? "true" : "false");
@@ -179,7 +188,7 @@ function showCard() {
   $("naipDate").textContent = card.storm;
   $("swipePrompt").textContent = "Hold to see before. Swipe to answer.";
   $("claimQ").textContent = "Damaged since before?";
-  $("claimSub").textContent = "Right: damaged · Left: not damaged";
+  $("claimSub").textContent = "Hold to see before.";
   $("gestureHint").textContent = "Hold the photo to compare · Swipe to answer";
   $("modeCount").textContent = "Pair " + (idx + 1) + " of " + cards.length;
   $("goldOverlay").hidden = true;
@@ -286,7 +295,7 @@ function answer(choice) {
   $("hurrActions").hidden = false;
   $("swipePrompt").textContent = "Optional: tap to pin damage.";
   $("claimQ").textContent = choice === "damaged" ? "Marked damaged" : "Marked not damaged";
-  $("claimSub").textContent = "Tap a spot to pin it, or go next.";
+  $("claimSub").textContent = "Tap a spot to pin it.";
   $("gestureHint").textContent = "Tap the photo to drop a pin";
   const badge = $("hurrBadge");
   if (card.gold) {
@@ -379,6 +388,7 @@ function enterHurricane(persist) {
     sub: $("claimSub").textContent
   };
   document.body.classList.add("hurr-mode");
+  setPackChip();
   syncPicker();
   loadPack().catch(err => { $("claimQ").textContent = "Hurricane pack unavailable."; console.error(err); });
 }
@@ -447,6 +457,9 @@ function setupEvents() {
     if (e.key === "ArrowLeft") { e.preventDefault(); e.stopPropagation(); if (phase === "compare") answer("not_damaged"); }
     if (e.key === "ArrowUp") { e.preventDefault(); e.stopPropagation(); }
   }, true);
+
+  const pb = $("packBtn");
+  if (pb) new MutationObserver(() => { if (on) setPackChip(); }).observe(pb, { childList: true, characterData: true, subtree: true });
 
   // keep hurricane text if swipe code re-renders later
   const cq = $("claimQ");
