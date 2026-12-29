@@ -545,6 +545,13 @@
    "golf",
    "water_tower",
    "substation"
+  ],
+  "2027-01-06": [
+   "pier",
+   "mesa",
+   "roundabout",
+   "tennis",
+   "slipway"
   ]
  },
  "used": {
@@ -691,6 +698,11 @@
   "node/5302785912": {
    "cat": "slipway",
    "date": "2026-12-21",
+   "key": null
+  },
+  "node/5306635056": {
+   "cat": "slipway",
+   "date": "2027-01-06",
    "key": null
   },
   "node/530819568": {
@@ -885,7 +897,7 @@
   },
   "node/wide:shiprock": {
    "cat": "mesa",
-   "date": "2026-11-22",
+   "date": "2027-01-06",
    "key": null
   },
   "node/wide:sunset_crater": {
@@ -1008,6 +1020,11 @@
    "date": "2026-12-22",
    "key": null
   },
+  "way/1084410081": {
+   "cat": "tennis",
+   "date": "2027-01-06",
+   "key": null
+  },
   "way/1085658885": {
    "cat": "golf",
    "date": "2026-12-29",
@@ -1123,6 +1140,11 @@
    "date": "2026-10-23",
    "key": null
   },
+  "way/1145591037": {
+   "cat": "roundabout",
+   "date": "2027-01-06",
+   "key": null
+  },
   "way/1151179913": {
    "cat": "substation",
    "date": "2026-12-24",
@@ -1206,6 +1228,11 @@
   "way/1158035346": {
    "cat": "football",
    "date": "2026-10-20",
+   "key": null
+  },
+  "way/1173533834": {
+   "cat": "pier",
+   "date": "2027-01-06",
    "key": null
   },
   "way/1173595007": {
