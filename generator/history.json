@@ -524,6 +524,27 @@
    "tennis",
    "cemetery",
    "slipway"
+  ],
+  "2027-01-03": [
+   "mesa",
+   "stadium",
+   "golf",
+   "substation",
+   "cemetery"
+  ],
+  "2027-01-04": [
+   "volcano",
+   "stadium",
+   "roundabout",
+   "small_plane",
+   "cemetery"
+  ],
+  "2027-01-05": [
+   "baseball",
+   "airliner",
+   "golf",
+   "water_tower",
+   "substation"
   ]
  },
  "used": {
@@ -757,6 +778,11 @@
    "date": "2026-10-20",
    "key": null
   },
+  "node/9968966053": {
+   "cat": "water_tower",
+   "date": "2027-01-05",
+   "key": null
+  },
   "node/9969000805": {
    "cat": "water_tower",
    "date": "2026-12-25",
@@ -769,7 +795,7 @@
   },
   "node/wide:courthouse_butte": {
    "cat": "mesa",
-   "date": "2026-11-17",
+   "date": "2027-01-03",
    "key": null
   },
   "node/wide:devils_tower": {
@@ -799,7 +825,7 @@
   },
   "node/wide:msyB1": {
    "cat": "airliner",
-   "date": "2026-11-21",
+   "date": "2027-01-05",
    "key": null
   },
   "node/wide:msyC1": {
@@ -809,7 +835,7 @@
   },
   "node/wide:msyC2": {
    "cat": "small_plane",
-   "date": "2026-11-20",
+   "date": "2027-01-04",
    "key": null
   },
   "node/wide:msyC3": {
@@ -864,7 +890,7 @@
   },
   "node/wide:sunset_crater": {
    "cat": "volcano",
-   "date": "2026-11-19",
+   "date": "2027-01-04",
    "key": null
   },
   "node/wide:wax_lake": {
@@ -1127,6 +1153,11 @@
    "date": "2026-11-19",
    "key": null
   },
+  "way/1151323559": {
+   "cat": "substation",
+   "date": "2027-01-05",
+   "key": null
+  },
   "way/1151323562": {
    "cat": "substation",
    "date": "2026-11-03",
@@ -1187,6 +1218,11 @@
    "date": "2026-10-26",
    "key": "lighthouse:port pontchartrain light station"
   },
+  "way/1173784601": {
+   "cat": "stadium",
+   "date": "2027-01-04",
+   "key": "stadium:harrell stadium"
+  },
   "way/1174012053": {
    "cat": "bridge",
    "date": "2026-10-26",
@@ -1216,6 +1252,11 @@
    "cat": "solar",
    "date": "2026-11-27",
    "key": "solar:tci alvar solar farm"
+  },
+  "way/1177110595": {
+   "cat": "cemetery",
+   "date": "2027-01-04",
+   "key": "cemetery:long beach cemetery"
   },
   "way/1178696644": {
    "cat": "storage_tank",
@@ -1321,6 +1362,11 @@
    "cat": "stadium",
    "date": "2026-11-02",
    "key": "stadium:joe zimmerman stadium"
+  },
+  "way/1279782673": {
+   "cat": "golf",
+   "date": "2027-01-03",
+   "key": null
   },
   "way/1279785031": {
    "cat": "golf",
@@ -1732,6 +1778,11 @@
    "date": "2026-11-19",
    "key": null
   },
+  "way/1527088200": {
+   "cat": "roundabout",
+   "date": "2027-01-04",
+   "key": null
+  },
   "way/1531679552": {
    "cat": "tennis",
    "date": "2026-11-21",
@@ -1805,6 +1856,11 @@
   "way/1583558914": {
    "cat": "slipway",
    "date": "2026-12-25",
+   "key": null
+  },
+  "way/1596523004": {
+   "cat": "baseball",
+   "date": "2027-01-05",
    "key": null
   },
   "way/166066620": {
@@ -2082,6 +2138,11 @@
    "date": "2026-12-26",
    "key": "cemetery:tomb of unknown confederate soldier"
   },
+  "way/380766975": {
+   "cat": "substation",
+   "date": "2027-01-03",
+   "key": null
+  },
   "way/380865653": {
    "cat": "substation",
    "date": "2026-10-29",
@@ -2211,6 +2272,11 @@
    "cat": "lighthouse",
    "date": "2026-11-08",
    "key": "lighthouse:middle bay lighthouse"
+  },
+  "way/513849207": {
+   "cat": "stadium",
+   "date": "2027-01-03",
+   "key": "stadium:jubilee stadium"
   },
   "way/515384802": {
    "cat": "stadium",
@@ -2377,6 +2443,11 @@
    "date": "2026-11-22",
    "key": null
   },
+  "way/671008082": {
+   "cat": "golf",
+   "date": "2027-01-05",
+   "key": null
+  },
   "way/672079317": {
    "cat": "golf",
    "date": "2026-12-10",
@@ -2496,6 +2567,11 @@
    "cat": "cemetery",
    "date": "2026-11-29",
    "key": "cemetery:harrison cemetery"
+  },
+  "way/812691576": {
+   "cat": "cemetery",
+   "date": "2027-01-03",
+   "key": "cemetery:chinchuba cemetery"
   },
   "way/812694954": {
    "cat": "cemetery",
