@@ -243,15 +243,17 @@ def point_in_ring(p, ring):
             inside = not inside
     return inside
 
-def get(url, **kw):
-    for i in range(4):
+def get(url, retries=4, backoff=5, **kw):
+    timeout = kw.pop("timeout", 120)
+    for i in range(retries):
         try:
-            r = requests.get(url, headers=UA, timeout=kw.pop("timeout", 120), **kw)
+            r = requests.get(url, headers=UA, timeout=timeout, **kw)
             if r.status_code == 200: return r
             log(f"  GET {r.status_code} {url[:80]}")
         except requests.RequestException as e:
             log(f"  GET error {e}")
-        time.sleep(5 * 2 ** i)
+        if i + 1 < retries:
+            time.sleep(backoff * 2 ** i)
     raise RuntimeError(f"GET failed: {url}")
 
 def overpass(q):
@@ -487,18 +489,50 @@ def substation_clear_of_plants(data, x, cen):
 
 # ---------------------------------------------------------------- imagery
 FETCHES = [0]   # photos requested so far (decoy search is budgeted on this)
+# Imagery fail-fast: a 504 used to cost ~95 s (4 tries, 120 s timeout, 5/10/20/40 s backoff).
+NAIP_TIMEOUT = 25          # seconds per imagery request
+NAIP_TRIES = 2             # tries per chip while the server is answering
+NAIP_BACKOFF = 2           # seconds before the one retry
+NAIP_STREAK_OPEN = 3       # consecutive failed chips before we stop hammering the server
+NAIP_COOLDOWN_S = 45       # then wait this long and probe once
+_NAIP = {"streak": 0, "open_until": 0.0}
+
+class BudgetExceeded(Exception):
+    """Wall-clock budget for this run is used up; stop cleanly so finished days can be committed."""
+
+def check_budget():
+    if time.time() - T_START > HARD_BUDGET_S:
+        raise BudgetExceeded(f"wall-clock budget of {HARD_BUDGET_S // 60} min reached")
+
 def naip_chip(xmin, ymin, xmax, ymax):
     FETCHES[0] += 1
+    now = time.time()
+    if now < _NAIP["open_until"]:
+        wait = _NAIP["open_until"] - now
+        if now + wait - T_START > HARD_BUDGET_S:
+            raise RuntimeError("NAIP cooling down and the run is out of time")
+        log(f"  NAIP cooling down; waiting {wait:.0f}s before one probe")
+        time.sleep(wait)
     p = dict(bbox=f"{xmin},{ymin},{xmax},{ymax}", bboxSR=3857, imageSR=3857, size=f"{SIZE},{SIZE}",
              format="jpg", f="image", interpolation="RSP_BilinearInterpolation")
-    r = get(f"{S['naip_service']}/exportImage", params=p)
-    if not r.headers.get("content-type", "").startswith("image"): raise RuntimeError("NAIP returned non-image")
+    tries = 1 if _NAIP["streak"] >= NAIP_STREAK_OPEN else NAIP_TRIES
+    try:
+        r = get(f"{S['naip_service']}/exportImage", params=p, retries=tries, timeout=NAIP_TIMEOUT, backoff=NAIP_BACKOFF)
+        if not r.headers.get("content-type", "").startswith("image"): raise RuntimeError("NAIP returned non-image")
+    except Exception:
+        _NAIP["streak"] += 1
+        if _NAIP["streak"] >= NAIP_STREAK_OPEN:
+            _NAIP["open_until"] = time.time() + NAIP_COOLDOWN_S
+            log(f"  NAIP failed {_NAIP['streak']} chips in a row; cooling down {NAIP_COOLDOWN_S}s")
+        raise
+    _NAIP["streak"] = 0
+    _NAIP["open_until"] = 0.0
     return Image.open(io.BytesIO(r.content)).convert("RGB")
 
 def naip_meta(lat, lon):
     try:
         geom = json.dumps({"x": lon, "y": lat, "spatialReference": {"wkid": 4326}})
-        j = get(f"{S['naip_service']}/identify", timeout=60, params=dict(geometry=geom, geometryType="esriGeometryPoint",
+        j = get(f"{S['naip_service']}/identify", timeout=20, retries=2, backoff=2, params=dict(geometry=geom, geometryType="esriGeometryPoint",
                 returnCatalogItems="true", returnGeometry="false", f="json")).json()
         best = None
         for f in (j.get("catalogItems") or {}).get("features", []):
@@ -774,6 +808,8 @@ def safe_make_round(ds, idx, c, cfg, x, cen, shapes, rng, *a, **kw):
     """make_round, except that an unexpected error on a catalog ("wide") candidate only skips that candidate."""
     if not cfg.get("wide"): return make_round(ds, idx, c, cfg, x, cen, shapes, rng, *a, **kw)
     try: return make_round(ds, idx, c, cfg, x, cen, shapes, rng, *a, **kw)
+    except BudgetExceeded:
+        raise
     except Exception as ex:
         log(f"    skip {c} {x.get('id')}: {type(ex).__name__}: {ex}"); return None
 
@@ -812,7 +848,12 @@ def build_day(date, data, shapes, hist, attempt=0):
                 cand_list = pool[c][:]; rng.shuffle(cand_list)
                 if tier != "hard":   # prefer smaller / partial instances (noisy, so it's not always the smallest)
                     cand_list.sort(key=lambda t: (extent_m(t[0]) or NODE_SIZE_M.get(c, 20)) * rng.uniform(0.6, 1.4))
+                fetch0, t_cat = FETCHES[0], time.time()
                 for x, cen, k in cand_list[:40]:
+                    check_budget()
+                    if FETCHES[0] - fetch0 >= CAT_MAX_FETCHES or time.time() - t_cat >= CAT_TIME_S:
+                        log(f"    {c}: category search cap ({FETCHES[0] - fetch0} photos, {time.time() - t_cat:.0f}s); trying another category")
+                        break
                     r = safe_make_round(ds, len(rounds) + 1, c, CATS[c], x, cen, shapes, rng, data, band, decoy=dmode and "attach", view=view)
                     if r:
                         got = r; used[f"{x['type']}/{x['id']}"] = {"date": ds, "key": k, "cat": c}
@@ -864,8 +905,13 @@ def decoy_round(ds, idx, pool, recent, chosen, cap0, lo, hi, shapes, rng, data, 
                 near = decoy_near(data, c, x, cen)
                 if near: cand.append((x, cen, k, near))
             rng.shuffle(cand)
+            fetch0, t_cat = FETCHES[0], time.time()
             for x, cen, k, near in cand[:25]:
+                check_budget()
                 if FETCHES[0] >= stop_at: log("  decoy photo budget used up; normal round instead"); return None
+                if FETCHES[0] - fetch0 >= CAT_MAX_FETCHES or time.time() - t_cat >= CAT_TIME_S:
+                    log(f"    {c}: decoy category search cap; trying another category")
+                    break
                 r = safe_make_round(ds, idx, c, CATS[c], x, cen, shapes, rng, data, band, decoy="need", near=near, view=view)
                 if r:
                     used[f"{x['type']}/{x['id']}"] = {"date": ds, "key": k, "cat": c}
@@ -1239,6 +1285,8 @@ def make_round(ds, idx, c, cfg, x, cen, shapes, rng, data=None, band=None, decoy
         if hi_s < band[0] or lo_s > band[1]: return None
     try:
         img = naip_chip(xmin, ymin, xmax, ymax)
+    except BudgetExceeded:
+        raise
     except Exception as e:
         log(f"    skip {c}: imagery error {e}"); return None
     ok, why = quality_ok(img, int(ans[0]), int(ans[1]), c)
@@ -1396,6 +1444,10 @@ def write_index():
 
 DAY_ATTEMPTS = 2
 RETRY_DEADLINE_S = 38 * 60   # no new attempt after this (job timeout is 60 min)
+DAY_START_BUDGET_S = 40 * 60  # do not start another date after this; finished dates stay on disk for the Commit step
+HARD_BUDGET_S = 53 * 60       # abort an unfinished date before the 60 min job timeout so earlier dates can be committed
+CAT_MAX_FETCHES = 10          # photos one category may request while filling one round, then the next category
+CAT_TIME_S = 75               # seconds one category may spend while filling one round
 T_START = time.time()
 
 def main():
@@ -1424,7 +1476,18 @@ def main():
         log("nothing to do"); write_index(); return
     data = fetch_osm(); shapes = bad_shapes(data["bad"]); hist = load_history()
     failures = 0
+    finished = 0
+    stopped_for_time = False
+    todo = sorted(todo)   # soonest missing day first, so the nearest gap is filled before later days
     for d in todo:
+        if finished and time.time() - T_START > DAY_START_BUDGET_S:
+            log(f"time budget: not starting {d}; {finished} finished day(s) stay on disk")
+            stopped_for_time = True
+            break
+        if time.time() - T_START > HARD_BUDGET_S:
+            log(f"time budget: stopping before {d}; {finished} finished day(s) stay on disk")
+            stopped_for_time = True
+            break
         # A day can paint itself into a corner (e.g. early rounds take the only types left for Hard under the
         # weekly cap). Re-roll the whole day with a new seed a few times before giving up; history is rolled back.
         for attempt in range(DAY_ATTEMPTS):
@@ -1432,16 +1495,40 @@ def main():
                 log(f"[{d}] out of time for another attempt"); failures += 1; break
             snap = copy.deepcopy(hist)
             try:
-                build_day(d, data, shapes, hist, attempt); save_history(hist); break
+                build_day(d, data, shapes, hist, attempt); save_history(hist); finished += 1; break
+            except BudgetExceeded as e:
+                hist.clear(); hist.update(snap)
+                _drop_incomplete_day(d.isoformat())
+                log(f"[{d}] stopped unfinished: {e}; {finished} finished day(s) stay on disk")
+                stopped_for_time = True
+                break
             except Exception as e:
                 hist.clear(); hist.update(snap)
                 log(f"[{d}] attempt {attempt + 1}/{DAY_ATTEMPTS} failed: {e}")
         else:
             failures += 1; log(f"[{d}] FAILED after {DAY_ATTEMPTS} attempts")
+        if stopped_for_time:
+            break
     for f in os.listdir(IMG):
         if f.startswith("_tmp-"): os.remove(os.path.join(IMG, f))
     write_index()
-    sys.exit(1 if failures == len(todo) else 0)
+    if stopped_for_time and finished == 0:
+        sys.exit(1)   # nothing new to save
+    sys.exit(1 if failures == len(todo) and finished == 0 else 0)
+
+def _drop_incomplete_day(ds):
+    """Remove a day that was interrupted before both puzzle files were written."""
+    jp = os.path.join(PUZ, f"{ds}.json")
+    sp = os.path.join(PUZ, f"{ds}.js")
+    if os.path.exists(jp) and os.path.exists(sp):
+        return
+    for path in (jp, sp):
+        if os.path.exists(path):
+            os.remove(path)
+    if os.path.isdir(IMG):
+        for f in os.listdir(IMG):
+            if f.startswith(f"{ds}-") or f.startswith(f"_tmp-{ds}-"):
+                os.remove(os.path.join(IMG, f))
 
 def day_pages():
     """Per-day share pages + card images (tools/make_day_pages.py) for every day in the index."""
