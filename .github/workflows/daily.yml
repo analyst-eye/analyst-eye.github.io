@@ -65,7 +65,7 @@ jobs:
           git config user.name "analyst-eye-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add puzzles generator/history.json p assets/cards
-          git diff --cached --quiet && echo "no changes" || (git commit -m "Puzzles $(date -u +%F)" && git push)
+          git diff --cached --quiet && echo "no changes" || (git commit -m "Puzzles $(date -u +%F)" && { git push || { git pull --rebase && git push; }; })
 
   build:
     needs: [generate]
