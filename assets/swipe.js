@@ -385,11 +385,6 @@ function submitAnonymousVote(card, vote) {
     setStatus("Saved locally · calibrate on gold cards so votes count", "is-info");
     return;
   }
-  if (currentPack && currentPack.id !== "gulf") {
-    // Phase 2 preview: new state packs are not yet in the Worker manifest (Phase 2c), so keep votes local.
-    setStatus("Saved locally · this pack", "is-info");
-    return;
-  }
   if (!API_URL) {
     setStatus("Vote recorded locally (preview mode)", "is-info");
     return;

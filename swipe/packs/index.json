@@ -13,7 +13,7 @@
    "manifest": "swipe/packs/gulf/manifest.json",
    "cards": 330,
    "gold": 61,
-   "imagery_label": "NAIP 2023"
+   "imagery_label": "NAIP 2022–23"
   },
   {
    "id": "fl",
@@ -24,7 +24,7 @@
    "manifest": "swipe/packs/fl/manifest.json",
    "cards": 285,
    "gold": 58,
-   "imagery_label": "NAIP 2022–23 (30 cm)"
+   "imagery_label": "NAIP 2022–23"
   },
   {
    "id": "ga",
