@@ -1,0 +1,285 @@
+/**
+ * Analyst Eye proprietary label endpoints (robot-missed, tree canopy, hurricane schema-ready).
+ *
+ * Separate from /vote: never touches card_votes, MapRoulette challenge 57670, or OpenStreetMap.
+ * Privacy: the client IP is read only to compute a truncated HMAC-SHA256 (client_hash) with the
+ * LABEL_HASH_SALT secret. The raw IP is never stored or logged.
+ */
+
+export const MAX_BODY_BYTES = 2048;
+export const DEFAULT_DAILY_WRITE_CAP = 8000; // label rows per UTC day, across all three tables
+const PER_CLIENT_PER_MINUTE = 30;
+const PER_ISOLATE_PER_MINUTE = 600;
+
+const ROBOT_KINDS = new Set(["miss", "wrong_box"]);
+const ROBOT_LABELS = new Set(["building", "water", "road", "tower", "other"]);
+const ROBOT_PACKS = new Set(["gulf", "fl", "ga", "sc"]);
+const CANOPY_AREAS = { atlanta: "usfs_only", ms_coast: "usfs_plus_ccap", savannah: "usfs_plus_ccap" };
+const CANOPY_CHOICES = new Set(["left", "right"]);
+const ML_SOURCES = new Set(["usfs_only", "usfs_plus_ccap"]);
+const HURR_KINDS = new Set(["answer", "pin"]);
+const HURR_ANSWERS = new Set(["damaged", "not_damaged"]);
+const HURR_PIN_LABELS = new Set(["damaged_roof", "flooded_road", "debris", "other"]);
+
+const TILE_RE = /^ae-[a-z0-9-]{1,37}$/;
+const BOX_RE = /^b\d{1,4}$/;
+const MODEL_RE = /^[A-Za-z0-9._-]{1,40}$/;
+const PAIR_RE = /^tc-\d{3}$/;
+const HURR_PAIR_RE = /^[A-Za-z0-9._-]{1,64}$/;
+const STORM_RE = /^[a-z0-9_-]{1,32}$/;
+const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+// Per-isolate sliding counters (best effort; the D1 daily budget is the hard global guard).
+const clientHits = new Map();
+let isolateHits = [];
+
+export function _resetRateLimits() {
+  clientHits.clear();
+  isolateHits = [];
+}
+
+function isNum(v) { return typeof v === "number" && Number.isFinite(v); }
+function inRange(v, lo, hi) { return isNum(v) && v >= lo && v <= hi; }
+function round1(v) { return Math.round(v * 10) / 10; }
+function round6(v) { return Math.round(v * 1e6) / 1e6; }
+
+function validDay(day, now) {
+  if (typeof day !== "string" || !DAY_RE.test(day)) return false;
+  const t = Date.parse(day + "T00:00:00Z");
+  if (!Number.isFinite(t) || new Date(t).toISOString().slice(0, 10) !== day) return false;
+  // Client "day" is a local date; allow +/- 2 days around the server UTC date.
+  return Math.abs(t - now.getTime()) <= 2 * 86400000 + 86400000;
+}
+
+function optBool(v) {
+  if (v === undefined || v === null) return { ok: true, value: null };
+  if (typeof v === "boolean") return { ok: true, value: v ? 1 : 0 };
+  return { ok: false };
+}
+
+export function validateRobot(b, now) {
+  if (!ROBOT_KINDS.has(b.kind)) return "kind must be miss or wrong_box";
+  if (typeof b.tile_id !== "string" || !TILE_RE.test(b.tile_id)) return "invalid tile_id";
+  if (!ROBOT_PACKS.has(b.pack)) return "invalid pack";
+  if (!ROBOT_LABELS.has(b.label)) return "invalid label";
+  if (!inRange(b.px, 0, 640) || !inRange(b.py, 0, 640)) return "px/py out of range";
+  if (!inRange(b.lat, -90, 90) || !inRange(b.lon, -180, 180)) return "lat/lon out of range";
+  let box = null;
+  if (b.kind === "wrong_box") {
+    if (typeof b.box_id !== "string" || !BOX_RE.test(b.box_id)) return "wrong_box needs box_id";
+    box = b.box_id;
+  } else if (b.box_id !== undefined && b.box_id !== null) {
+    return "miss must not carry box_id";
+  }
+  let mv = null;
+  if (b.model_version !== undefined && b.model_version !== null) {
+    if (typeof b.model_version !== "string" || !MODEL_RE.test(b.model_version)) return "invalid model_version";
+    mv = b.model_version;
+  }
+  if (!validDay(b.day, now)) return "invalid day";
+  return {
+    kind: b.kind, tile_id: b.tile_id, pack: b.pack, label: b.label,
+    px: round1(b.px), py: round1(b.py), lat: round6(b.lat), lon: round6(b.lon),
+    box_id: box, model_version: mv, day: b.day,
+  };
+}
+
+export function validateCanopy(b, now) {
+  if (typeof b.pair_id !== "string" || !PAIR_RE.test(b.pair_id)) return "invalid pair_id";
+  if (typeof b.area !== "string" || !Object.prototype.hasOwnProperty.call(CANOPY_AREAS, b.area)) return "invalid area";
+  if (!CANOPY_CHOICES.has(b.choice)) return "choice must be left or right";
+  const gold = optBool(b.is_gold);
+  if (!gold.ok || gold.value === null) return "is_gold must be boolean";
+  const correct = optBool(b.correct);
+  if (!correct.ok) return "correct must be boolean or null";
+  if (gold.value === 0 && correct.value !== null) return "correct only applies to gold pairs";
+  const expected = CANOPY_AREAS[b.area];
+  if (b.ml_source !== undefined && b.ml_source !== null) {
+    if (!ML_SOURCES.has(b.ml_source)) return "invalid ml_source";
+    if (b.ml_source !== expected) return "ml_source does not match area";
+  }
+  if (!validDay(b.day, now)) return "invalid day";
+  return {
+    pair_id: b.pair_id, area: b.area, choice: b.choice, is_gold: gold.value,
+    correct: gold.value === 1 ? correct.value : null,
+    ml_source: expected, // derived server-side from area; the client tag is only cross-checked
+    day: b.day,
+  };
+}
+
+export function validateHurricane(b, now) {
+  if (!HURR_KINDS.has(b.kind)) return "kind must be answer or pin";
+  if (typeof b.pair_id !== "string" || !HURR_PAIR_RE.test(b.pair_id)) return "invalid pair_id";
+  if (typeof b.storm !== "string" || !STORM_RE.test(b.storm)) return "invalid storm";
+  if (b.kind === "answer" ? !HURR_ANSWERS.has(b.value) : !HURR_PIN_LABELS.has(b.value)) return "invalid value";
+  const gold = optBool(b.is_gold);
+  if (!gold.ok) return "is_gold must be boolean";
+  const correct = optBool(b.correct);
+  if (!correct.ok) return "correct must be boolean or null";
+  const coords = {};
+  for (const [k, lo, hi] of [["px", 0, 640], ["py", 0, 640], ["lat", -90, 90], ["lon", -180, 180]]) {
+    const v = b[k];
+    if (v === undefined || v === null) {
+      if (b.kind === "pin") return "pin needs px, py, lat, lon";
+      coords[k] = null;
+    } else {
+      if (!inRange(v, lo, hi)) return k + " out of range";
+      coords[k] = k === "px" || k === "py" ? round1(v) : round6(v);
+    }
+  }
+  if (!validDay(b.day, now)) return "invalid day";
+  return {
+    kind: b.kind, pair_id: b.pair_id, storm: b.storm, value: b.value,
+    is_gold: gold.value ?? 0, correct: b.kind === "answer" ? correct.value : null,
+    ...coords, day: b.day,
+  };
+}
+
+async function clientHash(request, salt) {
+  const ip = request.headers.get("CF-Connecting-IP") || "no-ip";
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(salt), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const sig = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode("ae-labels:" + ip));
+  return [...new Uint8Array(sig)].slice(0, 16).map(x => x.toString(16).padStart(2, "0")).join("");
+}
+
+function perClientLimited(hash, nowMs) {
+  const cutoff = nowMs - 60000;
+  isolateHits = isolateHits.filter(t => t > cutoff);
+  if (isolateHits.length >= PER_ISOLATE_PER_MINUTE) return true;
+  const arr = (clientHits.get(hash) || []).filter(t => t > cutoff);
+  if (arr.length >= PER_CLIENT_PER_MINUTE) { clientHits.set(hash, arr); return true; }
+  arr.push(nowMs);
+  clientHits.set(hash, arr);
+  isolateHits.push(nowMs);
+  if (clientHits.size > 5000) {
+    for (const [k, v] of clientHits) { if (!v.length || v[v.length - 1] <= cutoff) clientHits.delete(k); }
+  }
+  return false;
+}
+
+async function readCapped(request) {
+  const declared = Number(request.headers.get("Content-Length"));
+  if (Number.isFinite(declared) && declared > MAX_BODY_BYTES) return { tooBig: true };
+  if (!request.body) return { text: "" };
+  const reader = request.body.getReader();
+  const chunks = [];
+  let size = 0;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > MAX_BODY_BYTES) { try { await reader.cancel(); } catch {} return { tooBig: true }; }
+    chunks.push(value);
+  }
+  const buf = new Uint8Array(size);
+  let off = 0;
+  for (const c of chunks) { buf.set(c, off); off += c.byteLength; }
+  return { text: new TextDecoder().decode(buf) };
+}
+
+const ROUTES = {
+  "/robot-label": { validate: validateRobot, table: "robot_labels" },
+  "/canopy-vote": { validate: validateCanopy, table: "canopy_votes" },
+  "/hurricane-label": { validate: validateHurricane, table: "hurricane_labels" },
+};
+
+export function isLabelRoute(pathname) {
+  return Object.prototype.hasOwnProperty.call(ROUTES, pathname);
+}
+
+const INSERTS = {
+  robot_labels: {
+    sql: `INSERT OR IGNORE INTO robot_labels (kind, tile_id, pack, label, px, py, lat, lon, box_id, model_version, day, client_hash)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    vals: (v, h) => [v.kind, v.tile_id, v.pack, v.label, v.px, v.py, v.lat, v.lon, v.box_id, v.model_version, v.day, h],
+  },
+  canopy_votes: {
+    sql: `INSERT OR IGNORE INTO canopy_votes (pair_id, area, choice, is_gold, correct, ml_source, day, client_hash)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+    vals: (v, h) => [v.pair_id, v.area, v.choice, v.is_gold, v.correct, v.ml_source, v.day, h],
+  },
+  hurricane_labels: {
+    sql: `INSERT OR IGNORE INTO hurricane_labels (kind, pair_id, storm, value, is_gold, correct, px, py, lat, lon, day, client_hash)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    vals: (v, h) => [v.kind, v.pair_id, v.storm, v.value, v.is_gold, v.correct, v.px, v.py, v.lat, v.lon, v.day, h],
+  },
+};
+
+export async function handleLabel(request, env, allowedOrigin, jsonResp) {
+  const url = new URL(request.url);
+  const route = ROUTES[url.pathname];
+  if (request.method !== "POST") return jsonResp({ error: "Method not allowed" }, 405, allowedOrigin);
+
+  const raw = await readCapped(request);
+  if (raw.tooBig) return jsonResp({ error: "Payload too large" }, 413, allowedOrigin);
+  let body;
+  try { body = JSON.parse(raw.text); } catch { return jsonResp({ error: "Invalid JSON" }, 400, allowedOrigin); }
+  if (!body || typeof body !== "object" || Array.isArray(body)) return jsonResp({ error: "Invalid JSON object" }, 400, allowedOrigin);
+
+  const now = new Date();
+  const v = route.validate(body, now);
+  if (typeof v === "string") return jsonResp({ error: v }, 400, allowedOrigin);
+
+  const salt = env.LABEL_HASH_SALT || "";
+  if (!salt) return jsonResp({ error: "Label storage not configured" }, 503, allowedOrigin);
+
+  const hash = await clientHash(request, salt);
+  if (perClientLimited(hash, now.getTime())) return jsonResp({ error: "Rate limit exceeded" }, 429, allowedOrigin);
+
+  // Built-in Cloudflare rate limiter, keyed on the hash (never the raw IP), separate key space from /vote.
+  if (env.RATE_LIMITER && typeof env.RATE_LIMITER.limit === "function") {
+    try {
+      const rl = await env.RATE_LIMITER.limit({ key: "labels:" + hash });
+      if (!rl.success) return jsonResp({ error: "Rate limit exceeded" }, 429, allowedOrigin);
+    } catch {}
+  }
+
+  const cap = Math.max(0, Number(env.LABEL_DAILY_WRITE_CAP ?? DEFAULT_DAILY_WRITE_CAP) || 0);
+  const utcDay = now.toISOString().slice(0, 10);
+  const ins = INSERTS[route.table];
+
+  try {
+    // Duplicate from the same client + item + day: acknowledge without writing.
+    const dup = await findDuplicate(env, route.table, v, hash);
+    if (dup) return jsonResp({ ok: true, stored: false, duplicate: true }, 200, allowedOrigin);
+
+    const budget = await env.DB.prepare("SELECT writes FROM label_write_budget WHERE utc_day = ?").bind(utcDay).first();
+    if (Number(budget?.writes || 0) >= cap) return jsonResp({ error: "Daily label limit reached" }, 429, allowedOrigin);
+
+    const res = await env.DB.prepare(ins.sql).bind(...ins.vals(v, hash)).run();
+    const changed = Number(res?.meta?.changes ?? 0);
+    if (!changed) return jsonResp({ ok: true, stored: false, duplicate: true }, 200, allowedOrigin);
+
+    await env.DB.prepare(
+      `INSERT INTO label_write_budget (utc_day, writes) VALUES (?, 1)
+       ON CONFLICT(utc_day) DO UPDATE SET writes = writes + 1`
+    ).bind(utcDay).run();
+    return jsonResp({ ok: true, stored: true }, 200, allowedOrigin);
+  } catch {
+    // Missing migration or D1 error: fail closed for labels only; /vote is unaffected.
+    return jsonResp({ error: "Label storage unavailable" }, 503, allowedOrigin);
+  }
+}
+
+async function findDuplicate(env, table, v, hash) {
+  let sql, args;
+  if (table === "robot_labels") {
+    if (v.kind === "miss") {
+      sql = "SELECT 1 AS x FROM robot_labels WHERE client_hash = ? AND day = ? AND kind = 'miss' AND tile_id = ? AND label = ? AND px = ? AND py = ? LIMIT 1";
+      args = [hash, v.day, v.tile_id, v.label, v.px, v.py];
+    } else {
+      sql = "SELECT 1 AS x FROM robot_labels WHERE client_hash = ? AND day = ? AND kind = 'wrong_box' AND tile_id = ? AND box_id = ? LIMIT 1";
+      args = [hash, v.day, v.tile_id, v.box_id];
+    }
+  } else if (table === "canopy_votes") {
+    sql = "SELECT 1 AS x FROM canopy_votes WHERE client_hash = ? AND day = ? AND pair_id = ? LIMIT 1";
+    args = [hash, v.day, v.pair_id];
+  } else if (v.kind === "answer") {
+    sql = "SELECT 1 AS x FROM hurricane_labels WHERE client_hash = ? AND day = ? AND kind = 'answer' AND pair_id = ? LIMIT 1";
+    args = [hash, v.day, v.pair_id];
+  } else {
+    sql = "SELECT 1 AS x FROM hurricane_labels WHERE client_hash = ? AND day = ? AND kind = 'pin' AND pair_id = ? AND value = ? AND px = ? AND py = ? LIMIT 1";
+    args = [hash, v.day, v.pair_id, v.value, v.px, v.py];
+  }
+  return env.DB.prepare(sql).bind(...args).first();
+}

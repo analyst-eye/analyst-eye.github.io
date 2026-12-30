@@ -5,6 +5,7 @@
  * Never reads or stores IP addresses, player IDs, names, or device identifiers.
  */
 import defaultManifest from "./deck-manifest.json" with { type: "json" };
+import { handleLabel, isLabelRoute } from "./labels.js";
 
 const VALID_VOTES = new Set(["yes", "no", "unsure"]);
 
@@ -127,6 +128,11 @@ export function createHandler(manifestOverride = null, fetchFn = null) {
 
       if (url.pathname === "/stats" && request.method === "GET") {
         return handleStats(env, cfg);
+      }
+
+      // Proprietary label endpoints (robot-missed, tree canopy, hurricane). Separate tables; never touch card_votes.
+      if (isLabelRoute(url.pathname)) {
+        return handleLabel(request, env, cfg.allowedOrigin, jsonResp);
       }
 
       if (url.pathname === "/vote" && request.method === "POST") {

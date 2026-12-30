@@ -1,6 +1,6 @@
 /* Analyst Eye — "Find what the robot missed" mode.
    Precomputed building boxes (swipe/packs/<pack>/robot.json) drawn over the Swipe photo.
-   Pins and corrections stay in localStorage; nothing is sent anywhere. No Worker change. */
+   Pins and corrections stay in localStorage and are also sent anonymously to the Analyst Eye label Worker when SWIPE_API_URL is set. */
 (() => {
 "use strict";
 const $ = id => document.getElementById(id);
@@ -30,13 +30,33 @@ function loadData() {
   try { d = JSON.parse(localStorage.getItem(DATA_KEY) || "null"); } catch (e) {}
   if (!d || !Array.isArray(d.records)) d = { schema: "ae-robot-missed-v1", records: [] };
   delete d.preview;
-  d.storage = "saved locally in your browser; nothing uploaded";
+  d.storage = apiBase() ? "saved locally in your browser; a copy is sent anonymously to Analyst Eye" : "saved locally in your browser; nothing uploaded";
   return d;
 }
 function saveData(d) { try { localStorage.setItem(DATA_KEY, JSON.stringify(d)); } catch (e) {} }
 function currentPackId() {
   try { const s = JSON.parse(localStorage.getItem("ae:swipe:v1") || "{}"); return s.pack || "gulf"; } catch (e) { return "gulf"; }
 }
+// Anonymous upload to the Analyst Eye label Worker (separate tables; never OSM or MapRoulette).
+// Local storage and JSON export keep working whether or not the upload succeeds.
+function apiBase() {
+  const c = window.AE_CONFIG || {};
+  return typeof c.SWIPE_API_URL === "string" ? c.SWIPE_API_URL.replace(/\/$/, "") : "";
+}
+function sendLabel(path, payload) {
+  const base = apiBase();
+  if (!base) return;
+  try {
+    fetch(base + path, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+      credentials: "omit",
+      keepalive: true
+    }).catch(() => {});
+  } catch (e) {}
+}
+
 function today() {
   const d = new Date();
   return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
@@ -338,6 +358,7 @@ function commitPin(label) {
     model_version: robot ? robot.model_version : null, day: today()
   });
   saveData(d);
+  sendLabel("/robot-label", d.records[d.records.length - 1]);
   pending = null;
   hideMenu();
   draw();
@@ -350,11 +371,13 @@ function toggleWrong(b) {
   else {
     const cx = (b[1] + b[3]) / 2, cy = (b[2] + b[4]) / 2;
     const [lat, lon] = toLatLon(card, cx, cy);
-    d.records.push({
+    const rec = {
       kind: "wrong_box", tile_id: card.id, pack: pack.id, label: "building",
       px: Math.round(cx * 10) / 10, py: Math.round(cy * 10) / 10, lat, lon, box_id: b[0],
       model_version: robot ? robot.model_version : null, day: today()
-    });
+    };
+    d.records.push(rec);
+    sendLabel("/robot-label", rec);
   }
   saveData(d);
   draw();

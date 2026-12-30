@@ -1,5 +1,5 @@
 /* Analyst Eye — "Which has more trees?" canopy mode.
-   Tile pairs in swipe/packs/canopy/. Answers stay in localStorage; nothing is sent. */
+   Tile pairs in swipe/packs/canopy/. Answers stay in localStorage and are also sent anonymously to the Analyst Eye label Worker when SWIPE_API_URL is set. */
 (() => {
 "use strict";
 const $ = id => document.getElementById(id);
@@ -27,10 +27,30 @@ function loadData() {
   try { d = JSON.parse(localStorage.getItem(DATA_KEY) || "null"); } catch (e) {}
   if (!d || !Array.isArray(d.records)) d = { schema: "ae-canopy-v1", records: [] };
   delete d.preview;
-  d.storage = "saved locally in your browser; nothing uploaded";
+  d.storage = apiBase() ? "saved locally in your browser; a copy is sent anonymously to Analyst Eye" : "saved locally in your browser; nothing uploaded";
   return d;
 }
 function saveData(d) { try { localStorage.setItem(DATA_KEY, JSON.stringify(d)); } catch (e) {} }
+// Anonymous upload to the Analyst Eye label Worker (separate tables; never OSM or MapRoulette).
+// Local storage and JSON export keep working whether or not the upload succeeds.
+function apiBase() {
+  const c = window.AE_CONFIG || {};
+  return typeof c.SWIPE_API_URL === "string" ? c.SWIPE_API_URL.replace(/\/$/, "") : "";
+}
+function sendLabel(path, payload) {
+  const base = apiBase();
+  if (!base) return;
+  try {
+    fetch(base + path, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+      credentials: "omit",
+      keepalive: true
+    }).catch(() => {});
+  } catch (e) {}
+}
+
 function today() {
   const d = new Date();
   return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
@@ -197,6 +217,12 @@ function answer(side) {
   d.records.push({ pair_id: pair.id, area: pair.area, gold: !!pair.gold, left: pair.left, right: pair.right,
     choice: side, answer: pair.gold ? pair.answer : null, correct: pair.gold ? correct : null, gap: pair.gap, day: today() });
   saveData(d);
+  sendLabel("/canopy-vote", {
+    pair_id: pair.id, area: pair.area, choice: side, is_gold: !!pair.gold,
+    correct: pair.gold ? correct : null,
+    ml_source: pair.area === "atlanta" ? "usfs_only" : "usfs_plus_ccap",
+    day: today()
+  });
   const pick = side === "left" ? $("canopyLeft") : $("canopyRight");
   const other = side === "left" ? $("canopyRight") : $("canopyLeft");
   const ansEl = pair.answer === "left" ? $("canopyLeft") : $("canopyRight");
