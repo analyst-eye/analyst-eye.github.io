@@ -712,6 +712,8 @@ function copy(text) {
   try { navigator.clipboard ? navigator.clipboard.writeText(text).then(ok, fallback) : fallback(); } catch (e) { fallback(); }
 }
 
-window.AE_DEBUG = { score, distance, decode, encChal, parseChal, get challenge() { return CH; }, get state() { return G; } };
+if (location.hostname === "localhost" || location.hostname === "127.0.0.1" || location.hostname === "") {
+  window.AE_DEBUG = { score, distance, decode, encChal, parseChal, get challenge() { return CH; }, get state() { return G; } };
+}
 init();
 })();

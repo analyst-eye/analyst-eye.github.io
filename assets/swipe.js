@@ -47,13 +47,32 @@ function defaultState() {
 }
 
 function loadState() {
+  const d = defaultState();
   try {
     const raw = localStorage.getItem(STORE_KEY);
-    if (!raw) return defaultState();
+    if (!raw) return d;
     const s = JSON.parse(raw);
-    return Object.assign(defaultState(), s || {});
+    if (!s || typeof s !== "object" || Array.isArray(s)) return d;
+    if (typeof s.pack === "string" && /^[a-z0-9_-]{1,24}$/.test(s.pack)) d.pack = s.pack;
+    if (Array.isArray(s.seen)) d.seen = s.seen.filter(x => typeof x === "string").slice(-2000);
+    if (typeof s.streak === "number" && Number.isFinite(s.streak) && s.streak >= 0) d.streak = Math.floor(s.streak);
+    if (typeof s.bestStreak === "number" && Number.isFinite(s.bestStreak) && s.bestStreak >= 0) d.bestStreak = Math.floor(s.bestStreak);
+    if (typeof s.lastDay === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s.lastDay)) d.lastDay = s.lastDay;
+    if (Array.isArray(s.goldHistory)) d.goldHistory = s.goldHistory.filter(x => typeof x === "boolean").slice(-50);
+    if (s.dailyCounts && typeof s.dailyCounts === "object" && !Array.isArray(s.dailyCounts)) {
+      const dc = {};
+      for (const [k, v] of Object.entries(s.dailyCounts)) {
+        if (/^\d{4}-\d{2}-\d{2}$/.test(k) && typeof v === "number" && Number.isFinite(v) && v >= 0) dc[k] = Math.floor(v);
+      }
+      d.dailyCounts = dc;
+    }
+    if (typeof s.reviewed === "number" && Number.isFinite(s.reviewed) && s.reviewed >= 0) d.reviewed = Math.floor(s.reviewed);
+    if (typeof s.staleReviewed === "number" && Number.isFinite(s.staleReviewed) && s.staleReviewed >= 0) d.staleReviewed = Math.floor(s.staleReviewed);
+    if (Array.isArray(s.statesSeen)) d.statesSeen = s.statesSeen.filter(x => typeof x === "string" && x.length <= 16).slice(0, 64);
+    if (typeof s.mapperConfirmed === "number" && Number.isFinite(s.mapperConfirmed) && s.mapperConfirmed >= 0) d.mapperConfirmed = Math.floor(s.mapperConfirmed);
+    return d;
   } catch (e) {
-    return defaultState();
+    return d;
   }
 }
 
@@ -1246,7 +1265,8 @@ document.addEventListener("keydown", e => {
 
 // Load deck
 setupGestures();
-window.AE_SWIPE_DEBUG = {
+const _AE_LOCAL = location.hostname === "localhost" || location.hostname === "127.0.0.1" || location.hostname === "";
+if (_AE_LOCAL) window.AE_SWIPE_DEBUG = {
   get scale() { return view.scale; },
   get tx() { return view.tx; },
   get ty() { return view.ty; },

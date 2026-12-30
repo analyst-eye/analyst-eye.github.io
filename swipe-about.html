@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b1117">
 <title>About Analyst Eye Swipe</title>
@@ -40,22 +42,23 @@
 
   <div class="about-card">
     <h2 style="margin-top:0">Privacy &amp; anonymous counts</h2>
-    <p style="margin-bottom:0">Analyst Eye Swipe stores <b>counts per card only</b> (yes, no, and not sure totals). There are no accounts, no names, no player IDs, no cookies, and no IP addresses or device IDs stored. Your rank, streak, and seen-card list stay strictly in your own browser's <code>localStorage</code>.</p>
-    <p style="margin-bottom:0">In <b>Find what the robot missed</b> and <b>Which has more trees?</b>, your pins, wrong-box marks, and tree cover votes are stored anonymously as Analyst Eye's own dataset. They are not sent to OpenStreetMap or MapRoulette. A copy also stays in your browser, and you can download it from the pack menu.</p>
+    <p style="margin-bottom:8px">Analyst Eye Swipe has no accounts, no names, no player IDs, no cookies, and <b>never stores or logs raw IP addresses</b> or device IDs. Your rank, streak, and seen-card list stay strictly in your own browser's <code>localStorage</code>.</p>
+    <p style="margin-bottom:8px">To prevent spam and duplicate submissions, the server computes a <b>one-way, daily-rotating hash</b> (HMAC-SHA256 with a server secret and the current UTC date) used solely for per-day deduplication and abuse prevention. The hash rotates automatically every UTC day and cannot be linked across days.</p>
+    <p style="margin-bottom:0">In Map check, votes are tallied as counts per card (yes, no, and not sure totals). In <b>Find what the robot missed</b> and <b>Which has more trees?</b>, your pins, wrong-box marks, and tree cover votes are stored anonymously as Analyst Eye's own dataset (never sent to OpenStreetMap or MapRoulette). A copy also stays in your browser, and you can download it from the pack menu.</p>
   </div>
 
   <h2>How agreed cards reach OpenStreetMap</h2>
-  <p>When a card receives enough calibrated votes (at least 7 yes/no votes, with at least 80% agreement and under 40% "not sure") indicating that the map looks wrong, it is added automatically as a single task to one ongoing <b>MapRoulette</b> challenge, <a href="https://maproulette.org/browse/challenges/57670" target="_blank" rel="noopener">Aerial Map Check — Analyst Eye</a>. Human OpenStreetMap volunteers review the aerial imagery and decide whether to edit the map or mark the task "Not an Issue."</p>
+  <p>When a card receives enough calibrated votes (at least 7 yes/no votes, with at least 80% agreement and under 40% "not sure") indicating that the map looks wrong, it is added automatically as a single task to one ongoing <b>MapRoulette</b> challenge, <a href="https://maproulette.org/browse/challenges/57670" target="_blank" rel="noopener noreferrer">Aerial Map Check — Analyst Eye</a>. Human OpenStreetMap volunteers review the aerial imagery and decide whether to edit the map or mark the task "Not an Issue."</p>
   <p><b>No automated edits:</b> Analyst Eye never edits OpenStreetMap directly and never posts automated OSM Notes. Every map change is made by a human mapper.</p>
 
   <h2>Imagery dates, license &amp; attribution</h2>
   <ul>
-    <li><b>Map data:</b> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, available under the Open Database License (ODbL).</li>
+    <li><b>Map data:</b> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>, available under the Open Database License (ODbL).</li>
     <li><b>Aerial imagery:</b> USDA National Agriculture Imagery Program (NAIP) via USGS The National Map (public domain). Because NAIP flights happen every few years, a feature may have changed since the flight date shown on the card.</li>
   </ul>
 
   <h2>Contact &amp; feedback</h2>
-  <p>Questions, bug reports, or mapper feedback: open an issue on the <a href="https://github.com/analyst-eye/analyst-eye.github.io/issues" target="_blank" rel="noopener">Analyst Eye GitHub repository</a>.</p>
+  <p>Questions, bug reports, or mapper feedback: open an issue on the <a href="https://github.com/analyst-eye/analyst-eye.github.io/issues" target="_blank" rel="noopener noreferrer">Analyst Eye GitHub repository</a>.</p>
 </main>
 </body>
 </html>

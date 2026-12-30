@@ -2,9 +2,12 @@
  * Analyst Eye proprietary label endpoints (robot-missed, tree canopy, hurricane schema-ready).
  *
  * Separate from /vote: never touches card_votes, MapRoulette challenge 57670, or OpenStreetMap.
- * Privacy: the client IP is read only to compute a truncated HMAC-SHA256 (client_hash) with the
- * LABEL_HASH_SALT secret. The raw IP is never stored or logged.
+ * Privacy: the client IP is read only to compute a daily-rotating truncated HMAC-SHA256
+ * (client_hash) with LABEL_HASH_SALT + UTC day. Raw IPs are never stored or logged, and hashes
+ * cannot be linked across days.
  */
+import defaultRobotManifest from "./robot-manifest.json" with { type: "json" };
+import defaultCanopyManifest from "./canopy-manifest.json" with { type: "json" };
 
 export const MAX_BODY_BYTES = 2048;
 export const DEFAULT_DAILY_WRITE_CAP = 8000; // label rows per UTC day, across all three tables
@@ -29,7 +32,7 @@ const HURR_PAIR_RE = /^[A-Za-z0-9._-]{1,64}$/;
 const STORM_RE = /^[a-z0-9_-]{1,32}$/;
 const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
 
-// Per-isolate sliding counters (best effort; the D1 daily budget is the hard global guard).
+// Per-isolate sliding counters (best effort; RATE_LIMITER + D1 daily budget are the global guards).
 const clientHits = new Map();
 let isolateHits = [];
 
@@ -43,12 +46,13 @@ function inRange(v, lo, hi) { return isNum(v) && v >= lo && v <= hi; }
 function round1(v) { return Math.round(v * 10) / 10; }
 function round6(v) { return Math.round(v * 1e6) / 1e6; }
 
-function validDay(day, now) {
+export function validDay(day, now) {
   if (typeof day !== "string" || !DAY_RE.test(day)) return false;
   const t = Date.parse(day + "T00:00:00Z");
   if (!Number.isFinite(t) || new Date(t).toISOString().slice(0, 10) !== day) return false;
-  // Client "day" is a local date; allow +/- 2 days around the server UTC date.
-  return Math.abs(t - now.getTime()) <= 2 * 86400000 + 86400000;
+  // Client "day" is a local date; allow strictly +/- 1 UTC day around the current UTC date.
+  const todayUtc = Date.parse(now.toISOString().slice(0, 10) + "T00:00:00Z");
+  return Math.abs(t - todayUtc) <= 86400000;
 }
 
 function optBool(v) {
@@ -57,10 +61,12 @@ function optBool(v) {
   return { ok: false };
 }
 
-export function validateRobot(b, now) {
+export function validateRobot(b, now, robotManifest = defaultRobotManifest) {
   if (!ROBOT_KINDS.has(b.kind)) return "kind must be miss or wrong_box";
   if (typeof b.tile_id !== "string" || !TILE_RE.test(b.tile_id)) return "invalid tile_id";
+  if (!Object.prototype.hasOwnProperty.call(robotManifest, b.tile_id)) return "unknown tile_id";
   if (!ROBOT_PACKS.has(b.pack)) return "invalid pack";
+  if (robotManifest[b.tile_id] !== b.pack) return "pack does not match tile_id";
   if (!ROBOT_LABELS.has(b.label)) return "invalid label";
   if (!inRange(b.px, 0, 640) || !inRange(b.py, 0, 640)) return "px/py out of range";
   if (!inRange(b.lat, -90, 90) || !inRange(b.lon, -180, 180)) return "lat/lon out of range";
@@ -84,25 +90,28 @@ export function validateRobot(b, now) {
   };
 }
 
-export function validateCanopy(b, now) {
+export function validateCanopy(b, now, canopyManifest = defaultCanopyManifest) {
   if (typeof b.pair_id !== "string" || !PAIR_RE.test(b.pair_id)) return "invalid pair_id";
+  if (!Object.prototype.hasOwnProperty.call(canopyManifest, b.pair_id)) return "unknown pair_id";
+  const entry = canopyManifest[b.pair_id];
   if (typeof b.area !== "string" || !Object.prototype.hasOwnProperty.call(CANOPY_AREAS, b.area)) return "invalid area";
+  if (b.area !== entry.area) return "area does not match pair_id";
   if (!CANOPY_CHOICES.has(b.choice)) return "choice must be left or right";
-  const gold = optBool(b.is_gold);
-  if (!gold.ok || gold.value === null) return "is_gold must be boolean";
-  const correct = optBool(b.correct);
-  if (!correct.ok) return "correct must be boolean or null";
-  if (gold.value === 0 && correct.value !== null) return "correct only applies to gold pairs";
-  const expected = CANOPY_AREAS[b.area];
+  const expected = CANOPY_AREAS[entry.area];
   if (b.ml_source !== undefined && b.ml_source !== null) {
     if (!ML_SOURCES.has(b.ml_source)) return "invalid ml_source";
     if (b.ml_source !== expected) return "ml_source does not match area";
   }
   if (!validDay(b.day, now)) return "invalid day";
+  // Derive is_gold, correct, and ml_source strictly server-side from the bundled manifest;
+  // client-supplied is_gold/correct flags are never trusted.
+  const isGold = entry.gold ? 1 : 0;
+  const correct = isGold === 1 ? (b.choice === entry.answer ? 1 : 0) : null;
   return {
-    pair_id: b.pair_id, area: b.area, choice: b.choice, is_gold: gold.value,
-    correct: gold.value === 1 ? correct.value : null,
-    ml_source: expected, // derived server-side from area; the client tag is only cross-checked
+    pair_id: b.pair_id, area: entry.area, choice: b.choice,
+    is_gold: isGold,
+    correct,
+    ml_source: expected,
     day: b.day,
   };
 }
@@ -135,10 +144,10 @@ export function validateHurricane(b, now) {
   };
 }
 
-async function clientHash(request, salt) {
+export async function clientHash(request, salt, utcDay, domain = "ae-labels") {
   const ip = request.headers.get("CF-Connecting-IP") || "no-ip";
   const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(salt), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
-  const sig = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode("ae-labels:" + ip));
+  const sig = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(`${domain}:${utcDay}:${ip}`));
   return [...new Uint8Array(sig)].slice(0, 16).map(x => x.toString(16).padStart(2, "0")).join("");
 }
 
@@ -157,9 +166,9 @@ function perClientLimited(hash, nowMs) {
   return false;
 }
 
-async function readCapped(request) {
+export async function readCapped(request, maxBytes = MAX_BODY_BYTES) {
   const declared = Number(request.headers.get("Content-Length"));
-  if (Number.isFinite(declared) && declared > MAX_BODY_BYTES) return { tooBig: true };
+  if (Number.isFinite(declared) && declared > maxBytes) return { tooBig: true };
   if (!request.body) return { text: "" };
   const reader = request.body.getReader();
   const chunks = [];
@@ -168,7 +177,7 @@ async function readCapped(request) {
     const { done, value } = await reader.read();
     if (done) break;
     size += value.byteLength;
-    if (size > MAX_BODY_BYTES) { try { await reader.cancel(); } catch {} return { tooBig: true }; }
+    if (size > maxBytes) { try { await reader.cancel(); } catch {} return { tooBig: true }; }
     chunks.push(value);
   }
   const buf = new Uint8Array(size);
@@ -180,7 +189,7 @@ async function readCapped(request) {
 const ROUTES = {
   "/robot-label": { validate: validateRobot, table: "robot_labels" },
   "/canopy-vote": { validate: validateCanopy, table: "canopy_votes" },
-  "/hurricane-label": { validate: validateHurricane, table: "hurricane_labels" },
+  "/hurricane-label": { validate: validateHurricane, table: "hurricane_labels", featureFlag: "ENABLE_HURRICANE_LABELS" },
 };
 
 export function isLabelRoute(pathname) {
@@ -208,9 +217,13 @@ const INSERTS = {
 export async function handleLabel(request, env, allowedOrigin, jsonResp) {
   const url = new URL(request.url);
   const route = ROUTES[url.pathname];
+  // Disabled unlaunched routes (e.g. /hurricane-label) return 404 until explicitly enabled.
+  if (route.featureFlag && String(env[route.featureFlag] || "false").toLowerCase() !== "true") {
+    return jsonResp({ error: "Not found" }, 404, allowedOrigin);
+  }
   if (request.method !== "POST") return jsonResp({ error: "Method not allowed" }, 405, allowedOrigin);
 
-  const raw = await readCapped(request);
+  const raw = await readCapped(request, MAX_BODY_BYTES);
   if (raw.tooBig) return jsonResp({ error: "Payload too large" }, 413, allowedOrigin);
   let body;
   try { body = JSON.parse(raw.text); } catch { return jsonResp({ error: "Invalid JSON" }, 400, allowedOrigin); }
@@ -223,10 +236,11 @@ export async function handleLabel(request, env, allowedOrigin, jsonResp) {
   const salt = env.LABEL_HASH_SALT || "";
   if (!salt) return jsonResp({ error: "Label storage not configured" }, 503, allowedOrigin);
 
-  const hash = await clientHash(request, salt);
+  const utcDay = now.toISOString().slice(0, 10);
+  const hash = await clientHash(request, salt, utcDay, "ae-labels");
   if (perClientLimited(hash, now.getTime())) return jsonResp({ error: "Rate limit exceeded" }, 429, allowedOrigin);
 
-  // Built-in Cloudflare rate limiter, keyed on the hash (never the raw IP), separate key space from /vote.
+  // Built-in Cloudflare rate limiter, keyed on the daily hash (never the raw IP), separate key space from /vote.
   if (env.RATE_LIMITER && typeof env.RATE_LIMITER.limit === "function") {
     try {
       const rl = await env.RATE_LIMITER.limit({ key: "labels:" + hash });
@@ -235,7 +249,6 @@ export async function handleLabel(request, env, allowedOrigin, jsonResp) {
   }
 
   const cap = Math.max(0, Number(env.LABEL_DAILY_WRITE_CAP ?? DEFAULT_DAILY_WRITE_CAP) || 0);
-  const utcDay = now.toISOString().slice(0, 10);
   const ins = INSERTS[route.table];
 
   try {
@@ -243,17 +256,23 @@ export async function handleLabel(request, env, allowedOrigin, jsonResp) {
     const dup = await findDuplicate(env, route.table, v, hash);
     if (dup) return jsonResp({ ok: true, stored: false, duplicate: true }, 200, allowedOrigin);
 
+    // Fast read-only cap check (0 writes when already at cap).
     const budget = await env.DB.prepare("SELECT writes FROM label_write_budget WHERE utc_day = ?").bind(utcDay).first();
     if (Number(budget?.writes || 0) >= cap) return jsonResp({ error: "Daily label limit reached" }, 429, allowedOrigin);
+
+    // Atomic conditional budget reservation (eliminates TOCTOU race under concurrency).
+    await env.DB.prepare("INSERT OR IGNORE INTO label_write_budget (utc_day, writes) VALUES (?, 0)").bind(utcDay).run();
+    const budgetRes = await env.DB.prepare(
+      "UPDATE label_write_budget SET writes = writes + 1 WHERE utc_day = ? AND writes < ?"
+    ).bind(utcDay, cap).run();
+    if (!Number(budgetRes?.meta?.changes ?? 0)) {
+      return jsonResp({ error: "Daily label limit reached" }, 429, allowedOrigin);
+    }
 
     const res = await env.DB.prepare(ins.sql).bind(...ins.vals(v, hash)).run();
     const changed = Number(res?.meta?.changes ?? 0);
     if (!changed) return jsonResp({ ok: true, stored: false, duplicate: true }, 200, allowedOrigin);
 
-    await env.DB.prepare(
-      `INSERT INTO label_write_budget (utc_day, writes) VALUES (?, 1)
-       ON CONFLICT(utc_day) DO UPDATE SET writes = writes + 1`
-    ).bind(utcDay).run();
     return jsonResp({ ok: true, stored: true }, 200, allowedOrigin);
   } catch {
     // Missing migration or D1 error: fail closed for labels only; /vote is unaffected.

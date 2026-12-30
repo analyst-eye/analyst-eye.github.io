@@ -1,13 +1,45 @@
 /**
  * Analyst Eye — Swipe Mode Anonymous Vote & MapRoulette Worker (API v3)
  *
- * Privacy invariant: stores counts per card_id ONLY in D1.
- * Never reads or stores IP addresses, player IDs, names, or device identifiers.
+ * Privacy invariant: stores counts per card_id in D1, plus a daily-rotating one-way HMAC
+ * (never raw IPs, player IDs, names, or device identifiers) strictly for per-day deduplication
+ * and abuse prevention.
  */
 import defaultManifest from "./deck-manifest.json" with { type: "json" };
-import { handleLabel, isLabelRoute } from "./labels.js";
+import { handleLabel, isLabelRoute, readCapped, clientHash } from "./labels.js";
 
 const VALID_VOTES = new Set(["yes", "no", "unsure"]);
+const VOTE_MAX_BODY_BYTES = 512;
+const VOTE_CLIENT_PER_MINUTE = 30;
+const VOTE_ISOLATE_PER_MINUTE = 600;
+const PUSH_LEASE_MS = 30_000;
+const STALE_PUSHING_MS = 5 * 60_000;
+const MR_TIMEOUT_MS = 10_000;
+const DEDUP_RETENTION_DAYS = 7;
+
+// Per-isolate sliding counters for /vote (best-effort backstop alongside Cloudflare RATE_LIMITER).
+const voteClientHits = new Map();
+let voteIsolateHits = [];
+
+export function _resetVoteRateLimits() {
+  voteClientHits.clear();
+  voteIsolateHits = [];
+}
+
+function perClientVoteLimited(hash, nowMs) {
+  const cutoff = nowMs - 60000;
+  voteIsolateHits = voteIsolateHits.filter(t => t > cutoff);
+  if (voteIsolateHits.length >= VOTE_ISOLATE_PER_MINUTE) return true;
+  const arr = (voteClientHits.get(hash) || []).filter(t => t > cutoff);
+  if (arr.length >= VOTE_CLIENT_PER_MINUTE) { voteClientHits.set(hash, arr); return true; }
+  arr.push(nowMs);
+  voteClientHits.set(hash, arr);
+  voteIsolateHits.push(nowMs);
+  if (voteClientHits.size > 5000) {
+    for (const [k, v] of voteClientHits) { if (!v.length || v[v.length - 1] <= cutoff) voteClientHits.delete(k); }
+  }
+  return false;
+}
 
 export function getConfig(env) {
   return {
@@ -98,21 +130,32 @@ function corsHeaders(allowedOrigin) {
   };
 }
 
-function jsonResp(body, status, allowedOrigin) {
+function jsonResp(body, status, allowedOrigin, cacheControl = "no-store") {
   return new Response(JSON.stringify(body), {
     status,
     headers: {
       "Content-Type": "application/json; charset=utf-8",
+      "X-Content-Type-Options": "nosniff",
+      "Cache-Control": cacheControl,
       ...corsHeaders(allowedOrigin),
     },
   });
+}
+
+async function recoverStalePushing(env, nowMs) {
+  const staleCutoff = new Date(nowMs - STALE_PUSHING_MS).toISOString();
+  await env.DB.prepare(
+    `UPDATE card_votes
+     SET status = 'open', pushing_started_at = NULL
+     WHERE status = 'pushing' AND (pushing_started_at IS NULL OR pushing_started_at <= ?)`
+  ).bind(staleCutoff).run();
 }
 
 export function createHandler(manifestOverride = null, fetchFn = null) {
   const manifest = manifestOverride || defaultManifest;
 
   return {
-    async fetch(request, env) {
+    async fetch(request, env, ctx) {
       const cfg = getConfig(env);
       const origin = request.headers.get("Origin");
       const url = new URL(request.url);
@@ -123,11 +166,18 @@ export function createHandler(manifestOverride = null, fetchFn = null) {
       }
 
       if (request.method === "OPTIONS") {
-        return new Response(null, { status: 204, headers: corsHeaders(cfg.allowedOrigin) });
+        return new Response(null, {
+          status: 204,
+          headers: {
+            ...corsHeaders(cfg.allowedOrigin),
+            "Access-Control-Max-Age": "86400",
+            "X-Content-Type-Options": "nosniff",
+          },
+        });
       }
 
       if (url.pathname === "/stats" && request.method === "GET") {
-        return handleStats(env, cfg);
+        return handleStats(request, env, cfg, ctx);
       }
 
       // Proprietary label endpoints (robot-missed, tree canopy, hurricane). Separate tables; never touch card_votes.
@@ -136,6 +186,10 @@ export function createHandler(manifestOverride = null, fetchFn = null) {
       }
 
       if (url.pathname === "/vote" && request.method === "POST") {
+        // Browser-only endpoint: require Origin === allowedOrigin.
+        if (origin !== cfg.allowedOrigin) {
+          return jsonResp({ error: "Origin not allowed" }, 403, cfg.allowedOrigin);
+        }
         return handleVote(request, env, cfg, manifest, fetchFn || globalThis.fetch);
       }
 
@@ -144,6 +198,19 @@ export function createHandler(manifestOverride = null, fetchFn = null) {
 
     async scheduled(_event, env) {
       const cfg = getConfig(env);
+      const nowMs = Date.now();
+
+      // Best-effort maintenance: recover stuck 'pushing' rows and prune old daily vote dedup rows.
+      if (env.DB) {
+        try {
+          await recoverStalePushing(env, nowMs);
+        } catch {}
+        try {
+          const pruneBefore = new Date(nowMs - DEDUP_RETENTION_DAYS * 86400000).toISOString().slice(0, 10);
+          await env.DB.prepare("DELETE FROM card_vote_dedup WHERE utc_day < ?").bind(pruneBefore).run();
+        } catch {}
+      }
+
       if (!cfg.mrApiKey) {
         console.warn("[KEEPALIVE] MAPROULETTE_API_KEY not configured");
         return { ok: false, reason: "unconfigured" };
@@ -156,6 +223,7 @@ export function createHandler(manifestOverride = null, fetchFn = null) {
             "Authorization": `Bearer ${cfg.mrApiKey}`,
             "Accept": "application/json",
           },
+          signal: AbortSignal.timeout(MR_TIMEOUT_MS),
         });
         if (resp.ok) {
           console.log(`[KEEPALIVE] MapRoulette token OK (HTTP ${resp.status})`);
@@ -171,7 +239,23 @@ export function createHandler(manifestOverride = null, fetchFn = null) {
   };
 }
 
-async function handleStats(env, cfg) {
+async function handleStats(request, env, cfg, ctx) {
+  const edgeCache = typeof caches !== "undefined" && caches.default ? caches.default : null;
+  const cacheKey = edgeCache ? new Request(new URL("/stats", request.url).toString(), { method: "GET" }) : null;
+
+  if (edgeCache && cacheKey) {
+    try {
+      const hit = await edgeCache.match(cacheKey);
+      if (hit) {
+        const headers = new Headers(hit.headers);
+        headers.set("X-Content-Type-Options", "nosniff");
+        headers.set("Cache-Control", "public, max-age=60");
+        for (const [k, v] of Object.entries(corsHeaders(cfg.allowedOrigin))) headers.set(k, v);
+        return new Response(hit.body, { status: hit.status, headers });
+      }
+    } catch {}
+  }
+
   const todayStart = new Date().toISOString().slice(0, 10) + "T00:00:00.000Z";
   const totals = await env.DB.prepare(
     `SELECT
@@ -183,7 +267,7 @@ async function handleStats(env, cfg) {
      FROM card_votes`
   ).bind(todayStart).first();
 
-  return jsonResp({
+  const resp = jsonResp({
     total_votes: Number(totals?.total_votes || 0),
     cards_with_votes: Number(totals?.cards_with_votes || 0),
     cards_confirmed_ok: Number(totals?.cards_confirmed_ok || 0),
@@ -191,14 +275,31 @@ async function handleStats(env, cfg) {
     pushed_today: Number(totals?.pushed_today || 0),
     daily_push_cap: cfg.dailyPushCap,
     mapper_confirmed: 0,
-  }, 200, cfg.allowedOrigin);
+  }, 200, cfg.allowedOrigin, "public, max-age=60");
+
+  if (edgeCache && cacheKey) {
+    try {
+      const putPromise = edgeCache.put(cacheKey, resp.clone());
+      if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(putPromise);
+      else await putPromise;
+    } catch {}
+  }
+
+  return resp;
 }
 
 async function handleVote(request, env, cfg, manifest, fetchImpl) {
+  const raw = await readCapped(request, VOTE_MAX_BODY_BYTES);
+  if (raw.tooBig) {
+    return jsonResp({ error: "Payload too large" }, 413, cfg.allowedOrigin);
+  }
   let body;
   try {
-    body = await request.json();
+    body = JSON.parse(raw.text);
   } catch {
+    return jsonResp({ error: "Invalid JSON" }, 400, cfg.allowedOrigin);
+  }
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
     return jsonResp({ error: "Invalid JSON" }, 400, cfg.allowedOrigin);
   }
 
@@ -212,12 +313,54 @@ async function handleVote(request, env, cfg, manifest, fetchImpl) {
     return jsonResp({ error: "Invalid vote; expected yes, no, or unsure" }, 400, cfg.allowedOrigin);
   }
 
-  // Built-in Cloudflare rate limit keyed on card_id (never stores or reads IP addresses)
+  const salt = env.LABEL_HASH_SALT || "";
+  if (!salt) {
+    return jsonResp({ error: "Vote deduplication not configured" }, 503, cfg.allowedOrigin);
+  }
+
+  const nowMs = Date.now();
+  const nowIso = new Date(nowMs).toISOString();
+  const utcDay = nowIso.slice(0, 10);
+  const hash = await clientHash(request, salt, utcDay, "ae-vote");
+
+  // Per-client isolate backstop rate limit
+  if (perClientVoteLimited(hash, nowMs)) {
+    return jsonResp({ error: "Rate limit exceeded" }, 429, cfg.allowedOrigin);
+  }
+
+  // Built-in Cloudflare rate limit: per-client daily hash AND per-card
   if (env.RATE_LIMITER && typeof env.RATE_LIMITER.limit === "function") {
-    const rl = await env.RATE_LIMITER.limit({ key: `card:${cardId}` });
-    if (!rl.success) {
+    const clientRl = await env.RATE_LIMITER.limit({ key: `vote-client:${hash}` });
+    if (!clientRl.success) {
       return jsonResp({ error: "Rate limit exceeded" }, 429, cfg.allowedOrigin);
     }
+    const cardRl = await env.RATE_LIMITER.limit({ key: `card:${cardId}` });
+    if (!cardRl.success) {
+      return jsonResp({ error: "Rate limit exceeded" }, 429, cfg.allowedOrigin);
+    }
+  }
+
+  // Skip D1 writes for already-closed cards (confirmed_ok, pushed, dry_run, pushing).
+  const existing = await env.DB.prepare(
+    "SELECT status FROM card_votes WHERE card_id = ?"
+  ).bind(cardId).first();
+  if (existing && existing.status !== "open") {
+    return jsonResp({ ok: true, status: existing.status }, 200, cfg.allowedOrigin);
+  }
+
+  // Per-client daily HMAC deduplication per card_id (read-first so duplicates cost 0 D1 writes).
+  const dup = await env.DB.prepare(
+    "SELECT 1 AS x FROM card_vote_dedup WHERE card_id = ? AND utc_day = ? AND client_hash = ? LIMIT 1"
+  ).bind(cardId, utcDay, hash).first();
+  if (dup) {
+    return jsonResp({ ok: true, duplicate: true, status: "open" }, 200, cfg.allowedOrigin);
+  }
+
+  const dedupRes = await env.DB.prepare(
+    "INSERT OR IGNORE INTO card_vote_dedup (card_id, utc_day, client_hash) VALUES (?, ?, ?)"
+  ).bind(cardId, utcDay, hash).run();
+  if (!Number(dedupRes?.meta?.changes ?? 0)) {
+    return jsonResp({ ok: true, duplicate: true, status: "open" }, 200, cfg.allowedOrigin);
   }
 
   // Atomic count increment
@@ -252,73 +395,100 @@ async function handleVote(request, env, cfg, manifest, fetchImpl) {
     return jsonResp({ ok: true, status: "confirmed_ok" }, 200, cfg.allowedOrigin);
   }
 
-  // Check daily push cap before acquiring push lock
-  const nowIso = new Date().toISOString();
-  const todayStart = nowIso.slice(0, 10) + "T00:00:00.000Z";
-  const capRow = await env.DB.prepare(
-    `SELECT COUNT(*) AS cnt FROM card_votes WHERE status IN ('pushed', 'dry_run') AND pushed_at >= ?`
-  ).bind(todayStart).first();
-  if (Number(capRow?.cnt || 0) >= cfg.dailyPushCap) {
-    return jsonResp({ ok: true, status: "daily_cap_reached" }, 200, cfg.allowedOrigin);
-  }
-
-  // Atomic de-duplication lock: only one request transitions open -> pushing
-  const lockRes = await env.DB.prepare(
-    `UPDATE card_votes SET status = 'pushing' WHERE card_id = ? AND status = 'open'`
-  ).bind(cardId).run();
-  if (!lockRes?.meta?.changes) {
-    return jsonResp({ ok: true, status: "already_processing" }, 200, cfg.allowedOrigin);
-  }
-
-  const feature = buildMapRouletteTaskFeature(cardId, cardMeta, row);
-
-  if (cfg.dryRun) {
-    console.log("[DRY_RUN] Would PUT MapRoulette v3 task:", JSON.stringify({
-      url: `${cfg.mrBaseUrl}/api/v3/challenges/${cfg.mrChallengeId}/tasks`,
-      feature,
-    }));
-    await env.DB.prepare(
-      `UPDATE card_votes SET status = 'dry_run', pushed_at = ?, maproulette_task_id = 'dry-run' WHERE card_id = ?`
-    ).bind(nowIso, cardId).run();
-    return jsonResp({ ok: true, status: "dry_run" }, 200, cfg.allowedOrigin);
-  }
-
-  if (!cfg.mrApiKey || !cfg.mrChallengeId) {
-    await env.DB.prepare(`UPDATE card_votes SET status = 'open' WHERE card_id = ?`).bind(cardId).run();
-    return jsonResp({ ok: true, status: "unconfigured" }, 200, cfg.allowedOrigin);
+  // Serialize MapRoulette full-set PUT uploads with a single-row D1 lease lock (AE-HIGH-3).
+  const holder = `${cardId}:${crypto.randomUUID()}`;
+  const leaseUntil = new Date(nowMs + PUSH_LEASE_MS).toISOString();
+  const leaseRes = await env.DB.prepare(
+    `UPDATE push_lock SET locked_until = ?, holder = ? WHERE id = 1 AND locked_until <= ?`
+  ).bind(leaseUntil, holder, nowIso).run();
+  if (!Number(leaseRes?.meta?.changes ?? 0)) {
+    return jsonResp({ ok: true, status: "push_busy" }, 200, cfg.allowedOrigin);
   }
 
   try {
-    // MapRoulette API v3 PUT /challenges/:id/tasks replaces the full task set matched by Feature.id.
-    // Upload all pushed + currently pushing cards together so existing open tasks are never closed.
-    const allPushedRes = await env.DB.prepare(
-      `SELECT card_id, yes, no, unsure FROM card_votes WHERE status IN ('pushed', 'pushing') ORDER BY pushed_at ASC, card_id ASC`
-    ).all();
-    const rowsToUpload = allPushedRes?.results || [row];
-    const ndjson = buildMapRouletteNdjson(rowsToUpload, manifest);
+    // Recover any stale 'pushing' rows from crashed/timed-out isolates before uploading.
+    await recoverStalePushing(env, nowMs);
 
-    const resp = await fetchImpl(`${cfg.mrBaseUrl}/api/v3/challenges/${cfg.mrChallengeId}/tasks`, {
-      method: "PUT",
-      headers: {
-        "Content-Type": "application/x-ndjson",
-        "Authorization": `Bearer ${cfg.mrApiKey}`,
-      },
-      body: ndjson,
-    });
-
-    if (resp.status === 200 || resp.status === 201) {
-      await env.DB.prepare(
-        `UPDATE card_votes SET status = 'pushed', pushed_at = ?, maproulette_task_id = ? WHERE card_id = ?`
-      ).bind(nowIso, cardId, cardId).run();
-      return jsonResp({ ok: true, status: "pushed", maproulette_task_id: cardId }, 200, cfg.allowedOrigin);
+    // Check daily push cap while holding the global push lease (eliminates cap bypass race).
+    const todayStart = utcDay + "T00:00:00.000Z";
+    const capRow = await env.DB.prepare(
+      `SELECT COUNT(*) AS cnt FROM card_votes WHERE status IN ('pushed', 'dry_run') AND pushed_at >= ?`
+    ).bind(todayStart).first();
+    if (Number(capRow?.cnt || 0) >= cfg.dailyPushCap) {
+      return jsonResp({ ok: true, status: "daily_cap_reached" }, 200, cfg.allowedOrigin);
     }
 
-    // Transient or API error: release lock so a later vote can retry
-    await env.DB.prepare(`UPDATE card_votes SET status = 'open' WHERE card_id = ?`).bind(cardId).run();
-    return jsonResp({ ok: true, status: "push_failed" }, 200, cfg.allowedOrigin);
-  } catch {
-    await env.DB.prepare(`UPDATE card_votes SET status = 'open' WHERE card_id = ?`).bind(cardId).run();
-    return jsonResp({ ok: true, status: "push_failed" }, 200, cfg.allowedOrigin);
+    // Atomic card-level lock: open -> pushing
+    const lockRes = await env.DB.prepare(
+      `UPDATE card_votes SET status = 'pushing', pushing_started_at = ? WHERE card_id = ? AND status = 'open'`
+    ).bind(nowIso, cardId).run();
+    if (!lockRes?.meta?.changes) {
+      return jsonResp({ ok: true, status: "already_processing" }, 200, cfg.allowedOrigin);
+    }
+
+    const feature = buildMapRouletteTaskFeature(cardId, cardMeta, row);
+
+    if (cfg.dryRun) {
+      console.log("[DRY_RUN] Would PUT MapRoulette v3 task:", JSON.stringify({
+        url: `${cfg.mrBaseUrl}/api/v3/challenges/${cfg.mrChallengeId}/tasks`,
+        feature,
+      }));
+      await env.DB.prepare(
+        `UPDATE card_votes SET status = 'dry_run', pushed_at = ?, pushing_started_at = NULL, maproulette_task_id = 'dry-run' WHERE card_id = ?`
+      ).bind(nowIso, cardId).run();
+      return jsonResp({ ok: true, status: "dry_run" }, 200, cfg.allowedOrigin);
+    }
+
+    if (!cfg.mrApiKey || !cfg.mrChallengeId) {
+      await env.DB.prepare(
+        `UPDATE card_votes SET status = 'open', pushing_started_at = NULL WHERE card_id = ?`
+      ).bind(cardId).run();
+      return jsonResp({ ok: true, status: "unconfigured" }, 200, cfg.allowedOrigin);
+    }
+
+    try {
+      // MapRoulette API v3 PUT /challenges/:id/tasks replaces the full task set matched by Feature.id.
+      // Serialized by push_lock so concurrent consensus hits never overwrite each other.
+      const allPushedRes = await env.DB.prepare(
+        `SELECT card_id, yes, no, unsure FROM card_votes WHERE status IN ('pushed', 'pushing') ORDER BY pushed_at ASC, card_id ASC`
+      ).all();
+      const rowsToUpload = allPushedRes?.results || [row];
+      const ndjson = buildMapRouletteNdjson(rowsToUpload, manifest);
+
+      const resp = await fetchImpl(`${cfg.mrBaseUrl}/api/v3/challenges/${cfg.mrChallengeId}/tasks`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/x-ndjson",
+          "Authorization": `Bearer ${cfg.mrApiKey}`,
+        },
+        body: ndjson,
+        signal: AbortSignal.timeout(MR_TIMEOUT_MS),
+      });
+
+      if (resp.status === 200 || resp.status === 201) {
+        await env.DB.prepare(
+          `UPDATE card_votes SET status = 'pushed', pushed_at = ?, pushing_started_at = NULL, maproulette_task_id = ? WHERE card_id = ?`
+        ).bind(nowIso, cardId, cardId).run();
+        return jsonResp({ ok: true, status: "pushed", maproulette_task_id: cardId }, 200, cfg.allowedOrigin);
+      }
+
+      // Transient or API error: release card lock so a later vote can retry
+      await env.DB.prepare(
+        `UPDATE card_votes SET status = 'open', pushing_started_at = NULL WHERE card_id = ?`
+      ).bind(cardId).run();
+      return jsonResp({ ok: true, status: "push_failed" }, 200, cfg.allowedOrigin);
+    } catch {
+      await env.DB.prepare(
+        `UPDATE card_votes SET status = 'open', pushing_started_at = NULL WHERE card_id = ?`
+      ).bind(cardId).run();
+      return jsonResp({ ok: true, status: "push_failed" }, 200, cfg.allowedOrigin);
+    }
+  } finally {
+    try {
+      await env.DB.prepare(
+        `UPDATE push_lock SET locked_until = '1970-01-01T00:00:00.000Z', holder = '' WHERE id = 1 AND holder = ?`
+      ).bind(holder).run();
+    } catch {}
   }
 }
 

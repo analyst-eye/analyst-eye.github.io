@@ -2,8 +2,11 @@
 set -euo pipefail
 
 # Query Cloudflare D1 for swipe cards flagged in dry_run mode and print a readable report.
-# Requires wrangler login + CLOUDFLARE_ACCOUNT_ID (default set to Analyst Eye account if unset).
-export CLOUDFLARE_ACCOUNT_ID="${CLOUDFLARE_ACCOUNT_ID:-897e35cfd5d0b273af82abbe37265c26}"
+# Requires wrangler login and CLOUDFLARE_ACCOUNT_ID set in the environment.
+if [[ -z "${CLOUDFLARE_ACCOUNT_ID:-}" ]]; then
+  echo "Error: CLOUDFLARE_ACCOUNT_ID must be set in the environment." >&2
+  exit 1
+fi
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 WORKER_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"

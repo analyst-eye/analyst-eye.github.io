@@ -1,6 +1,6 @@
 # D1 storage for robot-missed, tree canopy (and hurricane schema): deploy steps for Ops
 
-Status: built and tested **locally only** on branch `release-robot-tree` in `/workspace/ae-release-prep`.
+Status: built and tested **locally only** on branch `release-robot-tree` in `.`.
 Nothing remote has been changed: no remote D1 migration, no Worker deploy, no git push.
 
 AJ approval (Dec 30, 7:59 AM CT, via Ops): "Do D1 storage if cost free."
@@ -31,8 +31,8 @@ Checked Dec 30, 2026 against Cloudflare docs:
 ## (a) Apply the remote D1 migration
 
 ```bash
-cd /workspace/ae-release-prep/worker
-export CLOUDFLARE_ACCOUNT_ID=897e35cfd5d0b273af82abbe37265c26
+cd ./worker
+export CLOUDFLARE_ACCOUNT_ID=<YOUR_CLOUDFLARE_ACCOUNT_ID>
 npx wrangler d1 migrations list analyst-eye-swipe --remote      # expect 0002_proprietary_labels.sql pending
 npx wrangler d1 migrations apply analyst-eye-swipe --remote
 npx wrangler d1 execute analyst-eye-swipe --remote --command "SELECT name FROM sqlite_master WHERE type='table' ORDER BY name"
@@ -44,7 +44,7 @@ npx wrangler d1 execute analyst-eye-swipe --remote --command "SELECT name FROM s
 Set the hash secret first (generate a random value; do not paste it into chat or files):
 
 ```bash
-cd /workspace/ae-release-prep/worker
+cd ./worker
 openssl rand -hex 32 | npx wrangler secret put LABEL_HASH_SALT
 npx wrangler deploy
 # optional: change the daily label cap (default 8000) by adding to wrangler.toml [vars]:
@@ -65,7 +65,7 @@ Until the Worker is deployed, the client POSTs fail silently and local play/expo
 ## (c) Push the site to main
 
 ```bash
-cd /workspace/ae-release-prep
+cd .
 git fetch origin
 git log --oneline -1 origin/main          # confirm it is still d25b0bf or a descendant that does not conflict
 git push origin release-robot-tree:main   # fast-forward only; do not force
@@ -77,15 +77,15 @@ and robot pins / canopy votes appear in D1 (step d).
 ## (d) Export AJ's proprietary tables
 
 ```bash
-cd /workspace/ae-release-prep/worker
-export CLOUDFLARE_ACCOUNT_ID=897e35cfd5d0b273af82abbe37265c26
-mkdir -p /workspace/ae-label-exports
-npx wrangler d1 export analyst-eye-swipe --remote --table robot_labels --output /workspace/ae-label-exports/robot_labels.sql
-npx wrangler d1 export analyst-eye-swipe --remote --table canopy_votes --output /workspace/ae-label-exports/canopy_votes.sql
-npx wrangler d1 export analyst-eye-swipe --remote --table hurricane_labels --output /workspace/ae-label-exports/hurricane_labels.sql
+cd ./worker
+export CLOUDFLARE_ACCOUNT_ID=<YOUR_CLOUDFLARE_ACCOUNT_ID>
+mkdir -p ./label-exports
+npx wrangler d1 export analyst-eye-swipe --remote --table robot_labels --output ./label-exports/robot_labels.sql
+npx wrangler d1 export analyst-eye-swipe --remote --table canopy_votes --output ./label-exports/canopy_votes.sql
+npx wrangler d1 export analyst-eye-swipe --remote --table hurricane_labels --output ./label-exports/hurricane_labels.sql
 # ML-clean canopy subset (no NOAA C-CAP in the answer key):
 npx wrangler d1 execute analyst-eye-swipe --remote --json \
-  --command "SELECT * FROM canopy_votes WHERE ml_source = 'usfs_only'" > /workspace/ae-label-exports/canopy_votes_usfs_only.json
+  --command "SELECT * FROM canopy_votes WHERE ml_source = 'usfs_only'" > ./label-exports/canopy_votes_usfs_only.json
 # Counts:
 npx wrangler d1 execute analyst-eye-swipe --remote --command "SELECT 'robot' t, COUNT(*) n FROM robot_labels UNION ALL SELECT 'canopy', COUNT(*) FROM canopy_votes UNION ALL SELECT 'hurricane', COUNT(*) FROM hurricane_labels"
 ```
@@ -101,4 +101,4 @@ The new tables can stay; nothing else reads them. Dropping them would delete AJ'
 
 - `worker/test/local_labels_http.mjs`: 54/54 checks passed against `wrangler dev --local` with local D1 (`migrations apply --local`).
 - Existing `worker/test/worker.test.js`: 10/10 passed.
-- Headless Chrome: `/workspace/ae-d1-verify/verify.mjs`, results `/workspace/ae-d1-verify/results.json`.
+- Headless Chrome: `./d1-verify/verify.mjs`, results `./d1-verify/results.json`.
