@@ -178,7 +178,7 @@ function updateHUD() {
   if (state.mapperConfirmed > 0) {
     $("mImpactText").textContent = `Your swipes helped review ${state.reviewed} features; mappers confirmed ${state.mapperConfirmed} fixes.`;
   } else {
-    $("mImpactText").textContent = `Your swipes helped review ${state.reviewed} features across Louisiana, Mississippi, and Alabama.`;
+    $("mImpactText").textContent = `Your swipes helped review ${state.reviewed} features.`;
   }
 
   const stamps = computeStamps(state);
@@ -387,7 +387,7 @@ function submitAnonymousVote(card, vote) {
   }
   if (currentPack && currentPack.id !== "gulf") {
     // Phase 2 preview: new state packs are not yet in the Worker manifest (Phase 2c), so keep votes local.
-    setStatus("Saved locally · preview pack", "is-info");
+    setStatus("Saved locally · this pack", "is-info");
     return;
   }
   if (!API_URL) {
