@@ -1,0 +1,37 @@
+/* Canopy preview mode. Every rule is scoped to canopy mode or the picker, so other modes render unchanged. */
+.mode-pick.mode-pick-4 { grid-template-columns: 1fr 1fr; }
+.canopy-stage { display: none; }
+body.canopy-mode #swipePrompt { text-align: center; font-weight: 700; }
+body.canopy-mode .canopy-stage { position: absolute; inset: 0; display: grid; grid-template-rows: 1fr 1fr; gap: 6px; z-index: 3; }
+body.canopy-mode #activeCard, body.canopy-mode #behindCard, body.canopy-mode .actions, body.canopy-mode .stats,
+body.canopy-mode .status-line, body.canopy-mode #gestureHint, body.canopy-mode #robotActions,
+body.canopy-mode #hurrActions { display: none !important; }
+body.canopy-mode .claim .sub:empty { display: none; }
+.canopy-tile { position: relative; appearance: none; border: 2px solid var(--line); border-radius: 12px; padding: 0; overflow: hidden; background: #05080b; cursor: pointer; min-height: 0; aspect-ratio: 1 / 1; width: 100%; max-height: 100%; justify-self: center; align-self: center; }
+.canopy-tile img { width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; }
+.canopy-tile:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
+.canopy-tile.is-answer { border-color: var(--green); }
+.canopy-tile.is-wrong { border-color: var(--orange); }
+.canopy-badge { display: none !important; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 5; font: 800 18px var(--sans); padding: 8px 16px; border-radius: 999px; background: rgba(11,17,23,.86); pointer-events: none; }
+.canopy-badge.ok { color: #7dffa3; }
+.canopy-badge.bad { color: #ffb4a8; }
+.canopy-badge[hidden] { display: none; }
+.canopy-actions[hidden] { display: none; }
+@media (min-width: 900px) {
+  body.canopy-mode .app.swipe { max-width: 900px; }
+  body.canopy-mode .canopy-stage { grid-template-rows: none; grid-template-columns: 1fr 1fr; }
+}
+
+/* Size stacked square tiles to whichever is smaller: the available width or half the available height.
+   This keeps the photo frame square when Next takes up space, without cropping either photo. */
+@supports (container-type: size) {
+  @media (max-width: 899.98px) {
+    body.canopy-mode .canopy-stage { container-type: size; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
+    body.canopy-mode .canopy-tile {
+      box-sizing: border-box;
+      width: min(100cqw, calc((100cqh - 6px) / 2));
+      height: min(100cqw, calc((100cqh - 6px) / 2));
+      max-width: 100%;
+    }
+  }
+}

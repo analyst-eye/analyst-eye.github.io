@@ -1,0 +1,6588 @@
+{
+ "schema": "ae-canopy-v1",
+ "chip_px": 640,
+ "side_m": 352,
+ "note": "Key: USFS NLCD TCC 2023 (%); coastal pairs also require C-CAP 2021 tree % to pick the same tile. Marsh tiles (NLCD emergent wetland) excluded.",
+ "attribution": "Imagery USDA NAIP (public domain) \u00b7 Canopy: USDA Forest Service NLCD TCC; NOAA C-CAP",
+ "tiles": {
+  "atlanta_0026": {
+   "image": "swipe/packs/canopy/chips/atlanta_0026.jpg",
+   "area": "atlanta",
+   "lat": 33.901581,
+   "lon": -84.348973,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 44.1,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0060": {
+   "image": "swipe/packs/canopy/chips/atlanta_0060.jpg",
+   "area": "atlanta",
+   "lat": 33.904743,
+   "lon": -84.387096,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 71.4,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0062": {
+   "image": "swipe/packs/canopy/chips/atlanta_0062.jpg",
+   "area": "atlanta",
+   "lat": 33.904743,
+   "lon": -84.379472,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 26.7,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0064": {
+   "image": "swipe/packs/canopy/chips/atlanta_0064.jpg",
+   "area": "atlanta",
+   "lat": 33.904743,
+   "lon": -84.371847,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 41.6,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0066": {
+   "image": "swipe/packs/canopy/chips/atlanta_0066.jpg",
+   "area": "atlanta",
+   "lat": 33.904743,
+   "lon": -84.364222,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 60.8,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0074": {
+   "image": "swipe/packs/canopy/chips/atlanta_0074.jpg",
+   "area": "atlanta",
+   "lat": 33.904743,
+   "lon": -84.333724,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 35.3,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0081": {
+   "image": "swipe/packs/canopy/chips/atlanta_0081.jpg",
+   "area": "atlanta",
+   "lat": 33.904743,
+   "lon": -84.307037,
+   "naip_date": "2023-10-08",
+   "canopy_pct": 47.0,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0082": {
+   "image": "swipe/packs/canopy/chips/atlanta_0082.jpg",
+   "area": "atlanta",
+   "lat": 33.904743,
+   "lon": -84.303225,
+   "naip_date": "2023-10-08",
+   "canopy_pct": 48.3,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0108": {
+   "image": "swipe/packs/canopy/chips/atlanta_0108.jpg",
+   "area": "atlanta",
+   "lat": 33.907905,
+   "lon": -84.371847,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 54.8,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0115": {
+   "image": "swipe/packs/canopy/chips/atlanta_0115.jpg",
+   "area": "atlanta",
+   "lat": 33.907905,
+   "lon": -84.345161,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 52.1,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0118": {
+   "image": "swipe/packs/canopy/chips/atlanta_0118.jpg",
+   "area": "atlanta",
+   "lat": 33.907905,
+   "lon": -84.333724,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 54.6,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0119": {
+   "image": "swipe/packs/canopy/chips/atlanta_0119.jpg",
+   "area": "atlanta",
+   "lat": 33.907905,
+   "lon": -84.329911,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 62.8,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0141": {
+   "image": "swipe/packs/canopy/chips/atlanta_0141.jpg",
+   "area": "atlanta",
+   "lat": 33.911067,
+   "lon": -84.413783,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 40.7,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0145": {
+   "image": "swipe/packs/canopy/chips/atlanta_0145.jpg",
+   "area": "atlanta",
+   "lat": 33.911067,
+   "lon": -84.398533,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 60.7,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0158": {
+   "image": "swipe/packs/canopy/chips/atlanta_0158.jpg",
+   "area": "atlanta",
+   "lat": 33.911067,
+   "lon": -84.348973,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 19.4,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0163": {
+   "image": "swipe/packs/canopy/chips/atlanta_0163.jpg",
+   "area": "atlanta",
+   "lat": 33.911067,
+   "lon": -84.329911,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 56.3,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0201": {
+   "image": "swipe/packs/canopy/chips/atlanta_0201.jpg",
+   "area": "atlanta",
+   "lat": 33.914229,
+   "lon": -84.352785,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 8.0,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0230": {
+   "image": "swipe/packs/canopy/chips/atlanta_0230.jpg",
+   "area": "atlanta",
+   "lat": 33.917391,
+   "lon": -84.40997,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 55.0,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0278": {
+   "image": "swipe/packs/canopy/chips/atlanta_0278.jpg",
+   "area": "atlanta",
+   "lat": 33.920553,
+   "lon": -84.394721,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 41.4,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0279": {
+   "image": "swipe/packs/canopy/chips/atlanta_0279.jpg",
+   "area": "atlanta",
+   "lat": 33.920553,
+   "lon": -84.390909,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 29.4,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0291": {
+   "image": "swipe/packs/canopy/chips/atlanta_0291.jpg",
+   "area": "atlanta",
+   "lat": 33.920553,
+   "lon": -84.345161,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 2.2,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0299": {
+   "image": "swipe/packs/canopy/chips/atlanta_0299.jpg",
+   "area": "atlanta",
+   "lat": 33.920553,
+   "lon": -84.314662,
+   "naip_date": "2023-10-08",
+   "canopy_pct": 6.9,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0309": {
+   "image": "swipe/packs/canopy/chips/atlanta_0309.jpg",
+   "area": "atlanta",
+   "lat": 33.923715,
+   "lon": -84.444281,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 82.4,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0313": {
+   "image": "swipe/packs/canopy/chips/atlanta_0313.jpg",
+   "area": "atlanta",
+   "lat": 33.923715,
+   "lon": -84.429032,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 58.2,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0321": {
+   "image": "swipe/packs/canopy/chips/atlanta_0321.jpg",
+   "area": "atlanta",
+   "lat": 33.923715,
+   "lon": -84.398533,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 55.0,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0333": {
+   "image": "swipe/packs/canopy/chips/atlanta_0333.jpg",
+   "area": "atlanta",
+   "lat": 33.923715,
+   "lon": -84.352785,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 27.4,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0365": {
+   "image": "swipe/packs/canopy/chips/atlanta_0365.jpg",
+   "area": "atlanta",
+   "lat": 33.926877,
+   "lon": -84.398533,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 51.0,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0367": {
+   "image": "swipe/packs/canopy/chips/atlanta_0367.jpg",
+   "area": "atlanta",
+   "lat": 33.926877,
+   "lon": -84.390909,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 61.4,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0370": {
+   "image": "swipe/packs/canopy/chips/atlanta_0370.jpg",
+   "area": "atlanta",
+   "lat": 33.926877,
+   "lon": -84.379472,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 4.2,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0374": {
+   "image": "swipe/packs/canopy/chips/atlanta_0374.jpg",
+   "area": "atlanta",
+   "lat": 33.926877,
+   "lon": -84.364222,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 27.0,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0381": {
+   "image": "swipe/packs/canopy/chips/atlanta_0381.jpg",
+   "area": "atlanta",
+   "lat": 33.926877,
+   "lon": -84.337536,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 9.9,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0389": {
+   "image": "swipe/packs/canopy/chips/atlanta_0389.jpg",
+   "area": "atlanta",
+   "lat": 33.926877,
+   "lon": -84.307037,
+   "naip_date": "2023-10-08",
+   "canopy_pct": 16.3,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0398": {
+   "image": "swipe/packs/canopy/chips/atlanta_0398.jpg",
+   "area": "atlanta",
+   "lat": 33.93004,
+   "lon": -84.440469,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 84.4,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0402": {
+   "image": "swipe/packs/canopy/chips/atlanta_0402.jpg",
+   "area": "atlanta",
+   "lat": 33.93004,
+   "lon": -84.42522,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 31.9,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0404": {
+   "image": "swipe/packs/canopy/chips/atlanta_0404.jpg",
+   "area": "atlanta",
+   "lat": 33.93004,
+   "lon": -84.417595,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 67.2,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0412": {
+   "image": "swipe/packs/canopy/chips/atlanta_0412.jpg",
+   "area": "atlanta",
+   "lat": 33.93004,
+   "lon": -84.387096,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 38.8,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0414": {
+   "image": "swipe/packs/canopy/chips/atlanta_0414.jpg",
+   "area": "atlanta",
+   "lat": 33.93004,
+   "lon": -84.379472,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 16.2,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0416": {
+   "image": "swipe/packs/canopy/chips/atlanta_0416.jpg",
+   "area": "atlanta",
+   "lat": 33.93004,
+   "lon": -84.371847,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 44.4,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0422": {
+   "image": "swipe/packs/canopy/chips/atlanta_0422.jpg",
+   "area": "atlanta",
+   "lat": 33.93004,
+   "lon": -84.348973,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 7.3,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0424": {
+   "image": "swipe/packs/canopy/chips/atlanta_0424.jpg",
+   "area": "atlanta",
+   "lat": 33.93004,
+   "lon": -84.341348,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 2.9,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0425": {
+   "image": "swipe/packs/canopy/chips/atlanta_0425.jpg",
+   "area": "atlanta",
+   "lat": 33.93004,
+   "lon": -84.337536,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 11.3,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0440": {
+   "image": "swipe/packs/canopy/chips/atlanta_0440.jpg",
+   "area": "atlanta",
+   "lat": 33.933202,
+   "lon": -84.448094,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 56.0,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0447": {
+   "image": "swipe/packs/canopy/chips/atlanta_0447.jpg",
+   "area": "atlanta",
+   "lat": 33.933202,
+   "lon": -84.421407,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 37.7,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0450": {
+   "image": "swipe/packs/canopy/chips/atlanta_0450.jpg",
+   "area": "atlanta",
+   "lat": 33.933202,
+   "lon": -84.40997,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 78.6,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0453": {
+   "image": "swipe/packs/canopy/chips/atlanta_0453.jpg",
+   "area": "atlanta",
+   "lat": 33.933202,
+   "lon": -84.398533,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 58.6,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0458": {
+   "image": "swipe/packs/canopy/chips/atlanta_0458.jpg",
+   "area": "atlanta",
+   "lat": 33.933202,
+   "lon": -84.379472,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 9.8,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0459": {
+   "image": "swipe/packs/canopy/chips/atlanta_0459.jpg",
+   "area": "atlanta",
+   "lat": 33.933202,
+   "lon": -84.375659,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 68.3,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0463": {
+   "image": "swipe/packs/canopy/chips/atlanta_0463.jpg",
+   "area": "atlanta",
+   "lat": 33.933202,
+   "lon": -84.36041,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 22.5,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0484": {
+   "image": "swipe/packs/canopy/chips/atlanta_0484.jpg",
+   "area": "atlanta",
+   "lat": 33.936364,
+   "lon": -84.448094,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 47.8,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0502": {
+   "image": "swipe/packs/canopy/chips/atlanta_0502.jpg",
+   "area": "atlanta",
+   "lat": 33.936364,
+   "lon": -84.379472,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 6.6,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0506": {
+   "image": "swipe/packs/canopy/chips/atlanta_0506.jpg",
+   "area": "atlanta",
+   "lat": 33.936364,
+   "lon": -84.364222,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 20.6,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0507": {
+   "image": "swipe/packs/canopy/chips/atlanta_0507.jpg",
+   "area": "atlanta",
+   "lat": 33.936364,
+   "lon": -84.36041,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 17.9,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0510": {
+   "image": "swipe/packs/canopy/chips/atlanta_0510.jpg",
+   "area": "atlanta",
+   "lat": 33.936364,
+   "lon": -84.348973,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 31.2,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0511": {
+   "image": "swipe/packs/canopy/chips/atlanta_0511.jpg",
+   "area": "atlanta",
+   "lat": 33.936364,
+   "lon": -84.345161,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 45.9,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0514": {
+   "image": "swipe/packs/canopy/chips/atlanta_0514.jpg",
+   "area": "atlanta",
+   "lat": 33.936364,
+   "lon": -84.333724,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 42.1,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0515": {
+   "image": "swipe/packs/canopy/chips/atlanta_0515.jpg",
+   "area": "atlanta",
+   "lat": 33.936364,
+   "lon": -84.329911,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 53.9,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0522": {
+   "image": "swipe/packs/canopy/chips/atlanta_0522.jpg",
+   "area": "atlanta",
+   "lat": 33.936364,
+   "lon": -84.303225,
+   "naip_date": "2023-10-08",
+   "canopy_pct": 50.1,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0528": {
+   "image": "swipe/packs/canopy/chips/atlanta_0528.jpg",
+   "area": "atlanta",
+   "lat": 33.939526,
+   "lon": -84.448094,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 56.9,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0537": {
+   "image": "swipe/packs/canopy/chips/atlanta_0537.jpg",
+   "area": "atlanta",
+   "lat": 33.939526,
+   "lon": -84.413783,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 62.7,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0544": {
+   "image": "swipe/packs/canopy/chips/atlanta_0544.jpg",
+   "area": "atlanta",
+   "lat": 33.939526,
+   "lon": -84.387096,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 67.4,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0554": {
+   "image": "swipe/packs/canopy/chips/atlanta_0554.jpg",
+   "area": "atlanta",
+   "lat": 33.939526,
+   "lon": -84.348973,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 38.8,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0559": {
+   "image": "swipe/packs/canopy/chips/atlanta_0559.jpg",
+   "area": "atlanta",
+   "lat": 33.939526,
+   "lon": -84.329911,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 40.4,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0566": {
+   "image": "swipe/packs/canopy/chips/atlanta_0566.jpg",
+   "area": "atlanta",
+   "lat": 33.939526,
+   "lon": -84.303225,
+   "naip_date": "2023-10-08",
+   "canopy_pct": 30.8,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0575": {
+   "image": "swipe/packs/canopy/chips/atlanta_0575.jpg",
+   "area": "atlanta",
+   "lat": 33.942688,
+   "lon": -84.436657,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 60.6,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0580": {
+   "image": "swipe/packs/canopy/chips/atlanta_0580.jpg",
+   "area": "atlanta",
+   "lat": 33.942688,
+   "lon": -84.417595,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 43.3,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0609": {
+   "image": "swipe/packs/canopy/chips/atlanta_0609.jpg",
+   "area": "atlanta",
+   "lat": 33.942688,
+   "lon": -84.307037,
+   "naip_date": "2023-10-08",
+   "canopy_pct": 40.4,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0656": {
+   "image": "swipe/packs/canopy/chips/atlanta_0656.jpg",
+   "area": "atlanta",
+   "lat": 33.94585,
+   "lon": -84.2956,
+   "naip_date": "2023-10-08",
+   "canopy_pct": 45.5,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0674": {
+   "image": "swipe/packs/canopy/chips/atlanta_0674.jpg",
+   "area": "atlanta",
+   "lat": 33.949012,
+   "lon": -84.394721,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 67.7,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0679": {
+   "image": "swipe/packs/canopy/chips/atlanta_0679.jpg",
+   "area": "atlanta",
+   "lat": 33.949012,
+   "lon": -84.375659,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 73.1,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0713": {
+   "image": "swipe/packs/canopy/chips/atlanta_0713.jpg",
+   "area": "atlanta",
+   "lat": 33.952174,
+   "lon": -84.413783,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 48.3,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0725": {
+   "image": "swipe/packs/canopy/chips/atlanta_0725.jpg",
+   "area": "atlanta",
+   "lat": 33.952174,
+   "lon": -84.368035,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 28.5,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0726": {
+   "image": "swipe/packs/canopy/chips/atlanta_0726.jpg",
+   "area": "atlanta",
+   "lat": 33.952174,
+   "lon": -84.364222,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 31.4,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0736": {
+   "image": "swipe/packs/canopy/chips/atlanta_0736.jpg",
+   "area": "atlanta",
+   "lat": 33.952174,
+   "lon": -84.326099,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 41.7,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0740": {
+   "image": "swipe/packs/canopy/chips/atlanta_0740.jpg",
+   "area": "atlanta",
+   "lat": 33.952174,
+   "lon": -84.31085,
+   "naip_date": "2023-10-08",
+   "canopy_pct": 41.0,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0749": {
+   "image": "swipe/packs/canopy/chips/atlanta_0749.jpg",
+   "area": "atlanta",
+   "lat": 33.955336,
+   "lon": -84.444281,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 59.2,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0767": {
+   "image": "swipe/packs/canopy/chips/atlanta_0767.jpg",
+   "area": "atlanta",
+   "lat": 33.955336,
+   "lon": -84.375659,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 71.8,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0768": {
+   "image": "swipe/packs/canopy/chips/atlanta_0768.jpg",
+   "area": "atlanta",
+   "lat": 33.955336,
+   "lon": -84.371847,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 60.5,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0816": {
+   "image": "swipe/packs/canopy/chips/atlanta_0816.jpg",
+   "area": "atlanta",
+   "lat": 33.958498,
+   "lon": -84.356598,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 42.6,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0822": {
+   "image": "swipe/packs/canopy/chips/atlanta_0822.jpg",
+   "area": "atlanta",
+   "lat": 33.958498,
+   "lon": -84.333724,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 51.2,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0824": {
+   "image": "swipe/packs/canopy/chips/atlanta_0824.jpg",
+   "area": "atlanta",
+   "lat": 33.958498,
+   "lon": -84.326099,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 34.5,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0833": {
+   "image": "swipe/packs/canopy/chips/atlanta_0833.jpg",
+   "area": "atlanta",
+   "lat": 33.958498,
+   "lon": -84.291788,
+   "naip_date": "2023-10-08",
+   "canopy_pct": 35.8,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0847": {
+   "image": "swipe/packs/canopy/chips/atlanta_0847.jpg",
+   "area": "atlanta",
+   "lat": 33.96166,
+   "lon": -84.406158,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 17.0,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0848": {
+   "image": "swipe/packs/canopy/chips/atlanta_0848.jpg",
+   "area": "atlanta",
+   "lat": 33.96166,
+   "lon": -84.402346,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 58.1,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0883": {
+   "image": "swipe/packs/canopy/chips/atlanta_0883.jpg",
+   "area": "atlanta",
+   "lat": 33.964822,
+   "lon": -84.436657,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 29.8,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0891": {
+   "image": "swipe/packs/canopy/chips/atlanta_0891.jpg",
+   "area": "atlanta",
+   "lat": 33.964822,
+   "lon": -84.406158,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 8.5,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0914": {
+   "image": "swipe/packs/canopy/chips/atlanta_0914.jpg",
+   "area": "atlanta",
+   "lat": 33.964822,
+   "lon": -84.318474,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 45.7,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0916": {
+   "image": "swipe/packs/canopy/chips/atlanta_0916.jpg",
+   "area": "atlanta",
+   "lat": 33.964822,
+   "lon": -84.31085,
+   "naip_date": "2023-10-08",
+   "canopy_pct": 22.3,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0925": {
+   "image": "swipe/packs/canopy/chips/atlanta_0925.jpg",
+   "area": "atlanta",
+   "lat": 33.967984,
+   "lon": -84.444281,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 35.4,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0959": {
+   "image": "swipe/packs/canopy/chips/atlanta_0959.jpg",
+   "area": "atlanta",
+   "lat": 33.967984,
+   "lon": -84.314662,
+   "naip_date": "2023-10-08",
+   "canopy_pct": 40.9,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0968": {
+   "image": "swipe/packs/canopy/chips/atlanta_0968.jpg",
+   "area": "atlanta",
+   "lat": 33.971146,
+   "lon": -84.448094,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 54.1,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0969": {
+   "image": "swipe/packs/canopy/chips/atlanta_0969.jpg",
+   "area": "atlanta",
+   "lat": 33.971146,
+   "lon": -84.444281,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 41.9,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0981": {
+   "image": "swipe/packs/canopy/chips/atlanta_0981.jpg",
+   "area": "atlanta",
+   "lat": 33.971146,
+   "lon": -84.398533,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 38.6,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0989": {
+   "image": "swipe/packs/canopy/chips/atlanta_0989.jpg",
+   "area": "atlanta",
+   "lat": 33.971146,
+   "lon": -84.368035,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 64.9,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_0998": {
+   "image": "swipe/packs/canopy/chips/atlanta_0998.jpg",
+   "area": "atlanta",
+   "lat": 33.971146,
+   "lon": -84.333724,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 52.4,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_1003": {
+   "image": "swipe/packs/canopy/chips/atlanta_1003.jpg",
+   "area": "atlanta",
+   "lat": 33.971146,
+   "lon": -84.314662,
+   "naip_date": "2023-10-08",
+   "canopy_pct": 56.8,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_1005": {
+   "image": "swipe/packs/canopy/chips/atlanta_1005.jpg",
+   "area": "atlanta",
+   "lat": 33.971146,
+   "lon": -84.307037,
+   "naip_date": "2023-10-08",
+   "canopy_pct": 55.4,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_1021": {
+   "image": "swipe/packs/canopy/chips/atlanta_1021.jpg",
+   "area": "atlanta",
+   "lat": 33.974308,
+   "lon": -84.413783,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 11.2,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_1035": {
+   "image": "swipe/packs/canopy/chips/atlanta_1035.jpg",
+   "area": "atlanta",
+   "lat": 33.974308,
+   "lon": -84.36041,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 54.5,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_1052": {
+   "image": "swipe/packs/canopy/chips/atlanta_1052.jpg",
+   "area": "atlanta",
+   "lat": 33.974308,
+   "lon": -84.2956,
+   "naip_date": "2023-10-08",
+   "canopy_pct": 75.8,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_1055": {
+   "image": "swipe/packs/canopy/chips/atlanta_1055.jpg",
+   "area": "atlanta",
+   "lat": 33.974308,
+   "lon": -84.284163,
+   "naip_date": "2023-10-08",
+   "canopy_pct": 63.1,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_1074": {
+   "image": "swipe/packs/canopy/chips/atlanta_1074.jpg",
+   "area": "atlanta",
+   "lat": 33.97747,
+   "lon": -84.379472,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 91.4,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_1091": {
+   "image": "swipe/packs/canopy/chips/atlanta_1091.jpg",
+   "area": "atlanta",
+   "lat": 33.97747,
+   "lon": -84.314662,
+   "naip_date": "2023-10-08",
+   "canopy_pct": 66.6,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_1092": {
+   "image": "swipe/packs/canopy/chips/atlanta_1092.jpg",
+   "area": "atlanta",
+   "lat": 33.97747,
+   "lon": -84.31085,
+   "naip_date": "2023-10-08",
+   "canopy_pct": 79.2,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_1102": {
+   "image": "swipe/packs/canopy/chips/atlanta_1102.jpg",
+   "area": "atlanta",
+   "lat": 33.980632,
+   "lon": -84.440469,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 55.0,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_1123": {
+   "image": "swipe/packs/canopy/chips/atlanta_1123.jpg",
+   "area": "atlanta",
+   "lat": 33.980632,
+   "lon": -84.36041,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 66.1,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_1124": {
+   "image": "swipe/packs/canopy/chips/atlanta_1124.jpg",
+   "area": "atlanta",
+   "lat": 33.980632,
+   "lon": -84.356598,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 75.4,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_1127": {
+   "image": "swipe/packs/canopy/chips/atlanta_1127.jpg",
+   "area": "atlanta",
+   "lat": 33.980632,
+   "lon": -84.345161,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 21.7,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_1132": {
+   "image": "swipe/packs/canopy/chips/atlanta_1132.jpg",
+   "area": "atlanta",
+   "lat": 33.980632,
+   "lon": -84.326099,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 66.3,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_1134": {
+   "image": "swipe/packs/canopy/chips/atlanta_1134.jpg",
+   "area": "atlanta",
+   "lat": 33.980632,
+   "lon": -84.318474,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 67.9,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_1137": {
+   "image": "swipe/packs/canopy/chips/atlanta_1137.jpg",
+   "area": "atlanta",
+   "lat": 33.980632,
+   "lon": -84.307037,
+   "naip_date": "2023-10-08",
+   "canopy_pct": 70.0,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_1139": {
+   "image": "swipe/packs/canopy/chips/atlanta_1139.jpg",
+   "area": "atlanta",
+   "lat": 33.980632,
+   "lon": -84.299413,
+   "naip_date": "2023-10-08",
+   "canopy_pct": 49.3,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_1140": {
+   "image": "swipe/packs/canopy/chips/atlanta_1140.jpg",
+   "area": "atlanta",
+   "lat": 33.980632,
+   "lon": -84.2956,
+   "naip_date": "2023-10-08",
+   "canopy_pct": 15.6,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_1152": {
+   "image": "swipe/packs/canopy/chips/atlanta_1152.jpg",
+   "area": "atlanta",
+   "lat": 33.983794,
+   "lon": -84.417595,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 48.0,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_1160": {
+   "image": "swipe/packs/canopy/chips/atlanta_1160.jpg",
+   "area": "atlanta",
+   "lat": 33.983794,
+   "lon": -84.387096,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 58.5,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_1175": {
+   "image": "swipe/packs/canopy/chips/atlanta_1175.jpg",
+   "area": "atlanta",
+   "lat": 33.983794,
+   "lon": -84.329911,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 58.2,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_1186": {
+   "image": "swipe/packs/canopy/chips/atlanta_1186.jpg",
+   "area": "atlanta",
+   "lat": 33.983794,
+   "lon": -84.287976,
+   "naip_date": "2023-10-08",
+   "canopy_pct": 39.7,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_1188": {
+   "image": "swipe/packs/canopy/chips/atlanta_1188.jpg",
+   "area": "atlanta",
+   "lat": 33.986957,
+   "lon": -84.448094,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 48.8,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_1195": {
+   "image": "swipe/packs/canopy/chips/atlanta_1195.jpg",
+   "area": "atlanta",
+   "lat": 33.986957,
+   "lon": -84.421407,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 15.2,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_1224": {
+   "image": "swipe/packs/canopy/chips/atlanta_1224.jpg",
+   "area": "atlanta",
+   "lat": 33.986957,
+   "lon": -84.31085,
+   "naip_date": "2023-10-08",
+   "canopy_pct": 70.5,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_1241": {
+   "image": "swipe/packs/canopy/chips/atlanta_1241.jpg",
+   "area": "atlanta",
+   "lat": 33.990119,
+   "lon": -84.413783,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 53.8,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_1264": {
+   "image": "swipe/packs/canopy/chips/atlanta_1264.jpg",
+   "area": "atlanta",
+   "lat": 33.990119,
+   "lon": -84.326099,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 75.5,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_1266": {
+   "image": "swipe/packs/canopy/chips/atlanta_1266.jpg",
+   "area": "atlanta",
+   "lat": 33.990119,
+   "lon": -84.318474,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 69.8,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_1279": {
+   "image": "swipe/packs/canopy/chips/atlanta_1279.jpg",
+   "area": "atlanta",
+   "lat": 33.993281,
+   "lon": -84.436657,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 51.6,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_1339": {
+   "image": "swipe/packs/canopy/chips/atlanta_1339.jpg",
+   "area": "atlanta",
+   "lat": 33.996443,
+   "lon": -84.375659,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 71.9,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_1356": {
+   "image": "swipe/packs/canopy/chips/atlanta_1356.jpg",
+   "area": "atlanta",
+   "lat": 33.996443,
+   "lon": -84.31085,
+   "naip_date": "2023-10-08",
+   "canopy_pct": 58.0,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_1357": {
+   "image": "swipe/packs/canopy/chips/atlanta_1357.jpg",
+   "area": "atlanta",
+   "lat": 33.996443,
+   "lon": -84.307037,
+   "naip_date": "2023-10-08",
+   "canopy_pct": 40.1,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_1366": {
+   "image": "swipe/packs/canopy/chips/atlanta_1366.jpg",
+   "area": "atlanta",
+   "lat": 33.999605,
+   "lon": -84.440469,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 64.5,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_1389": {
+   "image": "swipe/packs/canopy/chips/atlanta_1389.jpg",
+   "area": "atlanta",
+   "lat": 33.999605,
+   "lon": -84.352785,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 41.6,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_1394": {
+   "image": "swipe/packs/canopy/chips/atlanta_1394.jpg",
+   "area": "atlanta",
+   "lat": 33.999605,
+   "lon": -84.333724,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 74.2,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_1395": {
+   "image": "swipe/packs/canopy/chips/atlanta_1395.jpg",
+   "area": "atlanta",
+   "lat": 33.999605,
+   "lon": -84.329911,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 82.3,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_1437": {
+   "image": "swipe/packs/canopy/chips/atlanta_1437.jpg",
+   "area": "atlanta",
+   "lat": 34.002767,
+   "lon": -84.337536,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 46.7,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_1464": {
+   "image": "swipe/packs/canopy/chips/atlanta_1464.jpg",
+   "area": "atlanta",
+   "lat": 34.005929,
+   "lon": -84.402346,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 72.3,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_1471": {
+   "image": "swipe/packs/canopy/chips/atlanta_1471.jpg",
+   "area": "atlanta",
+   "lat": 34.005929,
+   "lon": -84.375659,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 71.3,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_1474": {
+   "image": "swipe/packs/canopy/chips/atlanta_1474.jpg",
+   "area": "atlanta",
+   "lat": 34.005929,
+   "lon": -84.364222,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 73.5,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_1478": {
+   "image": "swipe/packs/canopy/chips/atlanta_1478.jpg",
+   "area": "atlanta",
+   "lat": 34.005929,
+   "lon": -84.348973,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 48.3,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_1517": {
+   "image": "swipe/packs/canopy/chips/atlanta_1517.jpg",
+   "area": "atlanta",
+   "lat": 34.009091,
+   "lon": -84.368035,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 58.0,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_1518": {
+   "image": "swipe/packs/canopy/chips/atlanta_1518.jpg",
+   "area": "atlanta",
+   "lat": 34.009091,
+   "lon": -84.364222,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 56.5,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_1529": {
+   "image": "swipe/packs/canopy/chips/atlanta_1529.jpg",
+   "area": "atlanta",
+   "lat": 34.009091,
+   "lon": -84.322287,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 71.2,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_1537": {
+   "image": "swipe/packs/canopy/chips/atlanta_1537.jpg",
+   "area": "atlanta",
+   "lat": 34.009091,
+   "lon": -84.291788,
+   "naip_date": "2023-10-08",
+   "canopy_pct": 27.4,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_1542": {
+   "image": "swipe/packs/canopy/chips/atlanta_1542.jpg",
+   "area": "atlanta",
+   "lat": 34.012253,
+   "lon": -84.440469,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 64.3,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_1545": {
+   "image": "swipe/packs/canopy/chips/atlanta_1545.jpg",
+   "area": "atlanta",
+   "lat": 34.012253,
+   "lon": -84.429032,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 51.9,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_1595": {
+   "image": "swipe/packs/canopy/chips/atlanta_1595.jpg",
+   "area": "atlanta",
+   "lat": 34.015415,
+   "lon": -84.406158,
+   "naip_date": "2023-10-07",
+   "canopy_pct": 56.3,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "atlanta_1621": {
+   "image": "swipe/packs/canopy/chips/atlanta_1621.jpg",
+   "area": "atlanta",
+   "lat": 34.015415,
+   "lon": -84.307037,
+   "naip_date": "2023-10-08",
+   "canopy_pct": 40.4,
+   "canopy_src": "USFS TCC 2023"
+  },
+  "ms_coast_0022": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0022.jpg",
+   "area": "ms_coast",
+   "lat": 30.406581,
+   "lon": -89.217469,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 34.5,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 74.5
+  },
+  "ms_coast_0025": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0025.jpg",
+   "area": "ms_coast",
+   "lat": 30.406581,
+   "lon": -89.206464,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 64.8,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 81.8
+  },
+  "ms_coast_0030": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0030.jpg",
+   "area": "ms_coast",
+   "lat": 30.406581,
+   "lon": -89.188124,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 44.2,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 74.9
+  },
+  "ms_coast_0032": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0032.jpg",
+   "area": "ms_coast",
+   "lat": 30.406581,
+   "lon": -89.180788,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 19.2,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 54.9
+  },
+  "ms_coast_0036": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0036.jpg",
+   "area": "ms_coast",
+   "lat": 30.409743,
+   "lon": -89.294498,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 80.6,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 99.4
+  },
+  "ms_coast_0038": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0038.jpg",
+   "area": "ms_coast",
+   "lat": 30.409743,
+   "lon": -89.287162,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 6.9,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 31.5
+  },
+  "ms_coast_0042": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0042.jpg",
+   "area": "ms_coast",
+   "lat": 30.409743,
+   "lon": -89.27249,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 92.0,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 100.0
+  },
+  "ms_coast_0046": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0046.jpg",
+   "area": "ms_coast",
+   "lat": 30.409743,
+   "lon": -89.257817,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 86.5,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 94.9
+  },
+  "ms_coast_0047": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0047.jpg",
+   "area": "ms_coast",
+   "lat": 30.409743,
+   "lon": -89.254149,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 92.5,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 100.0
+  },
+  "ms_coast_0053": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0053.jpg",
+   "area": "ms_coast",
+   "lat": 30.409743,
+   "lon": -89.232141,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 40.6,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 63.4
+  },
+  "ms_coast_0057": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0057.jpg",
+   "area": "ms_coast",
+   "lat": 30.409743,
+   "lon": -89.217469,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 30.5,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 60.5
+  },
+  "ms_coast_0059": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0059.jpg",
+   "area": "ms_coast",
+   "lat": 30.409743,
+   "lon": -89.210132,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 11.5,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 29.0
+  },
+  "ms_coast_0067": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0067.jpg",
+   "area": "ms_coast",
+   "lat": 30.409743,
+   "lon": -89.180788,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 69.3,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 82.5
+  },
+  "ms_coast_0069": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0069.jpg",
+   "area": "ms_coast",
+   "lat": 30.409743,
+   "lon": -89.173452,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 19.3,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 17.6
+  },
+  "ms_coast_0086": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0086.jpg",
+   "area": "ms_coast",
+   "lat": 30.412905,
+   "lon": -89.239477,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 25.6,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 49.5
+  },
+  "ms_coast_0102": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0102.jpg",
+   "area": "ms_coast",
+   "lat": 30.412905,
+   "lon": -89.180788,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 77.8,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 91.5
+  },
+  "ms_coast_0116": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0116.jpg",
+   "area": "ms_coast",
+   "lat": 30.416067,
+   "lon": -89.257817,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 81.3,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 95.0
+  },
+  "ms_coast_0159": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0159.jpg",
+   "area": "ms_coast",
+   "lat": 30.419229,
+   "lon": -89.228473,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 84.9,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 97.8
+  },
+  "ms_coast_0161": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0161.jpg",
+   "area": "ms_coast",
+   "lat": 30.419229,
+   "lon": -89.221137,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 60.9,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 79.9
+  },
+  "ms_coast_0164": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0164.jpg",
+   "area": "ms_coast",
+   "lat": 30.419229,
+   "lon": -89.210132,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 86.6,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 96.4
+  },
+  "ms_coast_0176": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0176.jpg",
+   "area": "ms_coast",
+   "lat": 30.422391,
+   "lon": -89.294498,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 45.2,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 62.6
+  },
+  "ms_coast_0193": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0193.jpg",
+   "area": "ms_coast",
+   "lat": 30.422391,
+   "lon": -89.232141,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 36.4,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 44.4
+  },
+  "ms_coast_0195": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0195.jpg",
+   "area": "ms_coast",
+   "lat": 30.422391,
+   "lon": -89.224805,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 10.7,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 25.1
+  },
+  "ms_coast_0202": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0202.jpg",
+   "area": "ms_coast",
+   "lat": 30.422391,
+   "lon": -89.199128,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 11.7,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 15.6
+  },
+  "ms_coast_0219": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0219.jpg",
+   "area": "ms_coast",
+   "lat": 30.425553,
+   "lon": -89.265153,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 76.6,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 93.4
+  },
+  "ms_coast_0225": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0225.jpg",
+   "area": "ms_coast",
+   "lat": 30.425553,
+   "lon": -89.243145,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 57.9,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 69.6
+  },
+  "ms_coast_0232": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0232.jpg",
+   "area": "ms_coast",
+   "lat": 30.425553,
+   "lon": -89.217469,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 78.2,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 89.0
+  },
+  "ms_coast_0239": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0239.jpg",
+   "area": "ms_coast",
+   "lat": 30.425553,
+   "lon": -89.191792,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 9.4,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 22.8
+  },
+  "ms_coast_0244": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0244.jpg",
+   "area": "ms_coast",
+   "lat": 30.425553,
+   "lon": -89.173452,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 27.9,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 29.0
+  },
+  "ms_coast_0255": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0255.jpg",
+   "area": "ms_coast",
+   "lat": 30.428715,
+   "lon": -89.261485,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 64.9,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 78.1
+  },
+  "ms_coast_0256": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0256.jpg",
+   "area": "ms_coast",
+   "lat": 30.428715,
+   "lon": -89.257817,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 43.3,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 71.3
+  },
+  "ms_coast_0261": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0261.jpg",
+   "area": "ms_coast",
+   "lat": 30.428715,
+   "lon": -89.239477,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 25.3,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 52.6
+  },
+  "ms_coast_0262": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0262.jpg",
+   "area": "ms_coast",
+   "lat": 30.428715,
+   "lon": -89.235809,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 28.5,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 42.7
+  },
+  "ms_coast_0264": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0264.jpg",
+   "area": "ms_coast",
+   "lat": 30.428715,
+   "lon": -89.228473,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 55.9,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 72.3
+  },
+  "ms_coast_0265": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0265.jpg",
+   "area": "ms_coast",
+   "lat": 30.428715,
+   "lon": -89.224805,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 76.4,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 91.6
+  },
+  "ms_coast_0266": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0266.jpg",
+   "area": "ms_coast",
+   "lat": 30.428715,
+   "lon": -89.221137,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 84.4,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 93.3
+  },
+  "ms_coast_0275": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0275.jpg",
+   "area": "ms_coast",
+   "lat": 30.428715,
+   "lon": -89.188124,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 31.2,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 48.3
+  },
+  "ms_coast_0276": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0276.jpg",
+   "area": "ms_coast",
+   "lat": 30.428715,
+   "lon": -89.184456,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 11.4,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 14.9
+  },
+  "ms_coast_0286": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0286.jpg",
+   "area": "ms_coast",
+   "lat": 30.431877,
+   "lon": -89.276158,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 87.1,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 98.8
+  },
+  "ms_coast_0292": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0292.jpg",
+   "area": "ms_coast",
+   "lat": 30.431877,
+   "lon": -89.254149,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 24.8,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 50.3
+  },
+  "ms_coast_0295": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0295.jpg",
+   "area": "ms_coast",
+   "lat": 30.431877,
+   "lon": -89.243145,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 24.1,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 65.4
+  },
+  "ms_coast_0301": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0301.jpg",
+   "area": "ms_coast",
+   "lat": 30.431877,
+   "lon": -89.221137,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 85.4,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 99.0
+  },
+  "ms_coast_0316": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0316.jpg",
+   "area": "ms_coast",
+   "lat": 30.43504,
+   "lon": -89.294498,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 69.4,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 83.8
+  },
+  "ms_coast_0327": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0327.jpg",
+   "area": "ms_coast",
+   "lat": 30.43504,
+   "lon": -89.254149,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 1.2,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 7.2
+  },
+  "ms_coast_0331": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0331.jpg",
+   "area": "ms_coast",
+   "lat": 30.43504,
+   "lon": -89.239477,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 8.5,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 49.5
+  },
+  "ms_coast_0353": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0353.jpg",
+   "area": "ms_coast",
+   "lat": 30.438202,
+   "lon": -89.287162,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 8.2,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 15.7
+  },
+  "ms_coast_0354": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0354.jpg",
+   "area": "ms_coast",
+   "lat": 30.438202,
+   "lon": -89.283494,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 52.9,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 76.9
+  },
+  "ms_coast_0378": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0378.jpg",
+   "area": "ms_coast",
+   "lat": 30.438202,
+   "lon": -89.19546,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 85.1,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 97.1
+  },
+  "ms_coast_0389": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0389.jpg",
+   "area": "ms_coast",
+   "lat": 30.441364,
+   "lon": -89.283494,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 74.7,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 85.3
+  },
+  "ms_coast_0398": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0398.jpg",
+   "area": "ms_coast",
+   "lat": 30.441364,
+   "lon": -89.250481,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 84.5,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 97.3
+  },
+  "ms_coast_0400": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0400.jpg",
+   "area": "ms_coast",
+   "lat": 30.441364,
+   "lon": -89.243145,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 28.4,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 34.7
+  },
+  "ms_coast_0424": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0424.jpg",
+   "area": "ms_coast",
+   "lat": 30.444526,
+   "lon": -89.283494,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 19.2,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 35.9
+  },
+  "ms_coast_0433": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0433.jpg",
+   "area": "ms_coast",
+   "lat": 30.444526,
+   "lon": -89.250481,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 54.8,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 74.6
+  },
+  "ms_coast_0438": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0438.jpg",
+   "area": "ms_coast",
+   "lat": 30.444526,
+   "lon": -89.232141,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 78.2,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 87.3
+  },
+  "ms_coast_0442": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0442.jpg",
+   "area": "ms_coast",
+   "lat": 30.444526,
+   "lon": -89.217469,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 59.4,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 75.3
+  },
+  "ms_coast_0443": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0443.jpg",
+   "area": "ms_coast",
+   "lat": 30.444526,
+   "lon": -89.2138,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 27.1,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 81.2
+  },
+  "ms_coast_0470": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0470.jpg",
+   "area": "ms_coast",
+   "lat": 30.447688,
+   "lon": -89.243145,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 34.0,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 47.5
+  },
+  "ms_coast_0498": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0498.jpg",
+   "area": "ms_coast",
+   "lat": 30.45085,
+   "lon": -89.268821,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 49.0,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 80.2
+  },
+  "ms_coast_0499": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0499.jpg",
+   "area": "ms_coast",
+   "lat": 30.45085,
+   "lon": -89.265153,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 55.0,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 78.7
+  },
+  "ms_coast_0515": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0515.jpg",
+   "area": "ms_coast",
+   "lat": 30.45085,
+   "lon": -89.206464,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 10.8,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 3.6
+  },
+  "ms_coast_0519": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0519.jpg",
+   "area": "ms_coast",
+   "lat": 30.45085,
+   "lon": -89.191792,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 22.2,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 78.5
+  },
+  "ms_coast_0535": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0535.jpg",
+   "area": "ms_coast",
+   "lat": 30.454012,
+   "lon": -89.261485,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 80.2,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 95.2
+  },
+  "ms_coast_0537": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0537.jpg",
+   "area": "ms_coast",
+   "lat": 30.454012,
+   "lon": -89.254149,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 39.7,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 54.8
+  },
+  "ms_coast_0539": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0539.jpg",
+   "area": "ms_coast",
+   "lat": 30.454012,
+   "lon": -89.246813,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 93.3,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 100.0
+  },
+  "ms_coast_0545": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0545.jpg",
+   "area": "ms_coast",
+   "lat": 30.454012,
+   "lon": -89.224805,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 14.9,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 26.3
+  },
+  "ms_coast_0546": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0546.jpg",
+   "area": "ms_coast",
+   "lat": 30.454012,
+   "lon": -89.221137,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 0.1,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 15.3
+  },
+  "ms_coast_0547": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0547.jpg",
+   "area": "ms_coast",
+   "lat": 30.454012,
+   "lon": -89.217469,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 7.2,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 42.0
+  },
+  "ms_coast_0552": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0552.jpg",
+   "area": "ms_coast",
+   "lat": 30.454012,
+   "lon": -89.199128,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 70.6,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 82.3
+  },
+  "ms_coast_0555": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0555.jpg",
+   "area": "ms_coast",
+   "lat": 30.454012,
+   "lon": -89.188124,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 63.5,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 63.5
+  },
+  "ms_coast_0557": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0557.jpg",
+   "area": "ms_coast",
+   "lat": 30.454012,
+   "lon": -89.180788,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 91.6,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 96.6
+  },
+  "ms_coast_0561": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0561.jpg",
+   "area": "ms_coast",
+   "lat": 30.457174,
+   "lon": -89.294498,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 67.6,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 81.7
+  },
+  "ms_coast_0564": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0564.jpg",
+   "area": "ms_coast",
+   "lat": 30.457174,
+   "lon": -89.283494,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 24.5,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 62.2
+  },
+  "ms_coast_0566": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0566.jpg",
+   "area": "ms_coast",
+   "lat": 30.457174,
+   "lon": -89.276158,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 46.0,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 61.4
+  },
+  "ms_coast_0574": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0574.jpg",
+   "area": "ms_coast",
+   "lat": 30.457174,
+   "lon": -89.246813,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 93.2,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 100.0
+  },
+  "ms_coast_0578": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0578.jpg",
+   "area": "ms_coast",
+   "lat": 30.457174,
+   "lon": -89.232141,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 66.3,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 80.8
+  },
+  "ms_coast_0582": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0582.jpg",
+   "area": "ms_coast",
+   "lat": 30.457174,
+   "lon": -89.217469,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 67.5,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 87.5
+  },
+  "ms_coast_0610": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0610.jpg",
+   "area": "ms_coast",
+   "lat": 30.460336,
+   "lon": -89.243145,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 88.2,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 99.6
+  },
+  "ms_coast_0629": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0629.jpg",
+   "area": "ms_coast",
+   "lat": 30.460336,
+   "lon": -89.173452,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 45.0,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 48.6
+  },
+  "ms_coast_0630": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0630.jpg",
+   "area": "ms_coast",
+   "lat": 30.463498,
+   "lon": -89.298166,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 61.3,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 86.3
+  },
+  "ms_coast_0631": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0631.jpg",
+   "area": "ms_coast",
+   "lat": 30.463498,
+   "lon": -89.294498,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 56.1,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 74.2
+  },
+  "ms_coast_0637": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0637.jpg",
+   "area": "ms_coast",
+   "lat": 30.463498,
+   "lon": -89.27249,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 92.4,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 92.1
+  },
+  "ms_coast_0653": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0653.jpg",
+   "area": "ms_coast",
+   "lat": 30.463498,
+   "lon": -89.2138,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 51.8,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 62.1
+  },
+  "ms_coast_0670": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0670.jpg",
+   "area": "ms_coast",
+   "lat": 30.46666,
+   "lon": -89.279826,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 89.4,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 90.4
+  },
+  "ms_coast_0678": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0678.jpg",
+   "area": "ms_coast",
+   "lat": 30.46666,
+   "lon": -89.250481,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 91.1,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 98.4
+  },
+  "ms_coast_0680": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0680.jpg",
+   "area": "ms_coast",
+   "lat": 30.46666,
+   "lon": -89.243145,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 45.2,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 60.3
+  },
+  "ms_coast_0681": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0681.jpg",
+   "area": "ms_coast",
+   "lat": 30.46666,
+   "lon": -89.239477,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 14.8,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 35.5
+  },
+  "ms_coast_0684": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0684.jpg",
+   "area": "ms_coast",
+   "lat": 30.46666,
+   "lon": -89.228473,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 74.0,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 74.1
+  },
+  "ms_coast_0704": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0704.jpg",
+   "area": "ms_coast",
+   "lat": 30.469822,
+   "lon": -89.283494,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 81.0,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 96.0
+  },
+  "ms_coast_0706": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0706.jpg",
+   "area": "ms_coast",
+   "lat": 30.469822,
+   "lon": -89.276158,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 91.6,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 100.0
+  },
+  "ms_coast_0708": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0708.jpg",
+   "area": "ms_coast",
+   "lat": 30.469822,
+   "lon": -89.268821,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 87.5,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 100.0
+  },
+  "ms_coast_0713": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0713.jpg",
+   "area": "ms_coast",
+   "lat": 30.469822,
+   "lon": -89.250481,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 73.2,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 92.3
+  },
+  "ms_coast_0715": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0715.jpg",
+   "area": "ms_coast",
+   "lat": 30.469822,
+   "lon": -89.243145,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 43.9,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 71.1
+  },
+  "ms_coast_0718": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0718.jpg",
+   "area": "ms_coast",
+   "lat": 30.469822,
+   "lon": -89.232141,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 24.0,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 18.7
+  },
+  "ms_coast_0728": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0728.jpg",
+   "area": "ms_coast",
+   "lat": 30.469822,
+   "lon": -89.19546,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 43.6,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 59.6
+  },
+  "ms_coast_0733": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0733.jpg",
+   "area": "ms_coast",
+   "lat": 30.469822,
+   "lon": -89.17712,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 42.4,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 61.4
+  },
+  "ms_coast_0741": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0741.jpg",
+   "area": "ms_coast",
+   "lat": 30.472984,
+   "lon": -89.276158,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 94.2,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 100.0
+  },
+  "ms_coast_0742": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0742.jpg",
+   "area": "ms_coast",
+   "lat": 30.472984,
+   "lon": -89.27249,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 89.2,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 100.0
+  },
+  "ms_coast_0759": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0759.jpg",
+   "area": "ms_coast",
+   "lat": 30.472984,
+   "lon": -89.210132,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 53.8,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 87.8
+  },
+  "ms_coast_0766": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0766.jpg",
+   "area": "ms_coast",
+   "lat": 30.472984,
+   "lon": -89.184456,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 90.6,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 91.3
+  },
+  "ms_coast_0767": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0767.jpg",
+   "area": "ms_coast",
+   "lat": 30.472984,
+   "lon": -89.180788,
+   "naip_date": null,
+   "canopy_pct": 90.5,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 100.0
+  },
+  "ms_coast_0769": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0769.jpg",
+   "area": "ms_coast",
+   "lat": 30.472984,
+   "lon": -89.173452,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 88.9,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 100.0
+  },
+  "ms_coast_0781": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0781.jpg",
+   "area": "ms_coast",
+   "lat": 30.476146,
+   "lon": -89.257817,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 87.1,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 98.8
+  },
+  "ms_coast_0785": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0785.jpg",
+   "area": "ms_coast",
+   "lat": 30.476146,
+   "lon": -89.243145,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 17.0,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 29.2
+  },
+  "ms_coast_0797": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0797.jpg",
+   "area": "ms_coast",
+   "lat": 30.476146,
+   "lon": -89.199128,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 37.2,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 46.3
+  },
+  "ms_coast_0798": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0798.jpg",
+   "area": "ms_coast",
+   "lat": 30.476146,
+   "lon": -89.19546,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 78.1,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 86.9
+  },
+  "ms_coast_0809": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0809.jpg",
+   "area": "ms_coast",
+   "lat": 30.479308,
+   "lon": -89.283494,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 62.5,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 65.0
+  },
+  "ms_coast_0825": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0825.jpg",
+   "area": "ms_coast",
+   "lat": 30.479308,
+   "lon": -89.224805,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 26.8,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 23.3
+  },
+  "ms_coast_0826": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0826.jpg",
+   "area": "ms_coast",
+   "lat": 30.479308,
+   "lon": -89.221137,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 0.2,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 0.1
+  },
+  "ms_coast_0831": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0831.jpg",
+   "area": "ms_coast",
+   "lat": 30.479308,
+   "lon": -89.202796,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 68.2,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 92.1
+  },
+  "ms_coast_0832": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0832.jpg",
+   "area": "ms_coast",
+   "lat": 30.479308,
+   "lon": -89.199128,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 80.4,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 95.2
+  },
+  "ms_coast_0835": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0835.jpg",
+   "area": "ms_coast",
+   "lat": 30.479308,
+   "lon": -89.188124,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 45.7,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 79.1
+  },
+  "ms_coast_0845": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0845.jpg",
+   "area": "ms_coast",
+   "lat": 30.48247,
+   "lon": -89.279826,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 61.0,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 48.2
+  },
+  "ms_coast_0846": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0846.jpg",
+   "area": "ms_coast",
+   "lat": 30.48247,
+   "lon": -89.276158,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 68.5,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 76.1
+  },
+  "ms_coast_0849": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0849.jpg",
+   "area": "ms_coast",
+   "lat": 30.48247,
+   "lon": -89.265153,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 29.3,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 85.7
+  },
+  "ms_coast_0855": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0855.jpg",
+   "area": "ms_coast",
+   "lat": 30.48247,
+   "lon": -89.243145,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 51.3,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 65.8
+  },
+  "ms_coast_0860": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0860.jpg",
+   "area": "ms_coast",
+   "lat": 30.48247,
+   "lon": -89.224805,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 31.1,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 37.0
+  },
+  "ms_coast_0865": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0865.jpg",
+   "area": "ms_coast",
+   "lat": 30.48247,
+   "lon": -89.206464,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 12.6,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 33.3
+  },
+  "ms_coast_0874": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0874.jpg",
+   "area": "ms_coast",
+   "lat": 30.48247,
+   "lon": -89.173452,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 86.2,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 99.7
+  },
+  "ms_coast_0877": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0877.jpg",
+   "area": "ms_coast",
+   "lat": 30.485632,
+   "lon": -89.29083,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 85.1,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 99.8
+  },
+  "ms_coast_0878": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0878.jpg",
+   "area": "ms_coast",
+   "lat": 30.485632,
+   "lon": -89.287162,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 80.8,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 88.1
+  },
+  "ms_coast_0880": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0880.jpg",
+   "area": "ms_coast",
+   "lat": 30.485632,
+   "lon": -89.279826,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 79.4,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 86.6
+  },
+  "ms_coast_0884": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0884.jpg",
+   "area": "ms_coast",
+   "lat": 30.485632,
+   "lon": -89.265153,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 60.5,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 89.1
+  },
+  "ms_coast_0889": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0889.jpg",
+   "area": "ms_coast",
+   "lat": 30.485632,
+   "lon": -89.246813,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 68.3,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 91.6
+  },
+  "ms_coast_0891": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0891.jpg",
+   "area": "ms_coast",
+   "lat": 30.485632,
+   "lon": -89.239477,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 79.9,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 94.5
+  },
+  "ms_coast_0901": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0901.jpg",
+   "area": "ms_coast",
+   "lat": 30.485632,
+   "lon": -89.202796,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 27.3,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 45.9
+  },
+  "ms_coast_0908": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0908.jpg",
+   "area": "ms_coast",
+   "lat": 30.485632,
+   "lon": -89.17712,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 91.6,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 100.0
+  },
+  "ms_coast_0911": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0911.jpg",
+   "area": "ms_coast",
+   "lat": 30.488794,
+   "lon": -89.294498,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 82.8,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 90.9
+  },
+  "ms_coast_0924": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0924.jpg",
+   "area": "ms_coast",
+   "lat": 30.488794,
+   "lon": -89.246813,
+   "naip_date": null,
+   "canopy_pct": 17.8,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 58.9
+  },
+  "ms_coast_0927": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0927.jpg",
+   "area": "ms_coast",
+   "lat": 30.488794,
+   "lon": -89.235809,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 44.2,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 77.5
+  },
+  "ms_coast_0935": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0935.jpg",
+   "area": "ms_coast",
+   "lat": 30.488794,
+   "lon": -89.206464,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 50.4,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 60.4
+  },
+  "ms_coast_0943": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0943.jpg",
+   "area": "ms_coast",
+   "lat": 30.488794,
+   "lon": -89.17712,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 62.2,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 64.5
+  },
+  "ms_coast_0982": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0982.jpg",
+   "area": "ms_coast",
+   "lat": 30.495119,
+   "lon": -89.29083,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 90.3,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 99.6
+  },
+  "ms_coast_0986": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0986.jpg",
+   "area": "ms_coast",
+   "lat": 30.495119,
+   "lon": -89.276158,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 15.6,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 26.8
+  },
+  "ms_coast_0995": {
+   "image": "swipe/packs/canopy/chips/ms_coast_0995.jpg",
+   "area": "ms_coast",
+   "lat": 30.495119,
+   "lon": -89.243145,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 64.1,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 85.2
+  },
+  "ms_coast_1007": {
+   "image": "swipe/packs/canopy/chips/ms_coast_1007.jpg",
+   "area": "ms_coast",
+   "lat": 30.495119,
+   "lon": -89.199128,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 59.8,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 77.1
+  },
+  "ms_coast_1008": {
+   "image": "swipe/packs/canopy/chips/ms_coast_1008.jpg",
+   "area": "ms_coast",
+   "lat": 30.495119,
+   "lon": -89.19546,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 39.6,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 59.3
+  },
+  "ms_coast_1010": {
+   "image": "swipe/packs/canopy/chips/ms_coast_1010.jpg",
+   "area": "ms_coast",
+   "lat": 30.495119,
+   "lon": -89.188124,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 56.9,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 70.6
+  },
+  "ms_coast_1027": {
+   "image": "swipe/packs/canopy/chips/ms_coast_1027.jpg",
+   "area": "ms_coast",
+   "lat": 30.498281,
+   "lon": -89.254149,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 67.7,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 86.2
+  },
+  "ms_coast_1031": {
+   "image": "swipe/packs/canopy/chips/ms_coast_1031.jpg",
+   "area": "ms_coast",
+   "lat": 30.498281,
+   "lon": -89.239477,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 56.1,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 80.4
+  },
+  "ms_coast_1033": {
+   "image": "swipe/packs/canopy/chips/ms_coast_1033.jpg",
+   "area": "ms_coast",
+   "lat": 30.498281,
+   "lon": -89.232141,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 28.5,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 71.8
+  },
+  "ms_coast_1044": {
+   "image": "swipe/packs/canopy/chips/ms_coast_1044.jpg",
+   "area": "ms_coast",
+   "lat": 30.498281,
+   "lon": -89.191792,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 0.9,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 5.0
+  },
+  "ms_coast_1046": {
+   "image": "swipe/packs/canopy/chips/ms_coast_1046.jpg",
+   "area": "ms_coast",
+   "lat": 30.498281,
+   "lon": -89.184456,
+   "naip_date": "2023-07-01",
+   "canopy_pct": 10.0,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 13.2
+  },
+  "savannah_0011": {
+   "image": "swipe/packs/canopy/chips/savannah_0011.jpg",
+   "area": "savannah",
+   "lat": 31.961581,
+   "lon": -81.157111,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 30.2,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 55.3
+  },
+  "savannah_0013": {
+   "image": "swipe/packs/canopy/chips/savannah_0013.jpg",
+   "area": "savannah",
+   "lat": 31.961581,
+   "lon": -81.149653,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 29.4,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 61.7
+  },
+  "savannah_0018": {
+   "image": "swipe/packs/canopy/chips/savannah_0018.jpg",
+   "area": "savannah",
+   "lat": 31.961581,
+   "lon": -81.131005,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 78.5,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 97.8
+  },
+  "savannah_0019": {
+   "image": "swipe/packs/canopy/chips/savannah_0019.jpg",
+   "area": "savannah",
+   "lat": 31.961581,
+   "lon": -81.127276,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 37.6,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 56.1
+  },
+  "savannah_0056": {
+   "image": "swipe/packs/canopy/chips/savannah_0056.jpg",
+   "area": "savannah",
+   "lat": 31.964743,
+   "lon": -81.138464,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 26.4,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 48.1
+  },
+  "savannah_0057": {
+   "image": "swipe/packs/canopy/chips/savannah_0057.jpg",
+   "area": "savannah",
+   "lat": 31.964743,
+   "lon": -81.134735,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 58.9,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 79.9
+  },
+  "savannah_0058": {
+   "image": "swipe/packs/canopy/chips/savannah_0058.jpg",
+   "area": "savannah",
+   "lat": 31.964743,
+   "lon": -81.131005,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 63.0,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 82.2
+  },
+  "savannah_0059": {
+   "image": "swipe/packs/canopy/chips/savannah_0059.jpg",
+   "area": "savannah",
+   "lat": 31.964743,
+   "lon": -81.127276,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 60.3,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 81.2
+  },
+  "savannah_0061": {
+   "image": "swipe/packs/canopy/chips/savannah_0061.jpg",
+   "area": "savannah",
+   "lat": 31.964743,
+   "lon": -81.119817,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 39.2,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 60.5
+  },
+  "savannah_0067": {
+   "image": "swipe/packs/canopy/chips/savannah_0067.jpg",
+   "area": "savannah",
+   "lat": 31.964743,
+   "lon": -81.09744,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 23.9,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 38.0
+  },
+  "savannah_0074": {
+   "image": "swipe/packs/canopy/chips/savannah_0074.jpg",
+   "area": "savannah",
+   "lat": 31.964743,
+   "lon": -81.071334,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 88.7,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 98.3
+  },
+  "savannah_0096": {
+   "image": "swipe/packs/canopy/chips/savannah_0096.jpg",
+   "area": "savannah",
+   "lat": 31.967905,
+   "lon": -81.138464,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 18.9,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 43.7
+  },
+  "savannah_0098": {
+   "image": "swipe/packs/canopy/chips/savannah_0098.jpg",
+   "area": "savannah",
+   "lat": 31.967905,
+   "lon": -81.131005,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 46.0,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 64.2
+  },
+  "savannah_0099": {
+   "image": "swipe/packs/canopy/chips/savannah_0099.jpg",
+   "area": "savannah",
+   "lat": 31.967905,
+   "lon": -81.127276,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 35.9,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 57.8
+  },
+  "savannah_0108": {
+   "image": "swipe/packs/canopy/chips/savannah_0108.jpg",
+   "area": "savannah",
+   "lat": 31.967905,
+   "lon": -81.093711,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 36.2,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 44.9
+  },
+  "savannah_0109": {
+   "image": "swipe/packs/canopy/chips/savannah_0109.jpg",
+   "area": "savannah",
+   "lat": 31.967905,
+   "lon": -81.089981,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 74.1,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 87.5
+  },
+  "savannah_0110": {
+   "image": "swipe/packs/canopy/chips/savannah_0110.jpg",
+   "area": "savannah",
+   "lat": 31.967905,
+   "lon": -81.086252,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 86.1,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 98.8
+  },
+  "savannah_0111": {
+   "image": "swipe/packs/canopy/chips/savannah_0111.jpg",
+   "area": "savannah",
+   "lat": 31.967905,
+   "lon": -81.082523,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 63.1,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 75.9
+  },
+  "savannah_0137": {
+   "image": "swipe/packs/canopy/chips/savannah_0137.jpg",
+   "area": "savannah",
+   "lat": 31.971067,
+   "lon": -81.134735,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 28.2,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 52.4
+  },
+  "savannah_0148": {
+   "image": "swipe/packs/canopy/chips/savannah_0148.jpg",
+   "area": "savannah",
+   "lat": 31.971067,
+   "lon": -81.093711,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 39.9,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 63.7
+  },
+  "savannah_0149": {
+   "image": "swipe/packs/canopy/chips/savannah_0149.jpg",
+   "area": "savannah",
+   "lat": 31.971067,
+   "lon": -81.089981,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 52.5,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 72.7
+  },
+  "savannah_0151": {
+   "image": "swipe/packs/canopy/chips/savannah_0151.jpg",
+   "area": "savannah",
+   "lat": 31.971067,
+   "lon": -81.082523,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 79.4,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 98.1
+  },
+  "savannah_0155": {
+   "image": "swipe/packs/canopy/chips/savannah_0155.jpg",
+   "area": "savannah",
+   "lat": 31.971067,
+   "lon": -81.067605,
+   "naip_date": null,
+   "canopy_pct": 72.8,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 66.1
+  },
+  "savannah_0174": {
+   "image": "swipe/packs/canopy/chips/savannah_0174.jpg",
+   "area": "savannah",
+   "lat": 31.974229,
+   "lon": -81.145923,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 23.8,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 46.8
+  },
+  "savannah_0176": {
+   "image": "swipe/packs/canopy/chips/savannah_0176.jpg",
+   "area": "savannah",
+   "lat": 31.974229,
+   "lon": -81.138464,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 43.1,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 80.0
+  },
+  "savannah_0178": {
+   "image": "swipe/packs/canopy/chips/savannah_0178.jpg",
+   "area": "savannah",
+   "lat": 31.974229,
+   "lon": -81.131005,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 36.5,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 55.5
+  },
+  "savannah_0188": {
+   "image": "swipe/packs/canopy/chips/savannah_0188.jpg",
+   "area": "savannah",
+   "lat": 31.974229,
+   "lon": -81.093711,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 11.7,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 25.9
+  },
+  "savannah_0189": {
+   "image": "swipe/packs/canopy/chips/savannah_0189.jpg",
+   "area": "savannah",
+   "lat": 31.974229,
+   "lon": -81.089981,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 12.4,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 23.2
+  },
+  "savannah_0195": {
+   "image": "swipe/packs/canopy/chips/savannah_0195.jpg",
+   "area": "savannah",
+   "lat": 31.974229,
+   "lon": -81.067605,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 90.7,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 100.0
+  },
+  "savannah_0230": {
+   "image": "swipe/packs/canopy/chips/savannah_0230.jpg",
+   "area": "savannah",
+   "lat": 31.977391,
+   "lon": -81.086252,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 59.0,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 85.4
+  },
+  "savannah_0235": {
+   "image": "swipe/packs/canopy/chips/savannah_0235.jpg",
+   "area": "savannah",
+   "lat": 31.977391,
+   "lon": -81.067605,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 84.2,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 96.1
+  },
+  "savannah_0271": {
+   "image": "swipe/packs/canopy/chips/savannah_0271.jpg",
+   "area": "savannah",
+   "lat": 31.980553,
+   "lon": -81.082523,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 64.9,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 74.5
+  },
+  "savannah_0272": {
+   "image": "swipe/packs/canopy/chips/savannah_0272.jpg",
+   "area": "savannah",
+   "lat": 31.980553,
+   "lon": -81.078793,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 46.2,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 62.1
+  },
+  "savannah_0306": {
+   "image": "swipe/packs/canopy/chips/savannah_0306.jpg",
+   "area": "savannah",
+   "lat": 31.983715,
+   "lon": -81.10117,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 32.2,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 56.1
+  },
+  "savannah_0313": {
+   "image": "swipe/packs/canopy/chips/savannah_0313.jpg",
+   "area": "savannah",
+   "lat": 31.983715,
+   "lon": -81.075064,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 30.7,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 66.0
+  },
+  "savannah_0354": {
+   "image": "swipe/packs/canopy/chips/savannah_0354.jpg",
+   "area": "savannah",
+   "lat": 31.986877,
+   "lon": -81.071334,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 31.5,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 60.4
+  },
+  "savannah_0386": {
+   "image": "swipe/packs/canopy/chips/savannah_0386.jpg",
+   "area": "savannah",
+   "lat": 31.99004,
+   "lon": -81.10117,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 37.2,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 63.8
+  },
+  "savannah_0388": {
+   "image": "swipe/packs/canopy/chips/savannah_0388.jpg",
+   "area": "savannah",
+   "lat": 31.99004,
+   "lon": -81.093711,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 24.7,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 41.6
+  },
+  "savannah_0431": {
+   "image": "swipe/packs/canopy/chips/savannah_0431.jpg",
+   "area": "savannah",
+   "lat": 31.993202,
+   "lon": -81.082523,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 33.2,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 41.0
+  },
+  "savannah_0510": {
+   "image": "swipe/packs/canopy/chips/savannah_0510.jpg",
+   "area": "savannah",
+   "lat": 31.999526,
+   "lon": -81.086252,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 80.3,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 96.3
+  },
+  "savannah_0551": {
+   "image": "swipe/packs/canopy/chips/savannah_0551.jpg",
+   "area": "savannah",
+   "lat": 32.002688,
+   "lon": -81.082523,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 32.5,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 55.7
+  },
+  "savannah_0592": {
+   "image": "swipe/packs/canopy/chips/savannah_0592.jpg",
+   "area": "savannah",
+   "lat": 32.00585,
+   "lon": -81.078793,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 57.3,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 76.5
+  },
+  "savannah_0593": {
+   "image": "swipe/packs/canopy/chips/savannah_0593.jpg",
+   "area": "savannah",
+   "lat": 32.00585,
+   "lon": -81.075064,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 46.1,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 75.6
+  },
+  "savannah_0595": {
+   "image": "swipe/packs/canopy/chips/savannah_0595.jpg",
+   "area": "savannah",
+   "lat": 32.00585,
+   "lon": -81.067605,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 31.1,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 46.8
+  },
+  "savannah_0632": {
+   "image": "swipe/packs/canopy/chips/savannah_0632.jpg",
+   "area": "savannah",
+   "lat": 32.009012,
+   "lon": -81.078793,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 51.1,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 63.2
+  },
+  "savannah_0633": {
+   "image": "swipe/packs/canopy/chips/savannah_0633.jpg",
+   "area": "savannah",
+   "lat": 32.009012,
+   "lon": -81.075064,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 57.3,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 74.1
+  },
+  "savannah_0634": {
+   "image": "swipe/packs/canopy/chips/savannah_0634.jpg",
+   "area": "savannah",
+   "lat": 32.009012,
+   "lon": -81.071334,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 32.1,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 66.0
+  },
+  "savannah_0673": {
+   "image": "swipe/packs/canopy/chips/savannah_0673.jpg",
+   "area": "savannah",
+   "lat": 32.012174,
+   "lon": -81.075064,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 53.7,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 73.3
+  },
+  "savannah_0675": {
+   "image": "swipe/packs/canopy/chips/savannah_0675.jpg",
+   "area": "savannah",
+   "lat": 32.012174,
+   "lon": -81.067605,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 39.4,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 69.0
+  },
+  "savannah_0676": {
+   "image": "swipe/packs/canopy/chips/savannah_0676.jpg",
+   "area": "savannah",
+   "lat": 32.012174,
+   "lon": -81.063875,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 29.3,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 55.1
+  },
+  "savannah_0711": {
+   "image": "swipe/packs/canopy/chips/savannah_0711.jpg",
+   "area": "savannah",
+   "lat": 32.015336,
+   "lon": -81.082523,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 31.3,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 51.5
+  },
+  "savannah_0746": {
+   "image": "swipe/packs/canopy/chips/savannah_0746.jpg",
+   "area": "savannah",
+   "lat": 32.018498,
+   "lon": -81.10117,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 30.8,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 62.0
+  },
+  "savannah_0753": {
+   "image": "swipe/packs/canopy/chips/savannah_0753.jpg",
+   "area": "savannah",
+   "lat": 32.018498,
+   "lon": -81.075064,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 13.9,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 38.5
+  },
+  "savannah_0755": {
+   "image": "swipe/packs/canopy/chips/savannah_0755.jpg",
+   "area": "savannah",
+   "lat": 32.018498,
+   "lon": -81.067605,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 30.5,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 57.3
+  },
+  "savannah_0756": {
+   "image": "swipe/packs/canopy/chips/savannah_0756.jpg",
+   "area": "savannah",
+   "lat": 32.018498,
+   "lon": -81.063875,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 35.4,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 58.4
+  },
+  "savannah_0792": {
+   "image": "swipe/packs/canopy/chips/savannah_0792.jpg",
+   "area": "savannah",
+   "lat": 32.02166,
+   "lon": -81.078793,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 31.5,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 63.9
+  },
+  "savannah_0794": {
+   "image": "swipe/packs/canopy/chips/savannah_0794.jpg",
+   "area": "savannah",
+   "lat": 32.02166,
+   "lon": -81.071334,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 29.7,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 59.1
+  },
+  "savannah_0828": {
+   "image": "swipe/packs/canopy/chips/savannah_0828.jpg",
+   "area": "savannah",
+   "lat": 32.024822,
+   "lon": -81.093711,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 16.1,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 45.7
+  },
+  "savannah_0830": {
+   "image": "swipe/packs/canopy/chips/savannah_0830.jpg",
+   "area": "savannah",
+   "lat": 32.024822,
+   "lon": -81.086252,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 42.1,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 49.2
+  },
+  "savannah_0832": {
+   "image": "swipe/packs/canopy/chips/savannah_0832.jpg",
+   "area": "savannah",
+   "lat": 32.024822,
+   "lon": -81.078793,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 23.7,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 55.3
+  },
+  "savannah_0833": {
+   "image": "swipe/packs/canopy/chips/savannah_0833.jpg",
+   "area": "savannah",
+   "lat": 32.024822,
+   "lon": -81.075064,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 23.3,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 53.0
+  },
+  "savannah_0835": {
+   "image": "swipe/packs/canopy/chips/savannah_0835.jpg",
+   "area": "savannah",
+   "lat": 32.024822,
+   "lon": -81.067605,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 12.6,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 18.5
+  },
+  "savannah_0836": {
+   "image": "swipe/packs/canopy/chips/savannah_0836.jpg",
+   "area": "savannah",
+   "lat": 32.024822,
+   "lon": -81.063875,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 8.9,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 35.0
+  },
+  "savannah_0867": {
+   "image": "swipe/packs/canopy/chips/savannah_0867.jpg",
+   "area": "savannah",
+   "lat": 32.027984,
+   "lon": -81.09744,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 3.5,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 10.3
+  },
+  "savannah_0876": {
+   "image": "swipe/packs/canopy/chips/savannah_0876.jpg",
+   "area": "savannah",
+   "lat": 32.027984,
+   "lon": -81.063875,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 31.0,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 54.3
+  },
+  "savannah_0909": {
+   "image": "swipe/packs/canopy/chips/savannah_0909.jpg",
+   "area": "savannah",
+   "lat": 32.031146,
+   "lon": -81.089981,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 7.9,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 22.1
+  },
+  "savannah_0911": {
+   "image": "swipe/packs/canopy/chips/savannah_0911.jpg",
+   "area": "savannah",
+   "lat": 32.031146,
+   "lon": -81.082523,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 68.6,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 82.8
+  },
+  "savannah_0912": {
+   "image": "swipe/packs/canopy/chips/savannah_0912.jpg",
+   "area": "savannah",
+   "lat": 32.031146,
+   "lon": -81.078793,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 27.4,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 52.5
+  },
+  "savannah_0914": {
+   "image": "swipe/packs/canopy/chips/savannah_0914.jpg",
+   "area": "savannah",
+   "lat": 32.031146,
+   "lon": -81.071334,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 19.4,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 50.0
+  },
+  "savannah_0915": {
+   "image": "swipe/packs/canopy/chips/savannah_0915.jpg",
+   "area": "savannah",
+   "lat": 32.031146,
+   "lon": -81.067605,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 21.5,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 50.4
+  },
+  "savannah_0946": {
+   "image": "swipe/packs/canopy/chips/savannah_0946.jpg",
+   "area": "savannah",
+   "lat": 32.034308,
+   "lon": -81.10117,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 25.6,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 47.2
+  },
+  "savannah_0951": {
+   "image": "swipe/packs/canopy/chips/savannah_0951.jpg",
+   "area": "savannah",
+   "lat": 32.034308,
+   "lon": -81.082523,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 29.8,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 55.1
+  },
+  "savannah_0952": {
+   "image": "swipe/packs/canopy/chips/savannah_0952.jpg",
+   "area": "savannah",
+   "lat": 32.034308,
+   "lon": -81.078793,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 30.4,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 53.7
+  },
+  "savannah_0954": {
+   "image": "swipe/packs/canopy/chips/savannah_0954.jpg",
+   "area": "savannah",
+   "lat": 32.034308,
+   "lon": -81.071334,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 13.7,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 44.5
+  },
+  "savannah_0956": {
+   "image": "swipe/packs/canopy/chips/savannah_0956.jpg",
+   "area": "savannah",
+   "lat": 32.034308,
+   "lon": -81.063875,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 28.6,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 53.3
+  },
+  "savannah_0989": {
+   "image": "swipe/packs/canopy/chips/savannah_0989.jpg",
+   "area": "savannah",
+   "lat": 32.03747,
+   "lon": -81.089981,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 19.6,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 37.6
+  },
+  "savannah_0990": {
+   "image": "swipe/packs/canopy/chips/savannah_0990.jpg",
+   "area": "savannah",
+   "lat": 32.03747,
+   "lon": -81.086252,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 25.9,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 53.5
+  },
+  "savannah_0991": {
+   "image": "swipe/packs/canopy/chips/savannah_0991.jpg",
+   "area": "savannah",
+   "lat": 32.03747,
+   "lon": -81.082523,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 29.7,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 52.5
+  },
+  "savannah_0992": {
+   "image": "swipe/packs/canopy/chips/savannah_0992.jpg",
+   "area": "savannah",
+   "lat": 32.03747,
+   "lon": -81.078793,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 42.9,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 60.5
+  },
+  "savannah_0996": {
+   "image": "swipe/packs/canopy/chips/savannah_0996.jpg",
+   "area": "savannah",
+   "lat": 32.03747,
+   "lon": -81.063875,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 14.8,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 33.4
+  },
+  "savannah_0997": {
+   "image": "swipe/packs/canopy/chips/savannah_0997.jpg",
+   "area": "savannah",
+   "lat": 32.03747,
+   "lon": -81.060146,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 14.5,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 31.7
+  },
+  "savannah_1030": {
+   "image": "swipe/packs/canopy/chips/savannah_1030.jpg",
+   "area": "savannah",
+   "lat": 32.040632,
+   "lon": -81.086252,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 26.8,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 62.4
+  },
+  "savannah_1036": {
+   "image": "swipe/packs/canopy/chips/savannah_1036.jpg",
+   "area": "savannah",
+   "lat": 32.040632,
+   "lon": -81.063875,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 3.3,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 16.7
+  },
+  "savannah_1040": {
+   "image": "swipe/packs/canopy/chips/savannah_1040.jpg",
+   "area": "savannah",
+   "lat": 32.043794,
+   "lon": -81.198135,
+   "naip_date": "2023-10-09",
+   "canopy_pct": 56.1,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 80.5
+  },
+  "savannah_1041": {
+   "image": "swipe/packs/canopy/chips/savannah_1041.jpg",
+   "area": "savannah",
+   "lat": 32.043794,
+   "lon": -81.194406,
+   "naip_date": "2023-10-09",
+   "canopy_pct": 57.1,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 81.3
+  },
+  "savannah_1066": {
+   "image": "swipe/packs/canopy/chips/savannah_1066.jpg",
+   "area": "savannah",
+   "lat": 32.043794,
+   "lon": -81.10117,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 27.6,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 48.3
+  },
+  "savannah_1067": {
+   "image": "swipe/packs/canopy/chips/savannah_1067.jpg",
+   "area": "savannah",
+   "lat": 32.043794,
+   "lon": -81.09744,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 20.6,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 32.8
+  },
+  "savannah_1069": {
+   "image": "swipe/packs/canopy/chips/savannah_1069.jpg",
+   "area": "savannah",
+   "lat": 32.043794,
+   "lon": -81.089981,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 21.1,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 41.1
+  },
+  "savannah_1070": {
+   "image": "swipe/packs/canopy/chips/savannah_1070.jpg",
+   "area": "savannah",
+   "lat": 32.043794,
+   "lon": -81.086252,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 21.6,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 52.1
+  },
+  "savannah_1076": {
+   "image": "swipe/packs/canopy/chips/savannah_1076.jpg",
+   "area": "savannah",
+   "lat": 32.043794,
+   "lon": -81.063875,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 16.8,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 37.8
+  },
+  "savannah_1083": {
+   "image": "swipe/packs/canopy/chips/savannah_1083.jpg",
+   "area": "savannah",
+   "lat": 32.046957,
+   "lon": -81.186947,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 33.2,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 59.7
+  },
+  "savannah_1092": {
+   "image": "swipe/packs/canopy/chips/savannah_1092.jpg",
+   "area": "savannah",
+   "lat": 32.046957,
+   "lon": -81.153382,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 46.1,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 63.6
+  },
+  "savannah_1097": {
+   "image": "swipe/packs/canopy/chips/savannah_1097.jpg",
+   "area": "savannah",
+   "lat": 32.046957,
+   "lon": -81.134735,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 29.0,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 40.8
+  },
+  "savannah_1107": {
+   "image": "swipe/packs/canopy/chips/savannah_1107.jpg",
+   "area": "savannah",
+   "lat": 32.046957,
+   "lon": -81.09744,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 27.7,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 46.3
+  },
+  "savannah_1115": {
+   "image": "swipe/packs/canopy/chips/savannah_1115.jpg",
+   "area": "savannah",
+   "lat": 32.046957,
+   "lon": -81.067605,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 19.8,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 34.4
+  },
+  "savannah_1123": {
+   "image": "swipe/packs/canopy/chips/savannah_1123.jpg",
+   "area": "savannah",
+   "lat": 32.050119,
+   "lon": -81.186947,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 67.2,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 66.9
+  },
+  "savannah_1135": {
+   "image": "swipe/packs/canopy/chips/savannah_1135.jpg",
+   "area": "savannah",
+   "lat": 32.050119,
+   "lon": -81.142194,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 34.3,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 50.9
+  },
+  "savannah_1137": {
+   "image": "swipe/packs/canopy/chips/savannah_1137.jpg",
+   "area": "savannah",
+   "lat": 32.050119,
+   "lon": -81.134735,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 28.4,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 55.2
+  },
+  "savannah_1147": {
+   "image": "swipe/packs/canopy/chips/savannah_1147.jpg",
+   "area": "savannah",
+   "lat": 32.050119,
+   "lon": -81.09744,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 27.5,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 54.5
+  },
+  "savannah_1149": {
+   "image": "swipe/packs/canopy/chips/savannah_1149.jpg",
+   "area": "savannah",
+   "lat": 32.050119,
+   "lon": -81.089981,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 23.2,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 50.6
+  },
+  "savannah_1154": {
+   "image": "swipe/packs/canopy/chips/savannah_1154.jpg",
+   "area": "savannah",
+   "lat": 32.050119,
+   "lon": -81.071334,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 37.6,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 58.7
+  },
+  "savannah_1163": {
+   "image": "swipe/packs/canopy/chips/savannah_1163.jpg",
+   "area": "savannah",
+   "lat": 32.053281,
+   "lon": -81.186947,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 74.5,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 95.9
+  },
+  "savannah_1174": {
+   "image": "swipe/packs/canopy/chips/savannah_1174.jpg",
+   "area": "savannah",
+   "lat": 32.053281,
+   "lon": -81.145923,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 13.5,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 23.7
+  },
+  "savannah_1175": {
+   "image": "swipe/packs/canopy/chips/savannah_1175.jpg",
+   "area": "savannah",
+   "lat": 32.053281,
+   "lon": -81.142194,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 14.4,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 18.9
+  },
+  "savannah_1189": {
+   "image": "swipe/packs/canopy/chips/savannah_1189.jpg",
+   "area": "savannah",
+   "lat": 32.053281,
+   "lon": -81.089981,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 22.0,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 48.3
+  },
+  "savannah_1204": {
+   "image": "swipe/packs/canopy/chips/savannah_1204.jpg",
+   "area": "savannah",
+   "lat": 32.056443,
+   "lon": -81.183218,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 72.3,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 92.1
+  },
+  "savannah_1231": {
+   "image": "swipe/packs/canopy/chips/savannah_1231.jpg",
+   "area": "savannah",
+   "lat": 32.056443,
+   "lon": -81.082523,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 19.6,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 40.9
+  },
+  "savannah_1266": {
+   "image": "swipe/packs/canopy/chips/savannah_1266.jpg",
+   "area": "savannah",
+   "lat": 32.059605,
+   "lon": -81.10117,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 12.0,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 39.9
+  },
+  "savannah_1267": {
+   "image": "swipe/packs/canopy/chips/savannah_1267.jpg",
+   "area": "savannah",
+   "lat": 32.059605,
+   "lon": -81.09744,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 8.8,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 34.7
+  },
+  "savannah_1268": {
+   "image": "swipe/packs/canopy/chips/savannah_1268.jpg",
+   "area": "savannah",
+   "lat": 32.059605,
+   "lon": -81.093711,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 14.3,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 31.8
+  },
+  "savannah_1269": {
+   "image": "swipe/packs/canopy/chips/savannah_1269.jpg",
+   "area": "savannah",
+   "lat": 32.059605,
+   "lon": -81.089981,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 19.2,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 37.2
+  },
+  "savannah_1270": {
+   "image": "swipe/packs/canopy/chips/savannah_1270.jpg",
+   "area": "savannah",
+   "lat": 32.059605,
+   "lon": -81.086252,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 17.7,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 42.7
+  },
+  "savannah_1271": {
+   "image": "swipe/packs/canopy/chips/savannah_1271.jpg",
+   "area": "savannah",
+   "lat": 32.059605,
+   "lon": -81.082523,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 14.1,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 37.9
+  },
+  "savannah_1283": {
+   "image": "swipe/packs/canopy/chips/savannah_1283.jpg",
+   "area": "savannah",
+   "lat": 32.062767,
+   "lon": -81.186947,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 83.5,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 92.2
+  },
+  "savannah_1324": {
+   "image": "swipe/packs/canopy/chips/savannah_1324.jpg",
+   "area": "savannah",
+   "lat": 32.065929,
+   "lon": -81.183218,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 87.1,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 91.1
+  },
+  "savannah_1405": {
+   "image": "swipe/packs/canopy/chips/savannah_1405.jpg",
+   "area": "savannah",
+   "lat": 32.072253,
+   "lon": -81.179488,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 7.6,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 10.7
+  },
+  "savannah_1446": {
+   "image": "swipe/packs/canopy/chips/savannah_1446.jpg",
+   "area": "savannah",
+   "lat": 32.075415,
+   "lon": -81.175759,
+   "naip_date": "2023-10-17",
+   "canopy_pct": 37.0,
+   "canopy_src": "USFS TCC 2023",
+   "ccap_tree_pct": 67.4
+  }
+ },
+ "pairs": [
+  {
+   "id": "tc-001",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_1174",
+   "right": "savannah_0155",
+   "answer": "right",
+   "gap": 59.3
+  },
+  {
+   "id": "tc-002",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_0996",
+   "right": "savannah_0148",
+   "answer": "right",
+   "gap": 25.1
+  },
+  {
+   "id": "tc-003",
+   "area": "ms_coast",
+   "gold": false,
+   "left": "ms_coast_0275",
+   "right": "ms_coast_0631",
+   "answer": "right",
+   "gap": 24.9
+  },
+  {
+   "id": "tc-004",
+   "area": "atlanta",
+   "gold": false,
+   "left": "atlanta_1545",
+   "right": "atlanta_1464",
+   "answer": "right",
+   "gap": 20.4
+  },
+  {
+   "id": "tc-005",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_0398",
+   "right": "atlanta_0998",
+   "answer": "left",
+   "gap": 32.0
+  },
+  {
+   "id": "tc-006",
+   "area": "ms_coast",
+   "gold": false,
+   "left": "ms_coast_0845",
+   "right": "ms_coast_0102",
+   "answer": "right",
+   "gap": 16.8
+  },
+  {
+   "id": "tc-007",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_0149",
+   "right": "savannah_1067",
+   "answer": "left",
+   "gap": 31.9
+  },
+  {
+   "id": "tc-008",
+   "area": "savannah",
+   "gold": false,
+   "left": "savannah_0189",
+   "right": "savannah_1107",
+   "answer": "right",
+   "gap": 15.3
+  },
+  {
+   "id": "tc-009",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_0424",
+   "right": "atlanta_0074",
+   "answer": "right",
+   "gap": 32.4
+  },
+  {
+   "id": "tc-010",
+   "area": "atlanta",
+   "gold": false,
+   "left": "atlanta_0749",
+   "right": "atlanta_0026",
+   "answer": "left",
+   "gap": 15.1
+  },
+  {
+   "id": "tc-011",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_0201",
+   "right": "atlanta_0453",
+   "answer": "right",
+   "gap": 50.6
+  },
+  {
+   "id": "tc-012",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_0969",
+   "right": "atlanta_0544",
+   "answer": "right",
+   "gap": 25.5
+  },
+  {
+   "id": "tc-013",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_0836",
+   "right": "savannah_0235",
+   "answer": "right",
+   "gap": 75.3
+  },
+  {
+   "id": "tc-014",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_0507",
+   "right": "atlanta_1132",
+   "answer": "right",
+   "gap": 48.4
+  },
+  {
+   "id": "tc-015",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0276",
+   "right": "ms_coast_0733",
+   "answer": "right",
+   "gap": 31.0
+  },
+  {
+   "id": "tc-016",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_1189",
+   "right": "savannah_1123",
+   "answer": "right",
+   "gap": 45.2
+  },
+  {
+   "id": "tc-017",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_1091",
+   "right": "atlanta_0566",
+   "answer": "left",
+   "gap": 35.8
+  },
+  {
+   "id": "tc-018",
+   "area": "savannah",
+   "gold": false,
+   "left": "savannah_0753",
+   "right": "savannah_0755",
+   "answer": "right",
+   "gap": 16.6
+  },
+  {
+   "id": "tc-019",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0354",
+   "right": "ms_coast_0438",
+   "answer": "right",
+   "gap": 25.3
+  },
+  {
+   "id": "tc-020",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_0954",
+   "right": "savannah_0151",
+   "answer": "right",
+   "gap": 65.7
+  },
+  {
+   "id": "tc-021",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0889",
+   "right": "ms_coast_0295",
+   "answer": "left",
+   "gap": 44.2
+  },
+  {
+   "id": "tc-022",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_0830",
+   "right": "savannah_1266",
+   "answer": "left",
+   "gap": 30.1
+  },
+  {
+   "id": "tc-023",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_0909",
+   "right": "savannah_0099",
+   "answer": "right",
+   "gap": 28.0
+  },
+  {
+   "id": "tc-024",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_0174",
+   "right": "savannah_0155",
+   "answer": "right",
+   "gap": 49.0
+  },
+  {
+   "id": "tc-025",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0301",
+   "right": "ms_coast_0193",
+   "answer": "left",
+   "gap": 49.0
+  },
+  {
+   "id": "tc-026",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0266",
+   "right": "ms_coast_0327",
+   "answer": "left",
+   "gap": 83.2
+  },
+  {
+   "id": "tc-027",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_0511",
+   "right": "atlanta_0414",
+   "answer": "left",
+   "gap": 29.7
+  },
+  {
+   "id": "tc-028",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_1405",
+   "right": "savannah_0155",
+   "answer": "right",
+   "gap": 65.2
+  },
+  {
+   "id": "tc-029",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0547",
+   "right": "ms_coast_1027",
+   "answer": "right",
+   "gap": 60.5
+  },
+  {
+   "id": "tc-030",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_0794",
+   "right": "savannah_1041",
+   "answer": "right",
+   "gap": 27.4
+  },
+  {
+   "id": "tc-031",
+   "area": "ms_coast",
+   "gold": false,
+   "left": "ms_coast_0547",
+   "right": "ms_coast_0849",
+   "answer": "right",
+   "gap": 22.1
+  },
+  {
+   "id": "tc-032",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_0064",
+   "right": "atlanta_0060",
+   "answer": "right",
+   "gap": 29.8
+  },
+  {
+   "id": "tc-033",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_0674",
+   "right": "atlanta_0381",
+   "answer": "left",
+   "gap": 57.8
+  },
+  {
+   "id": "tc-034",
+   "area": "ms_coast",
+   "gold": false,
+   "left": "ms_coast_0161",
+   "right": "ms_coast_0797",
+   "answer": "left",
+   "gap": 23.7
+  },
+  {
+   "id": "tc-035",
+   "area": "savannah",
+   "gold": false,
+   "left": "savannah_0912",
+   "right": "savannah_0992",
+   "answer": "right",
+   "gap": 15.5
+  },
+  {
+   "id": "tc-036",
+   "area": "atlanta",
+   "gold": false,
+   "left": "atlanta_0822",
+   "right": "atlanta_0404",
+   "answer": "right",
+   "gap": 16.0
+  },
+  {
+   "id": "tc-037",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_0502",
+   "right": "atlanta_1160",
+   "answer": "right",
+   "gap": 51.9
+  },
+  {
+   "id": "tc-038",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_0551",
+   "right": "savannah_1123",
+   "answer": "right",
+   "gap": 34.7
+  },
+  {
+   "id": "tc-039",
+   "area": "savannah",
+   "gold": false,
+   "left": "savannah_0096",
+   "right": "savannah_1446",
+   "answer": "right",
+   "gap": 18.1
+  },
+  {
+   "id": "tc-040",
+   "area": "atlanta",
+   "gold": false,
+   "left": "atlanta_0537",
+   "right": "atlanta_0981",
+   "answer": "left",
+   "gap": 24.1
+  },
+  {
+   "id": "tc-041",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_1163",
+   "right": "savannah_0792",
+   "answer": "left",
+   "gap": 43.0
+  },
+  {
+   "id": "tc-042",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0825",
+   "right": "ms_coast_0908",
+   "answer": "right",
+   "gap": 64.8
+  },
+  {
+   "id": "tc-043",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0265",
+   "right": "ms_coast_0256",
+   "answer": "left",
+   "gap": 33.1
+  },
+  {
+   "id": "tc-044",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0470",
+   "right": "ms_coast_0982",
+   "answer": "right",
+   "gap": 56.3
+  },
+  {
+   "id": "tc-045",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_1324",
+   "right": "savannah_0830",
+   "answer": "left",
+   "gap": 45.0
+  },
+  {
+   "id": "tc-046",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_0830",
+   "right": "savannah_0997",
+   "answer": "left",
+   "gap": 27.6
+  },
+  {
+   "id": "tc-047",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_0306",
+   "right": "savannah_0271",
+   "answer": "right",
+   "gap": 32.7
+  },
+  {
+   "id": "tc-048",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_0195",
+   "right": "savannah_1271",
+   "answer": "left",
+   "gap": 76.6
+  },
+  {
+   "id": "tc-049",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_0824",
+   "right": "atlanta_0768",
+   "answer": "right",
+   "gap": 26.0
+  },
+  {
+   "id": "tc-050",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_0272",
+   "right": "savannah_0189",
+   "answer": "left",
+   "gap": 33.8
+  },
+  {
+   "id": "tc-051",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0566",
+   "right": "ms_coast_0637",
+   "answer": "right",
+   "gap": 46.4
+  },
+  {
+   "id": "tc-052",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_0836",
+   "right": "savannah_0108",
+   "answer": "right",
+   "gap": 27.3
+  },
+  {
+   "id": "tc-053",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_0510",
+   "right": "savannah_0990",
+   "answer": "left",
+   "gap": 54.4
+  },
+  {
+   "id": "tc-054",
+   "area": "atlanta",
+   "gold": false,
+   "left": "atlanta_0066",
+   "right": "atlanta_1152",
+   "answer": "left",
+   "gap": 12.8
+  },
+  {
+   "id": "tc-055",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0244",
+   "right": "ms_coast_0878",
+   "answer": "right",
+   "gap": 52.9
+  },
+  {
+   "id": "tc-056",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_0502",
+   "right": "atlanta_0309",
+   "answer": "right",
+   "gap": 75.8
+  },
+  {
+   "id": "tc-057",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_0370",
+   "right": "atlanta_0514",
+   "answer": "right",
+   "gap": 37.9
+  },
+  {
+   "id": "tc-058",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_1030",
+   "right": "savannah_1204",
+   "answer": "right",
+   "gap": 45.5
+  },
+  {
+   "id": "tc-059",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_1003",
+   "right": "atlanta_0566",
+   "answer": "left",
+   "gap": 26.0
+  },
+  {
+   "id": "tc-060",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_0592",
+   "right": "savannah_0954",
+   "answer": "left",
+   "gap": 43.6
+  },
+  {
+   "id": "tc-061",
+   "area": "savannah",
+   "gold": false,
+   "left": "savannah_0061",
+   "right": "savannah_1189",
+   "answer": "left",
+   "gap": 17.2
+  },
+  {
+   "id": "tc-062",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_0726",
+   "right": "atlanta_1471",
+   "answer": "right",
+   "gap": 39.9
+  },
+  {
+   "id": "tc-063",
+   "area": "atlanta",
+   "gold": false,
+   "left": "atlanta_0440",
+   "right": "atlanta_0559",
+   "answer": "left",
+   "gap": 15.6
+  },
+  {
+   "id": "tc-064",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_0996",
+   "right": "savannah_0058",
+   "answer": "right",
+   "gap": 48.2
+  },
+  {
+   "id": "tc-065",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0566",
+   "right": "ms_coast_0038",
+   "answer": "left",
+   "gap": 39.1
+  },
+  {
+   "id": "tc-066",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0557",
+   "right": "ms_coast_0202",
+   "answer": "left",
+   "gap": 79.9
+  },
+  {
+   "id": "tc-067",
+   "area": "savannah",
+   "gold": false,
+   "left": "savannah_0056",
+   "right": "savannah_0909",
+   "answer": "left",
+   "gap": 18.5
+  },
+  {
+   "id": "tc-068",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_0528",
+   "right": "atlanta_0883",
+   "answer": "left",
+   "gap": 27.1
+  },
+  {
+   "id": "tc-069",
+   "area": "ms_coast",
+   "gold": false,
+   "left": "ms_coast_0442",
+   "right": "ms_coast_0891",
+   "answer": "right",
+   "gap": 20.5
+  },
+  {
+   "id": "tc-070",
+   "area": "savannah",
+   "gold": false,
+   "left": "savannah_1268",
+   "right": "savannah_0876",
+   "answer": "right",
+   "gap": 16.7
+  },
+  {
+   "id": "tc-071",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_0422",
+   "right": "atlanta_0740",
+   "answer": "right",
+   "gap": 33.7
+  },
+  {
+   "id": "tc-072",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_0848",
+   "right": "atlanta_0299",
+   "answer": "left",
+   "gap": 51.2
+  },
+  {
+   "id": "tc-073",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_1405",
+   "right": "savannah_0386",
+   "answer": "right",
+   "gap": 29.6
+  },
+  {
+   "id": "tc-074",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0781",
+   "right": "ms_coast_1033",
+   "answer": "left",
+   "gap": 58.6
+  },
+  {
+   "id": "tc-075",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_0195",
+   "right": "savannah_0946",
+   "answer": "left",
+   "gap": 65.1
+  },
+  {
+   "id": "tc-076",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_1279",
+   "right": "atlanta_0458",
+   "answer": "left",
+   "gap": 41.8
+  },
+  {
+   "id": "tc-077",
+   "area": "savannah",
+   "gold": false,
+   "left": "savannah_0058",
+   "right": "savannah_0061",
+   "answer": "left",
+   "gap": 23.8
+  },
+  {
+   "id": "tc-078",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_0333",
+   "right": "atlanta_0515",
+   "answer": "right",
+   "gap": 26.5
+  },
+  {
+   "id": "tc-079",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_0915",
+   "right": "savannah_0911",
+   "answer": "right",
+   "gap": 47.1
+  },
+  {
+   "id": "tc-080",
+   "area": "atlanta",
+   "gold": false,
+   "left": "atlanta_0968",
+   "right": "atlanta_1529",
+   "answer": "right",
+   "gap": 17.1
+  },
+  {
+   "id": "tc-081",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_1074",
+   "right": "atlanta_1595",
+   "answer": "left",
+   "gap": 35.1
+  },
+  {
+   "id": "tc-082",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_0633",
+   "right": "savannah_0354",
+   "answer": "left",
+   "gap": 25.8
+  },
+  {
+   "id": "tc-083",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_0711",
+   "right": "savannah_1036",
+   "answer": "left",
+   "gap": 28.0
+  },
+  {
+   "id": "tc-084",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0831",
+   "right": "ms_coast_0574",
+   "answer": "right",
+   "gap": 25.0
+  },
+  {
+   "id": "tc-085",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_0755",
+   "right": "savannah_1204",
+   "answer": "right",
+   "gap": 41.8
+  },
+  {
+   "id": "tc-086",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0264",
+   "right": "ms_coast_0741",
+   "answer": "right",
+   "gap": 38.3
+  },
+  {
+   "id": "tc-087",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0499",
+   "right": "ms_coast_0262",
+   "answer": "left",
+   "gap": 26.5
+  },
+  {
+   "id": "tc-088",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_1339",
+   "right": "atlanta_0402",
+   "answer": "left",
+   "gap": 40.0
+  },
+  {
+   "id": "tc-089",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_0013",
+   "right": "savannah_0155",
+   "answer": "right",
+   "gap": 43.4
+  },
+  {
+   "id": "tc-090",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0706",
+   "right": "ms_coast_0927",
+   "answer": "left",
+   "gap": 47.4
+  },
+  {
+   "id": "tc-091",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_1027",
+   "right": "ms_coast_0022",
+   "answer": "left",
+   "gap": 33.2
+  },
+  {
+   "id": "tc-092",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_1040",
+   "right": "savannah_1097",
+   "answer": "left",
+   "gap": 27.1
+  },
+  {
+   "id": "tc-093",
+   "area": "ms_coast",
+   "gold": false,
+   "left": "ms_coast_0943",
+   "right": "ms_coast_0266",
+   "answer": "right",
+   "gap": 22.2
+  },
+  {
+   "id": "tc-094",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_0151",
+   "right": "savannah_1135",
+   "answer": "left",
+   "gap": 45.1
+  },
+  {
+   "id": "tc-095",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_0510",
+   "right": "savannah_1405",
+   "answer": "left",
+   "gap": 72.7
+  },
+  {
+   "id": "tc-096",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_0389",
+   "right": "atlanta_1389",
+   "answer": "right",
+   "gap": 25.3
+  },
+  {
+   "id": "tc-097",
+   "area": "ms_coast",
+   "gold": false,
+   "left": "ms_coast_0564",
+   "right": "ms_coast_0038",
+   "answer": "left",
+   "gap": 17.6
+  },
+  {
+   "id": "tc-098",
+   "area": "atlanta",
+   "gold": false,
+   "left": "atlanta_0230",
+   "right": "atlanta_1092",
+   "answer": "right",
+   "gap": 24.2
+  },
+  {
+   "id": "tc-099",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_1437",
+   "right": "atlanta_0425",
+   "answer": "left",
+   "gap": 35.4
+  },
+  {
+   "id": "tc-100",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_0673",
+   "right": "savannah_1147",
+   "answer": "left",
+   "gap": 26.2
+  },
+  {
+   "id": "tc-101",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_0876",
+   "right": "savannah_0271",
+   "answer": "right",
+   "gap": 33.9
+  },
+  {
+   "id": "tc-102",
+   "area": "atlanta",
+   "gold": false,
+   "left": "atlanta_0713",
+   "right": "atlanta_0367",
+   "answer": "right",
+   "gap": 13.1
+  },
+  {
+   "id": "tc-103",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0785",
+   "right": "ms_coast_0116",
+   "answer": "right",
+   "gap": 64.3
+  },
+  {
+   "id": "tc-104",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_0412",
+   "right": "atlanta_0989",
+   "answer": "right",
+   "gap": 26.1
+  },
+  {
+   "id": "tc-105",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_0201",
+   "right": "atlanta_0559",
+   "answer": "right",
+   "gap": 32.4
+  },
+  {
+   "id": "tc-106",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_0291",
+   "right": "atlanta_0082",
+   "answer": "right",
+   "gap": 46.1
+  },
+  {
+   "id": "tc-107",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_0118",
+   "right": "atlanta_0309",
+   "answer": "right",
+   "gap": 27.8
+  },
+  {
+   "id": "tc-108",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_0309",
+   "right": "atlanta_1127",
+   "answer": "left",
+   "gap": 60.7
+  },
+  {
+   "id": "tc-109",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_1231",
+   "right": "savannah_1283",
+   "answer": "right",
+   "gap": 63.9
+  },
+  {
+   "id": "tc-110",
+   "area": "savannah",
+   "gold": false,
+   "left": "savannah_0951",
+   "right": "savannah_1115",
+   "answer": "left",
+   "gap": 10.0
+  },
+  {
+   "id": "tc-111",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_0883",
+   "right": "atlanta_1395",
+   "answer": "right",
+   "gap": 52.5
+  },
+  {
+   "id": "tc-112",
+   "area": "savannah",
+   "gold": false,
+   "left": "savannah_0230",
+   "right": "savannah_1154",
+   "answer": "left",
+   "gap": 21.4
+  },
+  {
+   "id": "tc-113",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0276",
+   "right": "ms_coast_0438",
+   "answer": "right",
+   "gap": 66.8
+  },
+  {
+   "id": "tc-114",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_0062",
+   "right": "atlanta_0767",
+   "answer": "right",
+   "gap": 45.1
+  },
+  {
+   "id": "tc-115",
+   "area": "savannah",
+   "gold": false,
+   "left": "savannah_0991",
+   "right": "savannah_0176",
+   "answer": "right",
+   "gap": 13.4
+  },
+  {
+   "id": "tc-116",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0443",
+   "right": "ms_coast_0911",
+   "answer": "right",
+   "gap": 55.7
+  },
+  {
+   "id": "tc-117",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_1186",
+   "right": "atlanta_1394",
+   "answer": "right",
+   "gap": 34.5
+  },
+  {
+   "id": "tc-118",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0535",
+   "right": "ms_coast_0244",
+   "answer": "left",
+   "gap": 52.3
+  },
+  {
+   "id": "tc-119",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0555",
+   "right": "ms_coast_0718",
+   "answer": "left",
+   "gap": 39.5
+  },
+  {
+   "id": "tc-120",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_0235",
+   "right": "savannah_0753",
+   "answer": "left",
+   "gap": 70.3
+  },
+  {
+   "id": "tc-121",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_0891",
+   "right": "atlanta_0108",
+   "answer": "right",
+   "gap": 46.3
+  },
+  {
+   "id": "tc-122",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0708",
+   "right": "ms_coast_0835",
+   "answer": "left",
+   "gap": 41.8
+  },
+  {
+   "id": "tc-123",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_1124",
+   "right": "atlanta_0507",
+   "answer": "left",
+   "gap": 57.5
+  },
+  {
+   "id": "tc-124",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_0595",
+   "right": "savannah_1041",
+   "answer": "right",
+   "gap": 26.0
+  },
+  {
+   "id": "tc-125",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_1175",
+   "right": "savannah_0593",
+   "answer": "right",
+   "gap": 31.7
+  },
+  {
+   "id": "tc-126",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_0145",
+   "right": "atlanta_1021",
+   "answer": "left",
+   "gap": 49.5
+  },
+  {
+   "id": "tc-127",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_0151",
+   "right": "savannah_0634",
+   "answer": "left",
+   "gap": 47.3
+  },
+  {
+   "id": "tc-128",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_0110",
+   "right": "savannah_0996",
+   "answer": "left",
+   "gap": 71.3
+  },
+  {
+   "id": "tc-129",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_0916",
+   "right": "atlanta_1474",
+   "answer": "right",
+   "gap": 51.2
+  },
+  {
+   "id": "tc-130",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0255",
+   "right": "ms_coast_0047",
+   "answer": "right",
+   "gap": 27.6
+  },
+  {
+   "id": "tc-131",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_0916",
+   "right": "atlanta_0119",
+   "answer": "right",
+   "gap": 40.5
+  },
+  {
+   "id": "tc-132",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_0059",
+   "right": "savannah_0595",
+   "answer": "left",
+   "gap": 29.2
+  },
+  {
+   "id": "tc-133",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_0074",
+   "right": "savannah_0952",
+   "answer": "left",
+   "gap": 58.3
+  },
+  {
+   "id": "tc-134",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_1224",
+   "right": "atlanta_0554",
+   "answer": "left",
+   "gap": 31.7
+  },
+  {
+   "id": "tc-135",
+   "area": "ms_coast",
+   "gold": false,
+   "left": "ms_coast_0995",
+   "right": "ms_coast_0704",
+   "answer": "right",
+   "gap": 16.9
+  },
+  {
+   "id": "tc-136",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_1188",
+   "right": "atlanta_0299",
+   "answer": "left",
+   "gap": 41.9
+  },
+  {
+   "id": "tc-137",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_0575",
+   "right": "atlanta_0506",
+   "answer": "left",
+   "gap": 40.0
+  },
+  {
+   "id": "tc-138",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_0057",
+   "right": "savannah_1405",
+   "answer": "left",
+   "gap": 51.3
+  },
+  {
+   "id": "tc-139",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0232",
+   "right": "ms_coast_1044",
+   "answer": "left",
+   "gap": 77.3
+  },
+  {
+   "id": "tc-140",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_0674",
+   "right": "atlanta_0141",
+   "answer": "left",
+   "gap": 27.0
+  },
+  {
+   "id": "tc-141",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_1044",
+   "right": "ms_coast_0629",
+   "answer": "right",
+   "gap": 44.1
+  },
+  {
+   "id": "tc-142",
+   "area": "ms_coast",
+   "gold": false,
+   "left": "ms_coast_0708",
+   "right": "ms_coast_0846",
+   "answer": "left",
+   "gap": 19.0
+  },
+  {
+   "id": "tc-143",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_1041",
+   "right": "savannah_0915",
+   "answer": "left",
+   "gap": 35.6
+  },
+  {
+   "id": "tc-144",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_0954",
+   "right": "savannah_0632",
+   "answer": "right",
+   "gap": 37.4
+  },
+  {
+   "id": "tc-145",
+   "area": "ms_coast",
+   "gold": false,
+   "left": "ms_coast_1007",
+   "right": "ms_coast_0389",
+   "answer": "right",
+   "gap": 14.9
+  },
+  {
+   "id": "tc-146",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_1324",
+   "right": "savannah_0313",
+   "answer": "left",
+   "gap": 56.4
+  },
+  {
+   "id": "tc-147",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_0011",
+   "right": "savannah_0058",
+   "answer": "right",
+   "gap": 32.8
+  },
+  {
+   "id": "tc-148",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0262",
+   "right": "ms_coast_0809",
+   "answer": "right",
+   "gap": 34.0
+  },
+  {
+   "id": "tc-149",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0835",
+   "right": "ms_coast_0424",
+   "answer": "left",
+   "gap": 26.5
+  },
+  {
+   "id": "tc-150",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_1092",
+   "right": "atlanta_0736",
+   "answer": "left",
+   "gap": 37.5
+  },
+  {
+   "id": "tc-151",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_0756",
+   "right": "savannah_1405",
+   "answer": "left",
+   "gap": 27.8
+  },
+  {
+   "id": "tc-152",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_0074",
+   "right": "savannah_0755",
+   "answer": "left",
+   "gap": 58.2
+  },
+  {
+   "id": "tc-153",
+   "area": "savannah",
+   "gold": false,
+   "left": "savannah_0951",
+   "right": "savannah_1271",
+   "answer": "left",
+   "gap": 15.7
+  },
+  {
+   "id": "tc-154",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_0951",
+   "right": "savannah_0911",
+   "answer": "right",
+   "gap": 38.8
+  },
+  {
+   "id": "tc-155",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_1542",
+   "right": "atlanta_0925",
+   "answer": "left",
+   "gap": 28.9
+  },
+  {
+   "id": "tc-156",
+   "area": "ms_coast",
+   "gold": false,
+   "left": "ms_coast_1008",
+   "right": "ms_coast_1010",
+   "answer": "right",
+   "gap": 17.3
+  },
+  {
+   "id": "tc-157",
+   "area": "savannah",
+   "gold": false,
+   "left": "savannah_1174",
+   "right": "savannah_0178",
+   "answer": "right",
+   "gap": 23.0
+  },
+  {
+   "id": "tc-158",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_1021",
+   "right": "atlanta_0309",
+   "answer": "right",
+   "gap": 71.2
+  },
+  {
+   "id": "tc-159",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_1067",
+   "right": "savannah_0151",
+   "answer": "right",
+   "gap": 58.8
+  },
+  {
+   "id": "tc-160",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0845",
+   "right": "ms_coast_0767",
+   "answer": "right",
+   "gap": 29.5
+  },
+  {
+   "id": "tc-161",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0498",
+   "right": "ms_coast_0286",
+   "answer": "right",
+   "gap": 38.1
+  },
+  {
+   "id": "tc-162",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0159",
+   "right": "ms_coast_0176",
+   "answer": "left",
+   "gap": 39.7
+  },
+  {
+   "id": "tc-163",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_1478",
+   "right": "atlanta_0463",
+   "answer": "left",
+   "gap": 25.8
+  },
+  {
+   "id": "tc-164",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_1132",
+   "right": "atlanta_0158",
+   "answer": "left",
+   "gap": 46.9
+  },
+  {
+   "id": "tc-165",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0874",
+   "right": "ms_coast_0759",
+   "answer": "left",
+   "gap": 32.4
+  },
+  {
+   "id": "tc-166",
+   "area": "ms_coast",
+   "gold": false,
+   "left": "ms_coast_0057",
+   "right": "ms_coast_0681",
+   "answer": "left",
+   "gap": 15.7
+  },
+  {
+   "id": "tc-167",
+   "area": "ms_coast",
+   "gold": false,
+   "left": "ms_coast_0539",
+   "right": "ms_coast_0880",
+   "answer": "left",
+   "gap": 13.9
+  },
+  {
+   "id": "tc-168",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_1083",
+   "right": "savannah_0059",
+   "answer": "right",
+   "gap": 27.1
+  },
+  {
+   "id": "tc-169",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0653",
+   "right": "ms_coast_0769",
+   "answer": "right",
+   "gap": 37.1
+  },
+  {
+   "id": "tc-170",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_0374",
+   "right": "atlanta_0309",
+   "answer": "right",
+   "gap": 55.4
+  },
+  {
+   "id": "tc-171",
+   "area": "savannah",
+   "gold": false,
+   "left": "savannah_0137",
+   "right": "savannah_0675",
+   "answer": "right",
+   "gap": 11.2
+  },
+  {
+   "id": "tc-172",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_0230",
+   "right": "savannah_1066",
+   "answer": "left",
+   "gap": 31.4
+  },
+  {
+   "id": "tc-173",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_0111",
+   "right": "savannah_0019",
+   "answer": "left",
+   "gap": 25.5
+  },
+  {
+   "id": "tc-174",
+   "area": "ms_coast",
+   "gold": false,
+   "left": "ms_coast_0884",
+   "right": "ms_coast_0680",
+   "answer": "left",
+   "gap": 15.3
+  },
+  {
+   "id": "tc-175",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_0333",
+   "right": "atlanta_1356",
+   "answer": "right",
+   "gap": 30.6
+  },
+  {
+   "id": "tc-176",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_0279",
+   "right": "atlanta_1102",
+   "answer": "right",
+   "gap": 25.6
+  },
+  {
+   "id": "tc-177",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0515",
+   "right": "ms_coast_0935",
+   "answer": "right",
+   "gap": 39.6
+  },
+  {
+   "id": "tc-178",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_0726",
+   "right": "atlanta_1175",
+   "answer": "right",
+   "gap": 26.8
+  },
+  {
+   "id": "tc-179",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0053",
+   "right": "ms_coast_0826",
+   "answer": "left",
+   "gap": 40.4
+  },
+  {
+   "id": "tc-180",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_1123",
+   "right": "savannah_0833",
+   "answer": "left",
+   "gap": 43.9
+  },
+  {
+   "id": "tc-181",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0878",
+   "right": "ms_coast_0256",
+   "answer": "left",
+   "gap": 37.5
+  },
+  {
+   "id": "tc-182",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_1137",
+   "right": "atlanta_0580",
+   "answer": "left",
+   "gap": 26.7
+  },
+  {
+   "id": "tc-183",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_0381",
+   "right": "atlanta_0313",
+   "answer": "right",
+   "gap": 48.3
+  },
+  {
+   "id": "tc-184",
+   "area": "ms_coast",
+   "gold": false,
+   "left": "ms_coast_0797",
+   "right": "ms_coast_0865",
+   "answer": "left",
+   "gap": 24.6
+  },
+  {
+   "id": "tc-185",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0578",
+   "right": "ms_coast_0032",
+   "answer": "left",
+   "gap": 47.1
+  },
+  {
+   "id": "tc-186",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_1069",
+   "right": "savannah_0272",
+   "answer": "right",
+   "gap": 25.1
+  },
+  {
+   "id": "tc-187",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0546",
+   "right": "ms_coast_0901",
+   "answer": "right",
+   "gap": 27.2
+  },
+  {
+   "id": "tc-188",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0610",
+   "right": "ms_coast_0728",
+   "answer": "left",
+   "gap": 44.6
+  },
+  {
+   "id": "tc-189",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_1033",
+   "right": "ms_coast_0713",
+   "answer": "right",
+   "gap": 44.7
+  },
+  {
+   "id": "tc-190",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0261",
+   "right": "ms_coast_0630",
+   "answer": "right",
+   "gap": 36.0
+  },
+  {
+   "id": "tc-191",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0610",
+   "right": "ms_coast_0924",
+   "answer": "left",
+   "gap": 70.4
+  },
+  {
+   "id": "tc-192",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_0522",
+   "right": "atlanta_1021",
+   "answer": "left",
+   "gap": 38.9
+  },
+  {
+   "id": "tc-193",
+   "area": "atlanta",
+   "gold": false,
+   "left": "atlanta_0484",
+   "right": "atlanta_1123",
+   "answer": "right",
+   "gap": 18.3
+  },
+  {
+   "id": "tc-194",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0547",
+   "right": "ms_coast_0733",
+   "answer": "right",
+   "gap": 35.2
+  },
+  {
+   "id": "tc-195",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0470",
+   "right": "ms_coast_0845",
+   "answer": "right",
+   "gap": 27.0
+  },
+  {
+   "id": "tc-196",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_1595",
+   "right": "atlanta_1140",
+   "answer": "left",
+   "gap": 40.7
+  },
+  {
+   "id": "tc-197",
+   "area": "savannah",
+   "gold": false,
+   "left": "savannah_0756",
+   "right": "savannah_0828",
+   "answer": "left",
+   "gap": 19.3
+  },
+  {
+   "id": "tc-198",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0742",
+   "right": "ms_coast_0030",
+   "answer": "left",
+   "gap": 45.0
+  },
+  {
+   "id": "tc-199",
+   "area": "atlanta",
+   "gold": false,
+   "left": "atlanta_1542",
+   "right": "atlanta_1478",
+   "answer": "left",
+   "gap": 16.0
+  },
+  {
+   "id": "tc-200",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_0141",
+   "right": "atlanta_0458",
+   "answer": "left",
+   "gap": 30.9
+  },
+  {
+   "id": "tc-201",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0164",
+   "right": "ms_coast_0400",
+   "answer": "left",
+   "gap": 58.2
+  },
+  {
+   "id": "tc-202",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_0299",
+   "right": "atlanta_0365",
+   "answer": "right",
+   "gap": 44.1
+  },
+  {
+   "id": "tc-203",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_1070",
+   "right": "savannah_0018",
+   "answer": "right",
+   "gap": 56.9
+  },
+  {
+   "id": "tc-204",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0545",
+   "right": "ms_coast_0678",
+   "answer": "right",
+   "gap": 76.2
+  },
+  {
+   "id": "tc-205",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_0609",
+   "right": "atlanta_1266",
+   "answer": "right",
+   "gap": 29.4
+  },
+  {
+   "id": "tc-206",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0781",
+   "right": "ms_coast_0733",
+   "answer": "left",
+   "gap": 44.7
+  },
+  {
+   "id": "tc-207",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_1031",
+   "right": "ms_coast_0877",
+   "answer": "right",
+   "gap": 29.0
+  },
+  {
+   "id": "tc-208",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_1270",
+   "right": "savannah_0098",
+   "answer": "right",
+   "gap": 28.3
+  },
+  {
+   "id": "tc-209",
+   "area": "atlanta",
+   "gold": false,
+   "left": "atlanta_0968",
+   "right": "atlanta_0544",
+   "answer": "right",
+   "gap": 13.3
+  },
+  {
+   "id": "tc-210",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0046",
+   "right": "ms_coast_1031",
+   "answer": "left",
+   "gap": 30.4
+  },
+  {
+   "id": "tc-211",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_0459",
+   "right": "atlanta_1186",
+   "answer": "left",
+   "gap": 28.6
+  },
+  {
+   "id": "tc-212",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_0299",
+   "right": "atlanta_1518",
+   "answer": "right",
+   "gap": 49.6
+  },
+  {
+   "id": "tc-213",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_0989",
+   "right": "savannah_0149",
+   "answer": "right",
+   "gap": 32.9
+  },
+  {
+   "id": "tc-214",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0331",
+   "right": "ms_coast_0561",
+   "answer": "right",
+   "gap": 59.1
+  },
+  {
+   "id": "tc-215",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0069",
+   "right": "ms_coast_0741",
+   "answer": "right",
+   "gap": 74.9
+  },
+  {
+   "id": "tc-216",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0442",
+   "right": "ms_coast_0785",
+   "answer": "left",
+   "gap": 42.4
+  },
+  {
+   "id": "tc-217",
+   "area": "atlanta",
+   "gold": false,
+   "left": "atlanta_0740",
+   "right": "atlanta_1518",
+   "answer": "right",
+   "gap": 15.5
+  },
+  {
+   "id": "tc-218",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0499",
+   "right": "ms_coast_0704",
+   "answer": "right",
+   "gap": 26.0
+  },
+  {
+   "id": "tc-219",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_0148",
+   "right": "savannah_0909",
+   "answer": "left",
+   "gap": 32.0
+  },
+  {
+   "id": "tc-220",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_1324",
+   "right": "savannah_1036",
+   "answer": "left",
+   "gap": 83.8
+  },
+  {
+   "id": "tc-221",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_0989",
+   "right": "atlanta_0158",
+   "answer": "left",
+   "gap": 45.5
+  },
+  {
+   "id": "tc-222",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_0416",
+   "right": "atlanta_1339",
+   "answer": "right",
+   "gap": 27.5
+  },
+  {
+   "id": "tc-223",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_0632",
+   "right": "savannah_0388",
+   "answer": "left",
+   "gap": 26.4
+  },
+  {
+   "id": "tc-224",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0519",
+   "right": "ms_coast_0766",
+   "answer": "right",
+   "gap": 68.4
+  },
+  {
+   "id": "tc-225",
+   "area": "ms_coast",
+   "gold": false,
+   "left": "ms_coast_0741",
+   "right": "ms_coast_0219",
+   "answer": "left",
+   "gap": 17.6
+  },
+  {
+   "id": "tc-226",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0225",
+   "right": "ms_coast_0398",
+   "answer": "right",
+   "gap": 26.6
+  },
+  {
+   "id": "tc-227",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0232",
+   "right": "ms_coast_0860",
+   "answer": "left",
+   "gap": 47.1
+  },
+  {
+   "id": "tc-228",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_1266",
+   "right": "atlanta_0447",
+   "answer": "left",
+   "gap": 32.1
+  },
+  {
+   "id": "tc-229",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_0632",
+   "right": "savannah_0067",
+   "answer": "left",
+   "gap": 27.2
+  },
+  {
+   "id": "tc-230",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0292",
+   "right": "ms_coast_0908",
+   "answer": "right",
+   "gap": 66.8
+  },
+  {
+   "id": "tc-231",
+   "area": "atlanta",
+   "gold": false,
+   "left": "atlanta_0554",
+   "right": "atlanta_1517",
+   "answer": "right",
+   "gap": 19.2
+  },
+  {
+   "id": "tc-232",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0670",
+   "right": "ms_coast_0555",
+   "answer": "left",
+   "gap": 25.9
+  },
+  {
+   "id": "tc-233",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_1092",
+   "right": "savannah_1174",
+   "answer": "left",
+   "gap": 32.6
+  },
+  {
+   "id": "tc-234",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_1137",
+   "right": "atlanta_0725",
+   "answer": "left",
+   "gap": 41.5
+  },
+  {
+   "id": "tc-235",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0715",
+   "right": "ms_coast_1046",
+   "answer": "left",
+   "gap": 33.9
+  },
+  {
+   "id": "tc-236",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0582",
+   "right": "ms_coast_0059",
+   "answer": "left",
+   "gap": 56.0
+  },
+  {
+   "id": "tc-237",
+   "area": "savannah",
+   "gold": false,
+   "left": "savannah_0746",
+   "right": "savannah_0188",
+   "answer": "left",
+   "gap": 19.1
+  },
+  {
+   "id": "tc-238",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0986",
+   "right": "ms_coast_0741",
+   "answer": "right",
+   "gap": 78.6
+  },
+  {
+   "id": "tc-239",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_1267",
+   "right": "savannah_0272",
+   "answer": "right",
+   "gap": 37.4
+  },
+  {
+   "id": "tc-240",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_1069",
+   "right": "savannah_1204",
+   "answer": "right",
+   "gap": 51.2
+  },
+  {
+   "id": "tc-241",
+   "area": "ms_coast",
+   "gold": false,
+   "left": "ms_coast_0825",
+   "right": "ms_coast_0855",
+   "answer": "right",
+   "gap": 24.5
+  },
+  {
+   "id": "tc-242",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_0098",
+   "right": "savannah_0109",
+   "answer": "right",
+   "gap": 28.1
+  },
+  {
+   "id": "tc-243",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_0656",
+   "right": "atlanta_1052",
+   "answer": "right",
+   "gap": 30.3
+  },
+  {
+   "id": "tc-244",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_0756",
+   "right": "savannah_0867",
+   "answer": "left",
+   "gap": 31.9
+  },
+  {
+   "id": "tc-245",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0069",
+   "right": "ms_coast_0378",
+   "answer": "right",
+   "gap": 65.8
+  },
+  {
+   "id": "tc-246",
+   "area": "savannah",
+   "gold": false,
+   "left": "savannah_0832",
+   "right": "savannah_0178",
+   "answer": "right",
+   "gap": 12.8
+  },
+  {
+   "id": "tc-247",
+   "area": "atlanta",
+   "gold": false,
+   "left": "atlanta_0365",
+   "right": "atlanta_1055",
+   "answer": "right",
+   "gap": 12.1
+  },
+  {
+   "id": "tc-248",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_0149",
+   "right": "savannah_1149",
+   "answer": "left",
+   "gap": 29.3
+  },
+  {
+   "id": "tc-249",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0067",
+   "right": "ms_coast_0239",
+   "answer": "left",
+   "gap": 59.9
+  },
+  {
+   "id": "tc-250",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0398",
+   "right": "ms_coast_0239",
+   "answer": "left",
+   "gap": 75.1
+  },
+  {
+   "id": "tc-251",
+   "area": "atlanta",
+   "gold": false,
+   "left": "atlanta_1621",
+   "right": "atlanta_0367",
+   "answer": "right",
+   "gap": 21.0
+  },
+  {
+   "id": "tc-252",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0552",
+   "right": "ms_coast_0353",
+   "answer": "left",
+   "gap": 62.4
+  },
+  {
+   "id": "tc-253",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_0676",
+   "right": "savannah_0633",
+   "answer": "right",
+   "gap": 28.0
+  },
+  {
+   "id": "tc-254",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0067",
+   "right": "ms_coast_0195",
+   "answer": "left",
+   "gap": 58.6
+  },
+  {
+   "id": "tc-255",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_1269",
+   "right": "savannah_1041",
+   "answer": "right",
+   "gap": 37.9
+  },
+  {
+   "id": "tc-256",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_0081",
+   "right": "atlanta_1395",
+   "answer": "right",
+   "gap": 35.3
+  },
+  {
+   "id": "tc-257",
+   "area": "savannah",
+   "gold": false,
+   "left": "savannah_0431",
+   "right": "savannah_0098",
+   "answer": "right",
+   "gap": 12.8
+  },
+  {
+   "id": "tc-258",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_1139",
+   "right": "atlanta_0450",
+   "answer": "right",
+   "gap": 29.3
+  },
+  {
+   "id": "tc-259",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_1005",
+   "right": "atlanta_1537",
+   "answer": "left",
+   "gap": 28.0
+  },
+  {
+   "id": "tc-260",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0036",
+   "right": "ms_coast_0433",
+   "answer": "left",
+   "gap": 25.8
+  },
+  {
+   "id": "tc-261",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_0321",
+   "right": "atlanta_1195",
+   "answer": "left",
+   "gap": 39.8
+  },
+  {
+   "id": "tc-262",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0537",
+   "right": "ms_coast_0832",
+   "answer": "right",
+   "gap": 40.7
+  },
+  {
+   "id": "tc-263",
+   "area": "atlanta",
+   "gold": false,
+   "left": "atlanta_0163",
+   "right": "atlanta_0402",
+   "answer": "left",
+   "gap": 24.4
+  },
+  {
+   "id": "tc-264",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_0914",
+   "right": "atlanta_0414",
+   "answer": "left",
+   "gap": 29.5
+  },
+  {
+   "id": "tc-265",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0785",
+   "right": "ms_coast_0433",
+   "answer": "right",
+   "gap": 37.8
+  },
+  {
+   "id": "tc-266",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0684",
+   "right": "ms_coast_0865",
+   "answer": "left",
+   "gap": 61.4
+  },
+  {
+   "id": "tc-267",
+   "area": "atlanta",
+   "gold": false,
+   "left": "atlanta_1357",
+   "right": "atlanta_1241",
+   "answer": "right",
+   "gap": 13.7
+  },
+  {
+   "id": "tc-268",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_0916",
+   "right": "atlanta_0115",
+   "answer": "right",
+   "gap": 29.8
+  },
+  {
+   "id": "tc-269",
+   "area": "ms_coast",
+   "gold": false,
+   "left": "ms_coast_0316",
+   "right": "ms_coast_0498",
+   "answer": "left",
+   "gap": 20.4
+  },
+  {
+   "id": "tc-270",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_0278",
+   "right": "atlanta_1264",
+   "answer": "right",
+   "gap": 34.1
+  },
+  {
+   "id": "tc-271",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_1137",
+   "right": "savannah_0155",
+   "answer": "right",
+   "gap": 44.4
+  },
+  {
+   "id": "tc-272",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_0333",
+   "right": "atlanta_1102",
+   "answer": "right",
+   "gap": 27.6
+  },
+  {
+   "id": "tc-273",
+   "area": "atlanta",
+   "gold": false,
+   "left": "atlanta_1035",
+   "right": "atlanta_1224",
+   "answer": "right",
+   "gap": 16.0
+  },
+  {
+   "id": "tc-274",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0353",
+   "right": "ms_coast_0316",
+   "answer": "right",
+   "gap": 61.2
+  },
+  {
+   "id": "tc-275",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_0163",
+   "right": "atlanta_0510",
+   "answer": "left",
+   "gap": 25.1
+  },
+  {
+   "id": "tc-276",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_1052",
+   "right": "atlanta_0833",
+   "answer": "left",
+   "gap": 40.0
+  },
+  {
+   "id": "tc-277",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_0502",
+   "right": "atlanta_1366",
+   "answer": "right",
+   "gap": 57.9
+  },
+  {
+   "id": "tc-278",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0880",
+   "right": "ms_coast_0546",
+   "answer": "left",
+   "gap": 79.3
+  },
+  {
+   "id": "tc-279",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0086",
+   "right": "ms_coast_0025",
+   "answer": "right",
+   "gap": 39.2
+  },
+  {
+   "id": "tc-280",
+   "area": "savannah",
+   "gold": false,
+   "left": "savannah_1076",
+   "right": "savannah_0956",
+   "answer": "right",
+   "gap": 11.8
+  },
+  {
+   "id": "tc-281",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_0679",
+   "right": "atlanta_0816",
+   "answer": "left",
+   "gap": 30.5
+  },
+  {
+   "id": "tc-282",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_0155",
+   "right": "savannah_1066",
+   "answer": "left",
+   "gap": 45.2
+  },
+  {
+   "id": "tc-283",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_1267",
+   "right": "savannah_0675",
+   "answer": "right",
+   "gap": 30.6
+  },
+  {
+   "id": "tc-284",
+   "area": "savannah",
+   "gold": false,
+   "left": "savannah_0178",
+   "right": "savannah_0388",
+   "answer": "left",
+   "gap": 11.8
+  },
+  {
+   "id": "tc-285",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_1283",
+   "right": "savannah_0828",
+   "answer": "left",
+   "gap": 67.4
+  },
+  {
+   "id": "tc-286",
+   "area": "atlanta",
+   "gold": false,
+   "left": "atlanta_1055",
+   "right": "atlanta_0115",
+   "answer": "left",
+   "gap": 11.0
+  },
+  {
+   "id": "tc-287",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_1204",
+   "right": "savannah_0914",
+   "answer": "left",
+   "gap": 52.9
+  },
+  {
+   "id": "tc-288",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_0059",
+   "right": "savannah_0188",
+   "answer": "left",
+   "gap": 48.6
+  },
+  {
+   "id": "tc-289",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0798",
+   "right": "ms_coast_0176",
+   "answer": "left",
+   "gap": 32.9
+  },
+  {
+   "id": "tc-290",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0195",
+   "right": "ms_coast_0256",
+   "answer": "right",
+   "gap": 32.6
+  },
+  {
+   "id": "tc-291",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0865",
+   "right": "ms_coast_0943",
+   "answer": "right",
+   "gap": 49.6
+  },
+  {
+   "id": "tc-292",
+   "area": "ms_coast",
+   "gold": false,
+   "left": "ms_coast_0042",
+   "right": "ms_coast_0561",
+   "answer": "left",
+   "gap": 24.4
+  },
+  {
+   "id": "tc-293",
+   "area": "ms_coast",
+   "gold": true,
+   "left": "ms_coast_0741",
+   "right": "ms_coast_0176",
+   "answer": "left",
+   "gap": 49.0
+  },
+  {
+   "id": "tc-294",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_0726",
+   "right": "atlanta_0453",
+   "answer": "right",
+   "gap": 27.2
+  },
+  {
+   "id": "tc-295",
+   "area": "ms_coast",
+   "gold": false,
+   "left": "ms_coast_0884",
+   "right": "ms_coast_0733",
+   "answer": "left",
+   "gap": 18.1
+  },
+  {
+   "id": "tc-296",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_0450",
+   "right": "atlanta_1188",
+   "answer": "left",
+   "gap": 29.8
+  },
+  {
+   "id": "tc-297",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_0911",
+   "right": "savannah_0634",
+   "answer": "left",
+   "gap": 36.5
+  },
+  {
+   "id": "tc-298",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_0847",
+   "right": "atlanta_1134",
+   "answer": "right",
+   "gap": 50.9
+  },
+  {
+   "id": "tc-299",
+   "area": "savannah",
+   "gold": true,
+   "left": "savannah_0510",
+   "right": "savannah_0835",
+   "answer": "left",
+   "gap": 67.7
+  },
+  {
+   "id": "tc-300",
+   "area": "atlanta",
+   "gold": true,
+   "left": "atlanta_0959",
+   "right": "atlanta_1224",
+   "answer": "right",
+   "gap": 29.6
+  }
+ ]
+}
