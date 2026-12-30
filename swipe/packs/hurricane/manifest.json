@@ -3,7 +3,7 @@
  "preview": true,
  "chip_px": 640,
  "side_m": 300,
- "note": "Local preview. Before: NAIP (Planetary Computer). After: NOAA NGS emergency imagery. Gold: FEMA.",
+ "note": "Local preview. Before: Francine from USGS National Map NAIP 2023; Ida from Louisiana DOTD 2019 NAIP (USDA public domain). Michael before-images are still the earlier Planetary Computer crops pending a decodable USGS/USDA 2017 source. After: NOAA NGS emergency imagery. Gold: FEMA.",
  "cards": [
   {
    "id": "ida_d18",
@@ -28,7 +28,10 @@
     "nvd": 21
    },
    "shift_m": 1.05,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "Louisiana DOTD 2019 NAIP 2 ft RGB ImageServer exportImage (USDA NAIP county mosaic)",
+   "before_source_url": "https://maps.dotd.la.gov/imagery/rest/services/Imagery/2019_LA_2FT_RGB/ImageServer/exportImage",
+   "before_license": "USDA NAIP public domain; LADOTD catalog RESTRICTIONS=No, CREDITS=USDA"
   },
   {
    "id": "mi_d15",
@@ -73,7 +76,10 @@
     "nvd": 9
    },
    "shift_m": 1.33,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "Louisiana DOTD 2019 NAIP 2 ft RGB ImageServer exportImage (USDA NAIP county mosaic)",
+   "before_source_url": "https://maps.dotd.la.gov/imagery/rest/services/Imagery/2019_LA_2FT_RGB/ImageServer/exportImage",
+   "before_license": "USDA NAIP public domain; LADOTD catalog RESTRICTIONS=No, CREDITS=USDA"
   },
   {
    "id": "fr19",
@@ -98,7 +104,10 @@
     "nvd": 22
    },
    "shift_m": 2.1,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "USGS National Map USGSNAIPImagery ImageServer exportImage",
+   "before_source_url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage",
+   "before_license": "USDA NAIP public domain, served by USGS The National Map"
   },
   {
    "id": "fr06",
@@ -123,7 +132,10 @@
     "nvd": 45
    },
    "shift_m": 1.33,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "USGS National Map USGSNAIPImagery ImageServer exportImage",
+   "before_source_url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage",
+   "before_license": "USDA NAIP public domain, served by USGS The National Map"
   },
   {
    "id": "fr08",
@@ -148,7 +160,10 @@
     "nvd": 23
    },
    "shift_m": 2.34,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "USGS National Map USGSNAIPImagery ImageServer exportImage",
+   "before_source_url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage",
+   "before_license": "USDA NAIP public domain, served by USGS The National Map"
   },
   {
    "id": "ida_n08",
@@ -173,7 +188,10 @@
     "nvd": 68
    },
    "shift_m": 0.0,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "Louisiana DOTD 2019 NAIP 2 ft RGB ImageServer exportImage (USDA NAIP county mosaic)",
+   "before_source_url": "https://maps.dotd.la.gov/imagery/rest/services/Imagery/2019_LA_2FT_RGB/ImageServer/exportImage",
+   "before_license": "USDA NAIP public domain; LADOTD catalog RESTRICTIONS=No, CREDITS=USDA"
   },
   {
    "id": "ida_d23",
@@ -198,7 +216,10 @@
     "nvd": 5
    },
    "shift_m": 0.66,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "Louisiana DOTD 2019 NAIP 2 ft RGB ImageServer exportImage (USDA NAIP county mosaic)",
+   "before_source_url": "https://maps.dotd.la.gov/imagery/rest/services/Imagery/2019_LA_2FT_RGB/ImageServer/exportImage",
+   "before_license": "USDA NAIP public domain; LADOTD catalog RESTRICTIONS=No, CREDITS=USDA"
   },
   {
    "id": "ida_d02",
@@ -223,7 +244,10 @@
     "nvd": 8
    },
    "shift_m": 0.66,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "Louisiana DOTD 2019 NAIP 2 ft RGB ImageServer exportImage (USDA NAIP county mosaic)",
+   "before_source_url": "https://maps.dotd.la.gov/imagery/rest/services/Imagery/2019_LA_2FT_RGB/ImageServer/exportImage",
+   "before_license": "USDA NAIP public domain; LADOTD catalog RESTRICTIONS=No, CREDITS=USDA"
   },
   {
    "id": "ida_d26",
@@ -248,7 +272,10 @@
     "nvd": 3
    },
    "shift_m": 2.39,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "Louisiana DOTD 2019 NAIP 2 ft RGB ImageServer exportImage (USDA NAIP county mosaic)",
+   "before_source_url": "https://maps.dotd.la.gov/imagery/rest/services/Imagery/2019_LA_2FT_RGB/ImageServer/exportImage",
+   "before_license": "USDA NAIP public domain; LADOTD catalog RESTRICTIONS=No, CREDITS=USDA"
   },
   {
    "id": "ida_n02",
@@ -273,7 +300,10 @@
     "nvd": 84
    },
    "shift_m": 0.47,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "Louisiana DOTD 2019 NAIP 2 ft RGB ImageServer exportImage (USDA NAIP county mosaic)",
+   "before_source_url": "https://maps.dotd.la.gov/imagery/rest/services/Imagery/2019_LA_2FT_RGB/ImageServer/exportImage",
+   "before_license": "USDA NAIP public domain; LADOTD catalog RESTRICTIONS=No, CREDITS=USDA"
   },
   {
    "id": "ida_d16",
@@ -298,7 +328,10 @@
     "nvd": 0
    },
    "shift_m": 0.47,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "Louisiana DOTD 2019 NAIP 2 ft RGB ImageServer exportImage (USDA NAIP county mosaic)",
+   "before_source_url": "https://maps.dotd.la.gov/imagery/rest/services/Imagery/2019_LA_2FT_RGB/ImageServer/exportImage",
+   "before_license": "USDA NAIP public domain; LADOTD catalog RESTRICTIONS=No, CREDITS=USDA"
   },
   {
    "id": "ida_d13",
@@ -323,7 +356,10 @@
     "nvd": 1
    },
    "shift_m": 1.93,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "Louisiana DOTD 2019 NAIP 2 ft RGB ImageServer exportImage (USDA NAIP county mosaic)",
+   "before_source_url": "https://maps.dotd.la.gov/imagery/rest/services/Imagery/2019_LA_2FT_RGB/ImageServer/exportImage",
+   "before_license": "USDA NAIP public domain; LADOTD catalog RESTRICTIONS=No, CREDITS=USDA"
   },
   {
    "id": "ida_n07",
@@ -348,7 +384,10 @@
     "nvd": 70
    },
    "shift_m": 0.47,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "Louisiana DOTD 2019 NAIP 2 ft RGB ImageServer exportImage (USDA NAIP county mosaic)",
+   "before_source_url": "https://maps.dotd.la.gov/imagery/rest/services/Imagery/2019_LA_2FT_RGB/ImageServer/exportImage",
+   "before_license": "USDA NAIP public domain; LADOTD catalog RESTRICTIONS=No, CREDITS=USDA"
   },
   {
    "id": "fr29",
@@ -373,7 +412,10 @@
     "nvd": 3
    },
    "shift_m": 2.73,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "USGS National Map USGSNAIPImagery ImageServer exportImage",
+   "before_source_url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage",
+   "before_license": "USDA NAIP public domain, served by USGS The National Map"
   },
   {
    "id": "fr09",
@@ -398,7 +440,10 @@
     "nvd": 26
    },
    "shift_m": 0.0,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "USGS National Map USGSNAIPImagery ImageServer exportImage",
+   "before_source_url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage",
+   "before_license": "USDA NAIP public domain, served by USGS The National Map"
   },
   {
    "id": "ida_d32",
@@ -423,7 +468,10 @@
     "nvd": 0
    },
    "shift_m": 1.88,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "Louisiana DOTD 2019 NAIP 2 ft RGB ImageServer exportImage (USDA NAIP county mosaic)",
+   "before_source_url": "https://maps.dotd.la.gov/imagery/rest/services/Imagery/2019_LA_2FT_RGB/ImageServer/exportImage",
+   "before_license": "USDA NAIP public domain; LADOTD catalog RESTRICTIONS=No, CREDITS=USDA"
   },
   {
    "id": "ida_n35",
@@ -448,7 +496,10 @@
     "nvd": 38
    },
    "shift_m": 2.39,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "Louisiana DOTD 2019 NAIP 2 ft RGB ImageServer exportImage (USDA NAIP county mosaic)",
+   "before_source_url": "https://maps.dotd.la.gov/imagery/rest/services/Imagery/2019_LA_2FT_RGB/ImageServer/exportImage",
+   "before_license": "USDA NAIP public domain; LADOTD catalog RESTRICTIONS=No, CREDITS=USDA"
   },
   {
    "id": "ida_n00",
@@ -473,7 +524,10 @@
     "nvd": 89
    },
    "shift_m": 0.47,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "Louisiana DOTD 2019 NAIP 2 ft RGB ImageServer exportImage (USDA NAIP county mosaic)",
+   "before_source_url": "https://maps.dotd.la.gov/imagery/rest/services/Imagery/2019_LA_2FT_RGB/ImageServer/exportImage",
+   "before_license": "USDA NAIP public domain; LADOTD catalog RESTRICTIONS=No, CREDITS=USDA"
   },
   {
    "id": "mi_x01",
@@ -487,13 +541,14 @@
    "gsd_m": 0.469,
    "before": "swipe/packs/hurricane/mi_x01_before.jpg",
    "after": "swipe/packs/hurricane/mi_x01_after.jpg",
-   "before_date": null,
+   "before_date": "2017-10-24",
    "after_flight": "20181011a_RGB",
    "fema": {
     "des": 17
    },
    "shift_m": null,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_date_note": "Filled from fetch metadata naip_date 2017-10-24 (scene fl_m_2908505_ne_16_1_20171024_20180123)."
   },
   {
    "id": "ida_d25",
@@ -518,7 +573,10 @@
     "nvd": 3
    },
    "shift_m": 3.78,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "Louisiana DOTD 2019 NAIP 2 ft RGB ImageServer exportImage (USDA NAIP county mosaic)",
+   "before_source_url": "https://maps.dotd.la.gov/imagery/rest/services/Imagery/2019_LA_2FT_RGB/ImageServer/exportImage",
+   "before_license": "USDA NAIP public domain; LADOTD catalog RESTRICTIONS=No, CREDITS=USDA"
   },
   {
    "id": "ida_n09",
@@ -543,7 +601,10 @@
     "nvd": 67
    },
    "shift_m": 0.0,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "Louisiana DOTD 2019 NAIP 2 ft RGB ImageServer exportImage (USDA NAIP county mosaic)",
+   "before_source_url": "https://maps.dotd.la.gov/imagery/rest/services/Imagery/2019_LA_2FT_RGB/ImageServer/exportImage",
+   "before_license": "USDA NAIP public domain; LADOTD catalog RESTRICTIONS=No, CREDITS=USDA"
   },
   {
    "id": "ida_n06",
@@ -568,7 +629,10 @@
     "nvd": 72
    },
    "shift_m": 0.66,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "Louisiana DOTD 2019 NAIP 2 ft RGB ImageServer exportImage (USDA NAIP county mosaic)",
+   "before_source_url": "https://maps.dotd.la.gov/imagery/rest/services/Imagery/2019_LA_2FT_RGB/ImageServer/exportImage",
+   "before_license": "USDA NAIP public domain; LADOTD catalog RESTRICTIONS=No, CREDITS=USDA"
   },
   {
    "id": "mi_d05",
@@ -633,7 +697,10 @@
     "nvd": 0
    },
    "shift_m": 0.94,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "USGS National Map USGSNAIPImagery ImageServer exportImage",
+   "before_source_url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage",
+   "before_license": "USDA NAIP public domain, served by USGS The National Map"
   },
   {
    "id": "mi_d04",
@@ -678,7 +745,10 @@
     "nvd": 44
    },
    "shift_m": 2.1,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "Louisiana DOTD 2019 NAIP 2 ft RGB ImageServer exportImage (USDA NAIP county mosaic)",
+   "before_source_url": "https://maps.dotd.la.gov/imagery/rest/services/Imagery/2019_LA_2FT_RGB/ImageServer/exportImage",
+   "before_license": "USDA NAIP public domain; LADOTD catalog RESTRICTIONS=No, CREDITS=USDA"
   },
   {
    "id": "ida_d24",
@@ -703,7 +773,10 @@
     "nvd": 0
    },
    "shift_m": 0.0,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "Louisiana DOTD 2019 NAIP 2 ft RGB ImageServer exportImage (USDA NAIP county mosaic)",
+   "before_source_url": "https://maps.dotd.la.gov/imagery/rest/services/Imagery/2019_LA_2FT_RGB/ImageServer/exportImage",
+   "before_license": "USDA NAIP public domain; LADOTD catalog RESTRICTIONS=No, CREDITS=USDA"
   },
   {
    "id": "ida_d03",
@@ -728,7 +801,10 @@
     "nvd": 2
    },
    "shift_m": 1.69,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "Louisiana DOTD 2019 NAIP 2 ft RGB ImageServer exportImage (USDA NAIP county mosaic)",
+   "before_source_url": "https://maps.dotd.la.gov/imagery/rest/services/Imagery/2019_LA_2FT_RGB/ImageServer/exportImage",
+   "before_license": "USDA NAIP public domain; LADOTD catalog RESTRICTIONS=No, CREDITS=USDA"
   },
   {
    "id": "ida_n33",
@@ -753,7 +829,10 @@
     "nvd": 39
    },
    "shift_m": 0.0,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "Louisiana DOTD 2019 NAIP 2 ft RGB ImageServer exportImage (USDA NAIP county mosaic)",
+   "before_source_url": "https://maps.dotd.la.gov/imagery/rest/services/Imagery/2019_LA_2FT_RGB/ImageServer/exportImage",
+   "before_license": "USDA NAIP public domain; LADOTD catalog RESTRICTIONS=No, CREDITS=USDA"
   },
   {
    "id": "ida_n16",
@@ -778,7 +857,10 @@
     "nvd": 61
    },
    "shift_m": 0.47,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "Louisiana DOTD 2019 NAIP 2 ft RGB ImageServer exportImage (USDA NAIP county mosaic)",
+   "before_source_url": "https://maps.dotd.la.gov/imagery/rest/services/Imagery/2019_LA_2FT_RGB/ImageServer/exportImage",
+   "before_license": "USDA NAIP public domain; LADOTD catalog RESTRICTIONS=No, CREDITS=USDA"
   },
   {
    "id": "fr22",
@@ -803,7 +885,10 @@
     "nvd": 21
    },
    "shift_m": 1.41,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "USGS National Map USGSNAIPImagery ImageServer exportImage",
+   "before_source_url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage",
+   "before_license": "USDA NAIP public domain, served by USGS The National Map"
   },
   {
    "id": "fr03",
@@ -828,7 +913,10 @@
     "nvd": 33
    },
    "shift_m": 0.47,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "USGS National Map USGSNAIPImagery ImageServer exportImage",
+   "before_source_url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage",
+   "before_license": "USDA NAIP public domain, served by USGS The National Map"
   },
   {
    "id": "ida_d21",
@@ -853,7 +941,10 @@
     "nvd": 0
    },
    "shift_m": 1.69,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "Louisiana DOTD 2019 NAIP 2 ft RGB ImageServer exportImage (USDA NAIP county mosaic)",
+   "before_source_url": "https://maps.dotd.la.gov/imagery/rest/services/Imagery/2019_LA_2FT_RGB/ImageServer/exportImage",
+   "before_license": "USDA NAIP public domain; LADOTD catalog RESTRICTIONS=No, CREDITS=USDA"
   },
   {
    "id": "ida_d10",
@@ -878,7 +969,10 @@
     "nvd": 5
    },
    "shift_m": 0.0,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "Louisiana DOTD 2019 NAIP 2 ft RGB ImageServer exportImage (USDA NAIP county mosaic)",
+   "before_source_url": "https://maps.dotd.la.gov/imagery/rest/services/Imagery/2019_LA_2FT_RGB/ImageServer/exportImage",
+   "before_license": "USDA NAIP public domain; LADOTD catalog RESTRICTIONS=No, CREDITS=USDA"
   },
   {
    "id": "ida_n24",
@@ -903,7 +997,10 @@
     "nvd": 50
    },
    "shift_m": 0.47,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "Louisiana DOTD 2019 NAIP 2 ft RGB ImageServer exportImage (USDA NAIP county mosaic)",
+   "before_source_url": "https://maps.dotd.la.gov/imagery/rest/services/Imagery/2019_LA_2FT_RGB/ImageServer/exportImage",
+   "before_license": "USDA NAIP public domain; LADOTD catalog RESTRICTIONS=No, CREDITS=USDA"
   },
   {
    "id": "fr02",
@@ -928,7 +1025,10 @@
     "nvd": 29
    },
    "shift_m": 1.69,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "USGS National Map USGSNAIPImagery ImageServer exportImage",
+   "before_source_url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage",
+   "before_license": "USDA NAIP public domain, served by USGS The National Map"
   },
   {
    "id": "mi_d09",
@@ -973,7 +1073,10 @@
     "nvd": 54
    },
    "shift_m": 0.47,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "Louisiana DOTD 2019 NAIP 2 ft RGB ImageServer exportImage (USDA NAIP county mosaic)",
+   "before_source_url": "https://maps.dotd.la.gov/imagery/rest/services/Imagery/2019_LA_2FT_RGB/ImageServer/exportImage",
+   "before_license": "USDA NAIP public domain; LADOTD catalog RESTRICTIONS=No, CREDITS=USDA"
   },
   {
    "id": "mi_d10",
@@ -1018,7 +1121,10 @@
     "nvd": 19
    },
    "shift_m": 2.73,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "Louisiana DOTD 2019 NAIP 2 ft RGB ImageServer exportImage (USDA NAIP county mosaic)",
+   "before_source_url": "https://maps.dotd.la.gov/imagery/rest/services/Imagery/2019_LA_2FT_RGB/ImageServer/exportImage",
+   "before_license": "USDA NAIP public domain; LADOTD catalog RESTRICTIONS=No, CREDITS=USDA"
   },
   {
    "id": "fr14",
@@ -1043,7 +1149,10 @@
     "nvd": 11
    },
    "shift_m": 0.66,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "USGS National Map USGSNAIPImagery ImageServer exportImage",
+   "before_source_url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage",
+   "before_license": "USDA NAIP public domain, served by USGS The National Map"
   },
   {
    "id": "ida_n04",
@@ -1068,7 +1177,10 @@
     "nvd": 79
    },
    "shift_m": 2.39,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "Louisiana DOTD 2019 NAIP 2 ft RGB ImageServer exportImage (USDA NAIP county mosaic)",
+   "before_source_url": "https://maps.dotd.la.gov/imagery/rest/services/Imagery/2019_LA_2FT_RGB/ImageServer/exportImage",
+   "before_license": "USDA NAIP public domain; LADOTD catalog RESTRICTIONS=No, CREDITS=USDA"
   },
   {
    "id": "ida_n05",
@@ -1093,7 +1205,10 @@
     "nvd": 73
    },
    "shift_m": 0.47,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "Louisiana DOTD 2019 NAIP 2 ft RGB ImageServer exportImage (USDA NAIP county mosaic)",
+   "before_source_url": "https://maps.dotd.la.gov/imagery/rest/services/Imagery/2019_LA_2FT_RGB/ImageServer/exportImage",
+   "before_license": "USDA NAIP public domain; LADOTD catalog RESTRICTIONS=No, CREDITS=USDA"
   },
   {
    "id": "ida_d08",
@@ -1118,7 +1233,10 @@
     "nvd": 7
    },
    "shift_m": 0.47,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "Louisiana DOTD 2019 NAIP 2 ft RGB ImageServer exportImage (USDA NAIP county mosaic)",
+   "before_source_url": "https://maps.dotd.la.gov/imagery/rest/services/Imagery/2019_LA_2FT_RGB/ImageServer/exportImage",
+   "before_license": "USDA NAIP public domain; LADOTD catalog RESTRICTIONS=No, CREDITS=USDA"
   },
   {
    "id": "ida_d04",
@@ -1143,7 +1261,10 @@
     "nvd": 2
    },
    "shift_m": 2.73,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "Louisiana DOTD 2019 NAIP 2 ft RGB ImageServer exportImage (USDA NAIP county mosaic)",
+   "before_source_url": "https://maps.dotd.la.gov/imagery/rest/services/Imagery/2019_LA_2FT_RGB/ImageServer/exportImage",
+   "before_license": "USDA NAIP public domain; LADOTD catalog RESTRICTIONS=No, CREDITS=USDA"
   },
   {
    "id": "ida_d20",
@@ -1168,7 +1289,10 @@
     "nvd": 0
    },
    "shift_m": 0.94,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "Louisiana DOTD 2019 NAIP 2 ft RGB ImageServer exportImage (USDA NAIP county mosaic)",
+   "before_source_url": "https://maps.dotd.la.gov/imagery/rest/services/Imagery/2019_LA_2FT_RGB/ImageServer/exportImage",
+   "before_license": "USDA NAIP public domain; LADOTD catalog RESTRICTIONS=No, CREDITS=USDA"
   },
   {
    "id": "ida_n14",
@@ -1193,7 +1317,10 @@
     "nvd": 63
    },
    "shift_m": 0.66,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "Louisiana DOTD 2019 NAIP 2 ft RGB ImageServer exportImage (USDA NAIP county mosaic)",
+   "before_source_url": "https://maps.dotd.la.gov/imagery/rest/services/Imagery/2019_LA_2FT_RGB/ImageServer/exportImage",
+   "before_license": "USDA NAIP public domain; LADOTD catalog RESTRICTIONS=No, CREDITS=USDA"
   },
   {
    "id": "fr16",
@@ -1218,7 +1345,10 @@
     "nvd": 43
    },
    "shift_m": 1.33,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "USGS National Map USGSNAIPImagery ImageServer exportImage",
+   "before_source_url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage",
+   "before_license": "USDA NAIP public domain, served by USGS The National Map"
   },
   {
    "id": "ida_n25",
@@ -1243,7 +1373,10 @@
     "nvd": 50
    },
    "shift_m": 0.0,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "Louisiana DOTD 2019 NAIP 2 ft RGB ImageServer exportImage (USDA NAIP county mosaic)",
+   "before_source_url": "https://maps.dotd.la.gov/imagery/rest/services/Imagery/2019_LA_2FT_RGB/ImageServer/exportImage",
+   "before_license": "USDA NAIP public domain; LADOTD catalog RESTRICTIONS=No, CREDITS=USDA"
   },
   {
    "id": "ida_n01",
@@ -1268,7 +1401,10 @@
     "nvd": 89
    },
    "shift_m": 1.05,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "Louisiana DOTD 2019 NAIP 2 ft RGB ImageServer exportImage (USDA NAIP county mosaic)",
+   "before_source_url": "https://maps.dotd.la.gov/imagery/rest/services/Imagery/2019_LA_2FT_RGB/ImageServer/exportImage",
+   "before_license": "USDA NAIP public domain; LADOTD catalog RESTRICTIONS=No, CREDITS=USDA"
   },
   {
    "id": "ida_d09",
@@ -1293,7 +1429,10 @@
     "nvd": 0
    },
    "shift_m": 2.34,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "Louisiana DOTD 2019 NAIP 2 ft RGB ImageServer exportImage (USDA NAIP county mosaic)",
+   "before_source_url": "https://maps.dotd.la.gov/imagery/rest/services/Imagery/2019_LA_2FT_RGB/ImageServer/exportImage",
+   "before_license": "USDA NAIP public domain; LADOTD catalog RESTRICTIONS=No, CREDITS=USDA"
   },
   {
    "id": "ida_n19",
@@ -1318,7 +1457,10 @@
     "nvd": 55
    },
    "shift_m": 0.0,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "Louisiana DOTD 2019 NAIP 2 ft RGB ImageServer exportImage (USDA NAIP county mosaic)",
+   "before_source_url": "https://maps.dotd.la.gov/imagery/rest/services/Imagery/2019_LA_2FT_RGB/ImageServer/exportImage",
+   "before_license": "USDA NAIP public domain; LADOTD catalog RESTRICTIONS=No, CREDITS=USDA"
   },
   {
    "id": "fr07",
@@ -1343,7 +1485,10 @@
     "nvd": 17
    },
    "shift_m": 1.05,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "USGS National Map USGSNAIPImagery ImageServer exportImage",
+   "before_source_url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage",
+   "before_license": "USDA NAIP public domain, served by USGS The National Map"
   },
   {
    "id": "ida_d07",
@@ -1368,7 +1513,10 @@
     "nvd": 0
    },
    "shift_m": 0.66,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "Louisiana DOTD 2019 NAIP 2 ft RGB ImageServer exportImage (USDA NAIP county mosaic)",
+   "before_source_url": "https://maps.dotd.la.gov/imagery/rest/services/Imagery/2019_LA_2FT_RGB/ImageServer/exportImage",
+   "before_license": "USDA NAIP public domain; LADOTD catalog RESTRICTIONS=No, CREDITS=USDA"
   },
   {
    "id": "ida_d06",
@@ -1393,7 +1541,10 @@
     "nvd": 4
    },
    "shift_m": 4.62,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "Louisiana DOTD 2019 NAIP 2 ft RGB ImageServer exportImage (USDA NAIP county mosaic)",
+   "before_source_url": "https://maps.dotd.la.gov/imagery/rest/services/Imagery/2019_LA_2FT_RGB/ImageServer/exportImage",
+   "before_license": "USDA NAIP public domain; LADOTD catalog RESTRICTIONS=No, CREDITS=USDA"
   },
   {
    "id": "mi_d00",
@@ -1438,7 +1589,10 @@
     "nvd": 80
    },
    "shift_m": 0.47,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "Louisiana DOTD 2019 NAIP 2 ft RGB ImageServer exportImage (USDA NAIP county mosaic)",
+   "before_source_url": "https://maps.dotd.la.gov/imagery/rest/services/Imagery/2019_LA_2FT_RGB/ImageServer/exportImage",
+   "before_license": "USDA NAIP public domain; LADOTD catalog RESTRICTIONS=No, CREDITS=USDA"
   },
   {
    "id": "ida_d14",
@@ -1463,7 +1617,10 @@
     "nvd": 0
    },
    "shift_m": 0.47,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "Louisiana DOTD 2019 NAIP 2 ft RGB ImageServer exportImage (USDA NAIP county mosaic)",
+   "before_source_url": "https://maps.dotd.la.gov/imagery/rest/services/Imagery/2019_LA_2FT_RGB/ImageServer/exportImage",
+   "before_license": "USDA NAIP public domain; LADOTD catalog RESTRICTIONS=No, CREDITS=USDA"
   },
   {
    "id": "fr25",
@@ -1488,7 +1645,10 @@
     "nvd": 24
    },
    "shift_m": 0.47,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "USGS National Map USGSNAIPImagery ImageServer exportImage",
+   "before_source_url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage",
+   "before_license": "USDA NAIP public domain, served by USGS The National Map"
   },
   {
    "id": "ida_d28",
@@ -1513,7 +1673,10 @@
     "nvd": 2
    },
    "shift_m": 0.47,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "Louisiana DOTD 2019 NAIP 2 ft RGB ImageServer exportImage (USDA NAIP county mosaic)",
+   "before_source_url": "https://maps.dotd.la.gov/imagery/rest/services/Imagery/2019_LA_2FT_RGB/ImageServer/exportImage",
+   "before_license": "USDA NAIP public domain; LADOTD catalog RESTRICTIONS=No, CREDITS=USDA"
   }
  ]
 }
