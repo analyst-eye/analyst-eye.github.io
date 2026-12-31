@@ -2,7 +2,7 @@
  "schema": "ae-hurricane-v1",
  "chip_px": 640,
  "side_m": 300,
- "note": "Before: Francine from USGS National Map NAIP 2023; Ida from Louisiana DOTD 2019 NAIP (USDA public domain). Michael before-images are still the earlier Planetary Computer crops pending a decodable USGS/USDA 2017 source. After: NOAA NGS emergency imagery. Gold: FEMA.",
+ "note": "Before: Francine from USGS National Map NAIP 2023; Ida from Louisiana DOTD 2019 NAIP (USDA public domain); Michael from USGS EarthExplorer NAIP 2017 Full Resolution scenes. After: NOAA NGS emergency imagery. Gold: FEMA.",
  "cards": [
   {
    "id": "ida_d18",
@@ -31,26 +31,6 @@
    "before_source": "Louisiana DOTD 2019 NAIP 2 ft RGB ImageServer exportImage (USDA NAIP county mosaic)",
    "before_source_url": "https://maps.dotd.la.gov/imagery/rest/services/Imagery/2019_LA_2FT_RGB/ImageServer/exportImage",
    "before_license": "USDA NAIP public domain; LADOTD catalog RESTRICTIONS=No, CREDITS=USDA"
-  },
-  {
-   "id": "mi_d15",
-   "storm": "Michael",
-   "answer": "damaged",
-   "gold": true,
-   "gold_source": "FEMA Destroyed",
-   "lat": 30.21435,
-   "lon": -85.61835,
-   "side_m": 300,
-   "gsd_m": 0.469,
-   "before": "swipe/packs/hurricane/mi_d15_before.jpg",
-   "after": "swipe/packs/hurricane/mi_d15_after.jpg",
-   "before_date": "2017-10-24",
-   "after_flight": "20181011a_RGB",
-   "fema": {
-    "des": 1
-   },
-   "shift_m": 1.05,
-   "sensitive": "PASS"
   },
   {
    "id": "ida_d15",
@@ -547,7 +527,10 @@
    },
    "shift_m": null,
    "sensitive": "PASS",
-   "before_date_note": "Filled from fetch metadata naip_date 2017-10-24 (scene fl_m_2908505_ne_16_1_20171024_20180123)."
+   "before_date_note": "Filled from fetch metadata naip_date 2017-10-24 (scene fl_m_2908505_ne_16_1_20171024_20180123).",
+   "before_source": "USGS EarthExplorer NAIP 2017 Full Resolution scene m_2908505_ne_16_1_20171024.tif (USDA NAIP)",
+   "before_source_url": "https://earthexplorer.usgs.gov/",
+   "before_license": "USDA NAIP public domain"
   },
   {
    "id": "ida_d25",
@@ -651,7 +634,10 @@
     "des": 2
    },
    "shift_m": 3.31,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "USGS EarthExplorer NAIP 2017 Full Resolution scene m_3008551_se_16_1_20171024.tif (USDA NAIP)",
+   "before_source_url": "https://earthexplorer.usgs.gov/",
+   "before_license": "USDA NAIP public domain"
   },
   {
    "id": "mi_d16",
@@ -671,7 +657,10 @@
     "des": 1
    },
    "shift_m": 2.34,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "USGS EarthExplorer NAIP 2017 Full Resolution scene m_3008552_sw_16_1_20171024.tif (USDA NAIP)",
+   "before_source_url": "https://earthexplorer.usgs.gov/",
+   "before_license": "USDA NAIP public domain"
   },
   {
    "id": "fr24",
@@ -719,7 +708,10 @@
     "des": 3
    },
    "shift_m": 2.39,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "USGS EarthExplorer NAIP 2017 Full Resolution scene m_2908505_ne_16_1_20171024.tif (USDA NAIP)",
+   "before_source_url": "https://earthexplorer.usgs.gov/",
+   "before_license": "USDA NAIP public domain"
   },
   {
    "id": "ida_n30",
@@ -1047,7 +1039,10 @@
     "des": 1
    },
    "shift_m": 5.34,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "USGS EarthExplorer NAIP 2017 Full Resolution scene m_3008544_ne_16_1_20171024.tif (USDA NAIP)",
+   "before_source_url": "https://earthexplorer.usgs.gov/",
+   "before_license": "USDA NAIP public domain"
   },
   {
    "id": "ida_n21",
@@ -1076,26 +1071,6 @@
    "before_source": "Louisiana DOTD 2019 NAIP 2 ft RGB ImageServer exportImage (USDA NAIP county mosaic)",
    "before_source_url": "https://maps.dotd.la.gov/imagery/rest/services/Imagery/2019_LA_2FT_RGB/ImageServer/exportImage",
    "before_license": "USDA NAIP public domain; LADOTD catalog RESTRICTIONS=No, CREDITS=USDA"
-  },
-  {
-   "id": "mi_d10",
-   "storm": "Michael",
-   "answer": "damaged",
-   "gold": true,
-   "gold_source": "FEMA Destroyed",
-   "lat": 30.19275,
-   "lon": -85.62105,
-   "side_m": 300,
-   "gsd_m": 0.469,
-   "before": "swipe/packs/hurricane/mi_d10_before.jpg",
-   "after": "swipe/packs/hurricane/mi_d10_after.jpg",
-   "before_date": "2017-10-24",
-   "after_flight": "20181011a_RGB",
-   "fema": {
-    "des": 1
-   },
-   "shift_m": 1.48,
-   "sensitive": "PASS"
   },
   {
    "id": "ida_d22",
@@ -1563,7 +1538,10 @@
     "des": 26
    },
    "shift_m": 1.88,
-   "sensitive": "PASS"
+   "sensitive": "PASS",
+   "before_source": "USGS EarthExplorer NAIP 2017 Full Resolution scene m_2908505_ne_16_1_20171024.tif (USDA NAIP)",
+   "before_source_url": "https://earthexplorer.usgs.gov/",
+   "before_license": "USDA NAIP public domain"
   },
   {
    "id": "ida_n03",
