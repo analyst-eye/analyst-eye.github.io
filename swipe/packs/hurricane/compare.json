@@ -1,0 +1,957 @@
+{
+ "schema": "ae-hurricane-compare-v1",
+ "gold_every": 4,
+ "note": "Gold pairs: FEMA-damaged tile vs FEMA No Visible Damage tile. winner is the more damaged tile. Unknown pairs are sampled in the client.",
+ "tiles": [
+  {
+   "id": "ida_d18",
+   "storm": "Ida",
+   "after": "swipe/packs/hurricane/ida_d18_after.jpg",
+   "before": "swipe/packs/hurricane/ida_d18_before.jpg",
+   "lat": 29.60415,
+   "lon": -90.70785,
+   "answer": "damaged",
+   "gold": true,
+   "fema_score": 0.5114
+  },
+  {
+   "id": "ida_d15",
+   "storm": "Ida",
+   "after": "swipe/packs/hurricane/ida_d15_after.jpg",
+   "before": "swipe/packs/hurricane/ida_d15_before.jpg",
+   "lat": 29.66625,
+   "lon": -90.71865,
+   "answer": "damaged",
+   "gold": true,
+   "fema_score": 0.5727
+  },
+  {
+   "id": "fr19",
+   "storm": "Francine",
+   "after": "swipe/packs/hurricane/fr19_after.jpg",
+   "before": "swipe/packs/hurricane/fr19_before.jpg",
+   "lat": 29.62035,
+   "lon": -90.74295,
+   "answer": "not_damaged",
+   "gold": false,
+   "fema_score": 0.14
+  },
+  {
+   "id": "fr06",
+   "storm": "Francine",
+   "after": "swipe/packs/hurricane/fr06_after.jpg",
+   "before": "swipe/packs/hurricane/fr06_before.jpg",
+   "lat": 29.59605,
+   "lon": -90.70245,
+   "answer": "not_damaged",
+   "gold": false,
+   "fema_score": 0.2674
+  },
+  {
+   "id": "fr08",
+   "storm": "Francine",
+   "after": "swipe/packs/hurricane/fr08_after.jpg",
+   "before": "swipe/packs/hurricane/fr08_before.jpg",
+   "lat": 29.61495,
+   "lon": -90.73485,
+   "answer": "not_damaged",
+   "gold": false,
+   "fema_score": 0.2143
+  },
+  {
+   "id": "ida_n08",
+   "storm": "Ida",
+   "after": "swipe/packs/hurricane/ida_n08_after.jpg",
+   "before": "swipe/packs/hurricane/ida_n08_before.jpg",
+   "lat": 29.89575,
+   "lon": -90.02745,
+   "answer": "not_damaged",
+   "gold": true,
+   "fema_score": 0.0
+  },
+  {
+   "id": "ida_d23",
+   "storm": "Ida",
+   "after": "swipe/packs/hurricane/ida_d23_after.jpg",
+   "before": "swipe/packs/hurricane/ida_d23_before.jpg",
+   "lat": 29.37735,
+   "lon": -90.25965,
+   "answer": "damaged",
+   "gold": true,
+   "fema_score": 0.775
+  },
+  {
+   "id": "ida_d02",
+   "storm": "Ida",
+   "after": "swipe/packs/hurricane/ida_d02_after.jpg",
+   "before": "swipe/packs/hurricane/ida_d02_before.jpg",
+   "lat": 29.58255,
+   "lon": -90.42165,
+   "answer": "damaged",
+   "gold": true,
+   "fema_score": 1.1635
+  },
+  {
+   "id": "ida_d26",
+   "storm": "Ida",
+   "after": "swipe/packs/hurricane/ida_d26_after.jpg",
+   "before": "swipe/packs/hurricane/ida_d26_before.jpg",
+   "lat": 29.22075,
+   "lon": -90.01665,
+   "answer": "damaged",
+   "gold": true,
+   "fema_score": 0.8958
+  },
+  {
+   "id": "ida_n02",
+   "storm": "Ida",
+   "after": "swipe/packs/hurricane/ida_n02_after.jpg",
+   "before": "swipe/packs/hurricane/ida_n02_before.jpg",
+   "lat": 29.84175,
+   "lon": -90.10575,
+   "answer": "not_damaged",
+   "gold": true,
+   "fema_score": 0.0167
+  },
+  {
+   "id": "ida_d16",
+   "storm": "Ida",
+   "after": "swipe/packs/hurricane/ida_d16_after.jpg",
+   "before": "swipe/packs/hurricane/ida_d16_before.jpg",
+   "lat": 29.23155,
+   "lon": -89.99775,
+   "answer": "damaged",
+   "gold": true,
+   "fema_score": 0.9907
+  },
+  {
+   "id": "ida_d13",
+   "storm": "Ida",
+   "after": "swipe/packs/hurricane/ida_d13_after.jpg",
+   "before": "swipe/packs/hurricane/ida_d13_before.jpg",
+   "lat": 29.15595,
+   "lon": -90.18405,
+   "answer": "damaged",
+   "gold": true,
+   "fema_score": 1.0662
+  },
+  {
+   "id": "ida_n07",
+   "storm": "Ida",
+   "after": "swipe/packs/hurricane/ida_n07_after.jpg",
+   "before": "swipe/packs/hurricane/ida_n07_before.jpg",
+   "lat": 30.05235,
+   "lon": -89.97075,
+   "answer": "not_damaged",
+   "gold": true,
+   "fema_score": 0.0465
+  },
+  {
+   "id": "fr29",
+   "storm": "Francine",
+   "after": "swipe/packs/hurricane/fr29_after.jpg",
+   "before": "swipe/packs/hurricane/fr29_before.jpg",
+   "lat": 29.65275,
+   "lon": -90.72945,
+   "answer": "not_damaged",
+   "gold": false,
+   "fema_score": 0.2297
+  },
+  {
+   "id": "fr09",
+   "storm": "Francine",
+   "after": "swipe/packs/hurricane/fr09_after.jpg",
+   "before": "swipe/packs/hurricane/fr09_before.jpg",
+   "lat": 29.63115,
+   "lon": -90.74295,
+   "answer": "not_damaged",
+   "gold": false,
+   "fema_score": 0.153
+  },
+  {
+   "id": "ida_d32",
+   "storm": "Ida",
+   "after": "swipe/packs/hurricane/ida_d32_after.jpg",
+   "before": "swipe/packs/hurricane/ida_d32_before.jpg",
+   "lat": 29.20185,
+   "lon": -90.04095,
+   "answer": "damaged",
+   "gold": true,
+   "fema_score": 1.4423
+  },
+  {
+   "id": "ida_n35",
+   "storm": "Ida",
+   "after": "swipe/packs/hurricane/ida_n35_after.jpg",
+   "before": "swipe/packs/hurricane/ida_n35_before.jpg",
+   "lat": 29.79045,
+   "lon": -90.83205,
+   "answer": "not_damaged",
+   "gold": true,
+   "fema_score": 0.0521
+  },
+  {
+   "id": "ida_n00",
+   "storm": "Ida",
+   "after": "swipe/packs/hurricane/ida_n00_after.jpg",
+   "before": "swipe/packs/hurricane/ida_n00_before.jpg",
+   "lat": 30.07125,
+   "lon": -89.94375,
+   "answer": "not_damaged",
+   "gold": true,
+   "fema_score": 0.0614
+  },
+  {
+   "id": "mi_x01",
+   "storm": "Michael",
+   "after": "swipe/packs/hurricane/mi_x01_after.jpg",
+   "before": "swipe/packs/hurricane/mi_x01_before.jpg",
+   "lat": 29.94705,
+   "lon": -85.41585,
+   "answer": "damaged",
+   "gold": true,
+   "fema_score": 3.5667
+  },
+  {
+   "id": "ida_d25",
+   "storm": "Ida",
+   "after": "swipe/packs/hurricane/ida_d25_after.jpg",
+   "before": "swipe/packs/hurricane/ida_d25_before.jpg",
+   "lat": 29.20725,
+   "lon": -90.05445,
+   "answer": "damaged",
+   "gold": true,
+   "fema_score": 1.1053
+  },
+  {
+   "id": "ida_n09",
+   "storm": "Ida",
+   "after": "swipe/packs/hurricane/ida_n09_after.jpg",
+   "before": "swipe/packs/hurricane/ida_n09_before.jpg",
+   "lat": 30.03345,
+   "lon": -90.00855,
+   "answer": "not_damaged",
+   "gold": true,
+   "fema_score": 0.0236
+  },
+  {
+   "id": "ida_n06",
+   "storm": "Ida",
+   "after": "swipe/packs/hurricane/ida_n06_after.jpg",
+   "before": "swipe/packs/hurricane/ida_n06_before.jpg",
+   "lat": 29.82825,
+   "lon": -90.10305,
+   "answer": "not_damaged",
+   "gold": true,
+   "fema_score": 0.0222
+  },
+  {
+   "id": "mi_d05",
+   "storm": "Michael",
+   "after": "swipe/packs/hurricane/mi_d05_after.jpg",
+   "before": "swipe/packs/hurricane/mi_d05_before.jpg",
+   "lat": 30.16575,
+   "lon": -85.66965,
+   "answer": "damaged",
+   "gold": true,
+   "fema_score": 3.0667
+  },
+  {
+   "id": "mi_d16",
+   "storm": "Michael",
+   "after": "swipe/packs/hurricane/mi_d16_after.jpg",
+   "before": "swipe/packs/hurricane/mi_d16_before.jpg",
+   "lat": 30.16575,
+   "lon": -85.61835,
+   "answer": "damaged",
+   "gold": true,
+   "fema_score": 3.0333
+  },
+  {
+   "id": "fr24",
+   "storm": "Francine",
+   "after": "swipe/packs/hurricane/fr24_after.jpg",
+   "before": "swipe/packs/hurricane/fr24_before.jpg",
+   "lat": 29.24235,
+   "lon": -89.98965,
+   "answer": "not_damaged",
+   "gold": false,
+   "fema_score": 0.8182
+  },
+  {
+   "id": "mi_d04",
+   "storm": "Michael",
+   "after": "swipe/packs/hurricane/mi_d04_after.jpg",
+   "before": "swipe/packs/hurricane/mi_d04_before.jpg",
+   "lat": 29.94435,
+   "lon": -85.39425,
+   "answer": "damaged",
+   "gold": true,
+   "fema_score": 3.1
+  },
+  {
+   "id": "ida_n30",
+   "storm": "Ida",
+   "after": "swipe/packs/hurricane/ida_n30_after.jpg",
+   "before": "swipe/packs/hurricane/ida_n30_before.jpg",
+   "lat": 30.22785,
+   "lon": -89.78985,
+   "answer": "not_damaged",
+   "gold": true,
+   "fema_score": 0.0
+  },
+  {
+   "id": "ida_d24",
+   "storm": "Ida",
+   "after": "swipe/packs/hurricane/ida_d24_after.jpg",
+   "before": "swipe/packs/hurricane/ida_d24_before.jpg",
+   "lat": 29.43945,
+   "lon": -90.70245,
+   "answer": "damaged",
+   "gold": true,
+   "fema_score": 1.5
+  },
+  {
+   "id": "ida_d03",
+   "storm": "Ida",
+   "after": "swipe/packs/hurricane/ida_d03_after.jpg",
+   "before": "swipe/packs/hurricane/ida_d03_before.jpg",
+   "lat": 29.22885,
+   "lon": -90.00585,
+   "answer": "damaged",
+   "gold": true,
+   "fema_score": 0.7258
+  },
+  {
+   "id": "ida_n33",
+   "storm": "Ida",
+   "after": "swipe/packs/hurricane/ida_n33_after.jpg",
+   "before": "swipe/packs/hurricane/ida_n33_before.jpg",
+   "lat": 30.03345,
+   "lon": -90.22995,
+   "answer": "not_damaged",
+   "gold": true,
+   "fema_score": 0.1087
+  },
+  {
+   "id": "ida_n16",
+   "storm": "Ida",
+   "after": "swipe/packs/hurricane/ida_n16_after.jpg",
+   "before": "swipe/packs/hurricane/ida_n16_before.jpg",
+   "lat": 30.01725,
+   "lon": -90.14625,
+   "answer": "not_damaged",
+   "gold": true,
+   "fema_score": 0.0224
+  },
+  {
+   "id": "fr22",
+   "storm": "Francine",
+   "after": "swipe/packs/hurricane/fr22_after.jpg",
+   "before": "swipe/packs/hurricane/fr22_before.jpg",
+   "lat": 29.60415,
+   "lon": -90.70785,
+   "answer": "not_damaged",
+   "gold": false,
+   "fema_score": 0.5114
+  },
+  {
+   "id": "fr03",
+   "storm": "Francine",
+   "after": "swipe/packs/hurricane/fr03_after.jpg",
+   "before": "swipe/packs/hurricane/fr03_before.jpg",
+   "lat": 29.58255,
+   "lon": -90.68355,
+   "answer": "not_damaged",
+   "gold": false,
+   "fema_score": 0.1678
+  },
+  {
+   "id": "ida_d21",
+   "storm": "Ida",
+   "after": "swipe/packs/hurricane/ida_d21_after.jpg",
+   "before": "swipe/packs/hurricane/ida_d21_before.jpg",
+   "lat": 29.39355,
+   "lon": -90.71055,
+   "answer": "damaged",
+   "gold": true,
+   "fema_score": 1.2143
+  },
+  {
+   "id": "ida_d10",
+   "storm": "Ida",
+   "after": "swipe/packs/hurricane/ida_d10_after.jpg",
+   "before": "swipe/packs/hurricane/ida_d10_before.jpg",
+   "lat": 29.53935,
+   "lon": -90.72135,
+   "answer": "damaged",
+   "gold": true,
+   "fema_score": 0.7877
+  },
+  {
+   "id": "ida_n24",
+   "storm": "Ida",
+   "after": "swipe/packs/hurricane/ida_n24_after.jpg",
+   "before": "swipe/packs/hurricane/ida_n24_before.jpg",
+   "lat": 30.02265,
+   "lon": -90.19485,
+   "answer": "not_damaged",
+   "gold": true,
+   "fema_score": 0.0185
+  },
+  {
+   "id": "fr02",
+   "storm": "Francine",
+   "after": "swipe/packs/hurricane/fr02_after.jpg",
+   "before": "swipe/packs/hurricane/fr02_before.jpg",
+   "lat": 29.64735,
+   "lon": -90.75645,
+   "answer": "not_damaged",
+   "gold": false,
+   "fema_score": 0.2095
+  },
+  {
+   "id": "mi_d09",
+   "storm": "Michael",
+   "after": "swipe/packs/hurricane/mi_d09_after.jpg",
+   "before": "swipe/packs/hurricane/mi_d09_before.jpg",
+   "lat": 30.31695,
+   "lon": -85.54545,
+   "answer": "damaged",
+   "gold": true,
+   "fema_score": 3.0333
+  },
+  {
+   "id": "ida_n21",
+   "storm": "Ida",
+   "after": "swipe/packs/hurricane/ida_n21_after.jpg",
+   "before": "swipe/packs/hurricane/ida_n21_before.jpg",
+   "lat": 29.85525,
+   "lon": -90.10845,
+   "answer": "not_damaged",
+   "gold": true,
+   "fema_score": 0.0132
+  },
+  {
+   "id": "ida_d22",
+   "storm": "Ida",
+   "after": "swipe/packs/hurricane/ida_d22_after.jpg",
+   "before": "swipe/packs/hurricane/ida_d22_before.jpg",
+   "lat": 29.59065,
+   "lon": -90.69165,
+   "answer": "damaged",
+   "gold": true,
+   "fema_score": 0.5312
+  },
+  {
+   "id": "fr14",
+   "storm": "Francine",
+   "after": "swipe/packs/hurricane/fr14_after.jpg",
+   "before": "swipe/packs/hurricane/fr14_before.jpg",
+   "lat": 29.23965,
+   "lon": -89.98425,
+   "answer": "not_damaged",
+   "gold": false,
+   "fema_score": 0.348
+  },
+  {
+   "id": "ida_n04",
+   "storm": "Ida",
+   "after": "swipe/packs/hurricane/ida_n04_after.jpg",
+   "before": "swipe/packs/hurricane/ida_n04_before.jpg",
+   "lat": 29.86605,
+   "lon": -90.10305,
+   "answer": "not_damaged",
+   "gold": true,
+   "fema_score": 0.0091
+  },
+  {
+   "id": "ida_n05",
+   "storm": "Ida",
+   "after": "swipe/packs/hurricane/ida_n05_after.jpg",
+   "before": "swipe/packs/hurricane/ida_n05_before.jpg",
+   "lat": 30.05775,
+   "lon": -89.95995,
+   "answer": "not_damaged",
+   "gold": true,
+   "fema_score": 0.0274
+  },
+  {
+   "id": "ida_d08",
+   "storm": "Ida",
+   "after": "swipe/packs/hurricane/ida_d08_after.jpg",
+   "before": "swipe/packs/hurricane/ida_d08_before.jpg",
+   "lat": 29.20995,
+   "lon": -90.03555,
+   "answer": "damaged",
+   "gold": true,
+   "fema_score": 0.875
+  },
+  {
+   "id": "ida_d04",
+   "storm": "Ida",
+   "after": "swipe/packs/hurricane/ida_d04_after.jpg",
+   "before": "swipe/packs/hurricane/ida_d04_before.jpg",
+   "lat": 29.43405,
+   "lon": -90.29475,
+   "answer": "damaged",
+   "gold": true,
+   "fema_score": 1.375
+  },
+  {
+   "id": "ida_d20",
+   "storm": "Ida",
+   "after": "swipe/packs/hurricane/ida_d20_after.jpg",
+   "before": "swipe/packs/hurricane/ida_d20_before.jpg",
+   "lat": 29.44215,
+   "lon": -90.74835,
+   "answer": "damaged",
+   "gold": true,
+   "fema_score": 1.1333
+  },
+  {
+   "id": "ida_n14",
+   "storm": "Ida",
+   "after": "swipe/packs/hurricane/ida_n14_after.jpg",
+   "before": "swipe/packs/hurricane/ida_n14_before.jpg",
+   "lat": 29.89035,
+   "lon": -90.08955,
+   "answer": "not_damaged",
+   "gold": true,
+   "fema_score": 0.0039
+  },
+  {
+   "id": "fr16",
+   "storm": "Francine",
+   "after": "swipe/packs/hurricane/fr16_after.jpg",
+   "before": "swipe/packs/hurricane/fr16_before.jpg",
+   "lat": 29.64195,
+   "lon": -90.74835,
+   "answer": "not_damaged",
+   "gold": false,
+   "fema_score": 0.035
+  },
+  {
+   "id": "ida_n25",
+   "storm": "Ida",
+   "after": "swipe/packs/hurricane/ida_n25_after.jpg",
+   "before": "swipe/packs/hurricane/ida_n25_before.jpg",
+   "lat": 29.90655,
+   "lon": -90.20565,
+   "answer": "not_damaged",
+   "gold": true,
+   "fema_score": 0.0634
+  },
+  {
+   "id": "ida_n01",
+   "storm": "Ida",
+   "after": "swipe/packs/hurricane/ida_n01_after.jpg",
+   "before": "swipe/packs/hurricane/ida_n01_before.jpg",
+   "lat": 29.84715,
+   "lon": -90.07065,
+   "answer": "not_damaged",
+   "gold": true,
+   "fema_score": 0.0297
+  },
+  {
+   "id": "ida_d09",
+   "storm": "Ida",
+   "after": "swipe/packs/hurricane/ida_d09_after.jpg",
+   "before": "swipe/packs/hurricane/ida_d09_before.jpg",
+   "lat": 29.23965,
+   "lon": -89.98965,
+   "answer": "damaged",
+   "gold": true,
+   "fema_score": 1.0944
+  },
+  {
+   "id": "ida_n19",
+   "storm": "Ida",
+   "after": "swipe/packs/hurricane/ida_n19_after.jpg",
+   "before": "swipe/packs/hurricane/ida_n19_before.jpg",
+   "lat": 29.89575,
+   "lon": -90.12195,
+   "answer": "not_damaged",
+   "gold": true,
+   "fema_score": 0.0
+  },
+  {
+   "id": "fr07",
+   "storm": "Francine",
+   "after": "swipe/packs/hurricane/fr07_after.jpg",
+   "before": "swipe/packs/hurricane/fr07_before.jpg",
+   "lat": 29.22885,
+   "lon": -90.00315,
+   "answer": "not_damaged",
+   "gold": false,
+   "fema_score": 0.7049
+  },
+  {
+   "id": "ida_d07",
+   "storm": "Ida",
+   "after": "swipe/packs/hurricane/ida_d07_after.jpg",
+   "before": "swipe/packs/hurricane/ida_d07_before.jpg",
+   "lat": 29.40435,
+   "lon": -90.70245,
+   "answer": "damaged",
+   "gold": true,
+   "fema_score": 1.2241
+  },
+  {
+   "id": "ida_d06",
+   "storm": "Ida",
+   "after": "swipe/packs/hurricane/ida_d06_after.jpg",
+   "before": "swipe/packs/hurricane/ida_d06_before.jpg",
+   "lat": 29.24235,
+   "lon": -89.98155,
+   "answer": "damaged",
+   "gold": true,
+   "fema_score": 0.8314
+  },
+  {
+   "id": "mi_d00",
+   "storm": "Michael",
+   "after": "swipe/packs/hurricane/mi_d00_after.jpg",
+   "before": "swipe/packs/hurricane/mi_d00_before.jpg",
+   "lat": 29.94705,
+   "lon": -85.41855,
+   "answer": "damaged",
+   "gold": true,
+   "fema_score": 3.8667
+  },
+  {
+   "id": "ida_n03",
+   "storm": "Ida",
+   "after": "swipe/packs/hurricane/ida_n03_after.jpg",
+   "before": "swipe/packs/hurricane/ida_n03_before.jpg",
+   "lat": 30.04425,
+   "lon": -89.98425,
+   "answer": "not_damaged",
+   "gold": true,
+   "fema_score": 0.0119
+  },
+  {
+   "id": "ida_d14",
+   "storm": "Ida",
+   "after": "swipe/packs/hurricane/ida_d14_after.jpg",
+   "before": "swipe/packs/hurricane/ida_d14_before.jpg",
+   "lat": 29.47725,
+   "lon": -90.33255,
+   "answer": "damaged",
+   "gold": true,
+   "fema_score": 1.7045
+  },
+  {
+   "id": "fr25",
+   "storm": "Francine",
+   "after": "swipe/packs/hurricane/fr25_after.jpg",
+   "before": "swipe/packs/hurricane/fr25_before.jpg",
+   "lat": 29.64195,
+   "lon": -90.75645,
+   "answer": "not_damaged",
+   "gold": false,
+   "fema_score": 0.1648
+  },
+  {
+   "id": "ida_d28",
+   "storm": "Ida",
+   "after": "swipe/packs/hurricane/ida_d28_after.jpg",
+   "before": "swipe/packs/hurricane/ida_d28_before.jpg",
+   "lat": 29.40435,
+   "lon": -90.60795,
+   "answer": "damaged",
+   "gold": true,
+   "fema_score": 1.25
+  }
+ ],
+ "gold_pairs": [
+  {
+   "a": "ida_d18",
+   "b": "ida_n08",
+   "winner": "ida_d18",
+   "reason": "FEMA Destroyed/Major vs FEMA No Visible Damage"
+  },
+  {
+   "a": "ida_d18",
+   "b": "ida_n30",
+   "winner": "ida_d18",
+   "reason": "FEMA Destroyed/Major vs FEMA No Visible Damage"
+  },
+  {
+   "a": "ida_d15",
+   "b": "ida_n02",
+   "winner": "ida_d15",
+   "reason": "FEMA Destroyed/Major vs FEMA No Visible Damage"
+  },
+  {
+   "a": "ida_d15",
+   "b": "ida_n33",
+   "winner": "ida_d15",
+   "reason": "FEMA Destroyed/Major vs FEMA No Visible Damage"
+  },
+  {
+   "a": "ida_d23",
+   "b": "ida_n07",
+   "winner": "ida_d23",
+   "reason": "FEMA Destroyed/Major vs FEMA No Visible Damage"
+  },
+  {
+   "a": "ida_d23",
+   "b": "ida_n16",
+   "winner": "ida_d23",
+   "reason": "FEMA Destroyed/Major vs FEMA No Visible Damage"
+  },
+  {
+   "a": "ida_d02",
+   "b": "ida_n35",
+   "winner": "ida_d02",
+   "reason": "FEMA Destroyed/Major vs FEMA No Visible Damage"
+  },
+  {
+   "a": "ida_d02",
+   "b": "ida_n24",
+   "winner": "ida_d02",
+   "reason": "FEMA Destroyed/Major vs FEMA No Visible Damage"
+  },
+  {
+   "a": "ida_d26",
+   "b": "ida_n00",
+   "winner": "ida_d26",
+   "reason": "FEMA Destroyed/Major vs FEMA No Visible Damage"
+  },
+  {
+   "a": "ida_d26",
+   "b": "ida_n21",
+   "winner": "ida_d26",
+   "reason": "FEMA Destroyed/Major vs FEMA No Visible Damage"
+  },
+  {
+   "a": "ida_d16",
+   "b": "ida_n09",
+   "winner": "ida_d16",
+   "reason": "FEMA Destroyed/Major vs FEMA No Visible Damage"
+  },
+  {
+   "a": "ida_d16",
+   "b": "ida_n04",
+   "winner": "ida_d16",
+   "reason": "FEMA Destroyed/Major vs FEMA No Visible Damage"
+  },
+  {
+   "a": "ida_d13",
+   "b": "ida_n06",
+   "winner": "ida_d13",
+   "reason": "FEMA Destroyed/Major vs FEMA No Visible Damage"
+  },
+  {
+   "a": "ida_d13",
+   "b": "ida_n05",
+   "winner": "ida_d13",
+   "reason": "FEMA Destroyed/Major vs FEMA No Visible Damage"
+  },
+  {
+   "a": "ida_d32",
+   "b": "ida_n30",
+   "winner": "ida_d32",
+   "reason": "FEMA Destroyed/Major vs FEMA No Visible Damage"
+  },
+  {
+   "a": "ida_d32",
+   "b": "ida_n14",
+   "winner": "ida_d32",
+   "reason": "FEMA Destroyed/Major vs FEMA No Visible Damage"
+  },
+  {
+   "a": "ida_d25",
+   "b": "ida_n33",
+   "winner": "ida_d25",
+   "reason": "FEMA Destroyed/Major vs FEMA No Visible Damage"
+  },
+  {
+   "a": "ida_d25",
+   "b": "ida_n25",
+   "winner": "ida_d25",
+   "reason": "FEMA Destroyed/Major vs FEMA No Visible Damage"
+  },
+  {
+   "a": "ida_d03",
+   "b": "ida_n16",
+   "winner": "ida_d03",
+   "reason": "FEMA Destroyed/Major vs FEMA No Visible Damage"
+  },
+  {
+   "a": "ida_d03",
+   "b": "ida_n01",
+   "winner": "ida_d03",
+   "reason": "FEMA Destroyed/Major vs FEMA No Visible Damage"
+  },
+  {
+   "a": "ida_d21",
+   "b": "ida_n24",
+   "winner": "ida_d21",
+   "reason": "FEMA Destroyed/Major vs FEMA No Visible Damage"
+  },
+  {
+   "a": "ida_d21",
+   "b": "ida_n19",
+   "winner": "ida_d21",
+   "reason": "FEMA Destroyed/Major vs FEMA No Visible Damage"
+  },
+  {
+   "a": "ida_d10",
+   "b": "ida_n21",
+   "winner": "ida_d10",
+   "reason": "FEMA Destroyed/Major vs FEMA No Visible Damage"
+  },
+  {
+   "a": "ida_d10",
+   "b": "ida_n03",
+   "winner": "ida_d10",
+   "reason": "FEMA Destroyed/Major vs FEMA No Visible Damage"
+  },
+  {
+   "a": "ida_d22",
+   "b": "ida_n04",
+   "winner": "ida_d22",
+   "reason": "FEMA Destroyed/Major vs FEMA No Visible Damage"
+  },
+  {
+   "a": "ida_d22",
+   "b": "ida_n08",
+   "winner": "ida_d22",
+   "reason": "FEMA Destroyed/Major vs FEMA No Visible Damage"
+  },
+  {
+   "a": "ida_d04",
+   "b": "ida_n05",
+   "winner": "ida_d04",
+   "reason": "FEMA Destroyed/Major vs FEMA No Visible Damage"
+  },
+  {
+   "a": "ida_d04",
+   "b": "ida_n02",
+   "winner": "ida_d04",
+   "reason": "FEMA Destroyed/Major vs FEMA No Visible Damage"
+  },
+  {
+   "a": "ida_d20",
+   "b": "ida_n14",
+   "winner": "ida_d20",
+   "reason": "FEMA Destroyed/Major vs FEMA No Visible Damage"
+  },
+  {
+   "a": "ida_d20",
+   "b": "ida_n07",
+   "winner": "ida_d20",
+   "reason": "FEMA Destroyed/Major vs FEMA No Visible Damage"
+  },
+  {
+   "a": "ida_d09",
+   "b": "ida_n25",
+   "winner": "ida_d09",
+   "reason": "FEMA Destroyed/Major vs FEMA No Visible Damage"
+  },
+  {
+   "a": "ida_d09",
+   "b": "ida_n35",
+   "winner": "ida_d09",
+   "reason": "FEMA Destroyed/Major vs FEMA No Visible Damage"
+  },
+  {
+   "a": "ida_d07",
+   "b": "ida_n01",
+   "winner": "ida_d07",
+   "reason": "FEMA Destroyed/Major vs FEMA No Visible Damage"
+  },
+  {
+   "a": "ida_d07",
+   "b": "ida_n00",
+   "winner": "ida_d07",
+   "reason": "FEMA Destroyed/Major vs FEMA No Visible Damage"
+  },
+  {
+   "a": "ida_d06",
+   "b": "ida_n19",
+   "winner": "ida_d06",
+   "reason": "FEMA Destroyed/Major vs FEMA No Visible Damage"
+  },
+  {
+   "a": "ida_d06",
+   "b": "ida_n09",
+   "winner": "ida_d06",
+   "reason": "FEMA Destroyed/Major vs FEMA No Visible Damage"
+  },
+  {
+   "a": "ida_d14",
+   "b": "ida_n03",
+   "winner": "ida_d14",
+   "reason": "FEMA Destroyed/Major vs FEMA No Visible Damage"
+  },
+  {
+   "a": "ida_d14",
+   "b": "ida_n06",
+   "winner": "ida_d14",
+   "reason": "FEMA Destroyed/Major vs FEMA No Visible Damage"
+  },
+  {
+   "a": "ida_d28",
+   "b": "ida_n08",
+   "winner": "ida_d28",
+   "reason": "FEMA Destroyed/Major vs FEMA No Visible Damage"
+  },
+  {
+   "a": "ida_d28",
+   "b": "ida_n30",
+   "winner": "ida_d28",
+   "reason": "FEMA Destroyed/Major vs FEMA No Visible Damage"
+  },
+  {
+   "a": "mi_x01",
+   "b": "ida_n08",
+   "winner": "mi_x01",
+   "reason": "FEMA Destroyed vs FEMA No Visible Damage"
+  },
+  {
+   "a": "mi_x01",
+   "b": "ida_n09",
+   "winner": "mi_x01",
+   "reason": "FEMA Destroyed vs FEMA No Visible Damage"
+  },
+  {
+   "a": "mi_d05",
+   "b": "ida_n35",
+   "winner": "mi_d05",
+   "reason": "FEMA Destroyed vs FEMA No Visible Damage"
+  },
+  {
+   "a": "mi_d05",
+   "b": "ida_n33",
+   "winner": "mi_d05",
+   "reason": "FEMA Destroyed vs FEMA No Visible Damage"
+  },
+  {
+   "a": "mi_d16",
+   "b": "ida_n06",
+   "winner": "mi_d16",
+   "reason": "FEMA Destroyed vs FEMA No Visible Damage"
+  },
+  {
+   "a": "mi_d16",
+   "b": "ida_n21",
+   "winner": "mi_d16",
+   "reason": "FEMA Destroyed vs FEMA No Visible Damage"
+  },
+  {
+   "a": "mi_d04",
+   "b": "ida_n16",
+   "winner": "mi_d04",
+   "reason": "FEMA Destroyed vs FEMA No Visible Damage"
+  },
+  {
+   "a": "mi_d04",
+   "b": "ida_n14",
+   "winner": "mi_d04",
+   "reason": "FEMA Destroyed vs FEMA No Visible Damage"
+  }
+ ]
+}

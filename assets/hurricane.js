@@ -26,6 +26,15 @@ let lastAnswer = null;
 let saved = null;
 let holdTimer = null;
 let showingBefore = false;
+let tiles = [];
+let goldPairs = [];
+let goldEvery = 4;
+let shown = 0;
+let current = null; // { left, right, gold, winner }
+let locked = false;
+let cmpCounts = {};
+let cmpRating = {};
+let recentPairs = [];
 
 function loadData() {
   try { const d = JSON.parse(localStorage.getItem(DATA_KEY) || "null"); if (d && Array.isArray(d.records)) return d; } catch (e) {}
@@ -129,6 +138,44 @@ function buildDom() {
   actions.appendChild(next);
   $("deck").insertAdjacentElement("afterend", actions);
 
+  const cmp = document.createElement("div");
+  cmp.id = "hurrCompare";
+  cmp.className = "hurr-cmp";
+  const tilesWrap = document.createElement("div");
+  tilesWrap.className = "hurr-cmp-tiles";
+  for (const side of ["left", "right"]) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "hurr-tile";
+    b.id = side === "left" ? "hurrTileLeft" : "hurrTileRight";
+    b.dataset.side = side;
+    b.setAttribute("aria-label", side === "left" ? "Left photo, more damaged" : "Right photo, more damaged");
+    const img = document.createElement("img");
+    img.alt = "Aerial photo after the storm";
+    img.draggable = false;
+    img.id = side === "left" ? "hurrLeftImg" : "hurrRightImg";
+    const tag = document.createElement("span");
+    tag.className = "hurr-side";
+    tag.hidden = true;
+    tag.textContent = "Before";
+    b.appendChild(img);
+    b.appendChild(tag);
+    tilesWrap.appendChild(b);
+  }
+  cmp.appendChild(tilesWrap);
+  const same = document.createElement("button");
+  same.type = "button";
+  same.id = "hurrSameBtn";
+  same.className = "hurr-same";
+  same.textContent = "About the same";
+  cmp.appendChild(same);
+  const badge2 = document.createElement("div");
+  badge2.id = "hurrCmpBadge";
+  badge2.className = "hurr-badge";
+  badge2.hidden = true;
+  cmp.appendChild(badge2);
+  $("photoBox").appendChild(cmp);
+
   const pick = $("modePick");
   if (pick) {
     pick.classList.add("mode-pick-4");
@@ -185,51 +232,167 @@ function syncPicker() {
 }
 
 async function loadPack() {
-  const r = await fetch("swipe/packs/hurricane/manifest.json");
-  if (!r.ok) throw new Error("hurricane pack missing");
+  const r = await fetch("swipe/packs/hurricane/compare.json");
+  if (!r.ok) throw new Error("hurricane compare pack missing");
   const man = await r.json();
-  cards = man.cards || [];
-  // Fallback switch: set "include_michael": false in the manifest to ship only the Ida + Francine cards.
-  if (man.include_michael === false) cards = cards.filter(c => String(c.storm).toLowerCase() !== "michael");
-  let seen = 0;
-  try { seen = JSON.parse(localStorage.getItem(POS_KEY) || "0") || 0; } catch (e) {}
-  idx = cards.length ? seen % cards.length : 0;
-  showCard();
+  tiles = man.tiles || [];
+  goldPairs = man.gold_pairs || [];
+  goldEvery = man.gold_every || 4;
+  // Fallback switch lives on the card manifest: include_michael false drops Michael tiles.
+  try {
+    const mr = await fetch("swipe/packs/hurricane/manifest.json");
+    if (mr.ok) {
+      const cardsMan = await mr.json();
+      if (cardsMan.include_michael === false) {
+        tiles = tiles.filter(c => String(c.storm).toLowerCase() !== "michael");
+        const keep = new Set(tiles.map(c => c.id));
+        goldPairs = goldPairs.filter(g => keep.has(g.a) && keep.has(g.b));
+      }
+    }
+  } catch (e) {}
+  cards = tiles;
+  shown = 0;
+  showPair();
 }
 
-function showCard() {
-  card = cards[idx] || null;
+function tileById(id) { return tiles.find(t => t.id === id) || null; }
+function pairKey(a, b) { return [a, b].sort().join("|"); }
+
+function pickGold() {
+  if (!goldPairs.length) return null;
+  const g = goldPairs[Math.floor(Math.random() * goldPairs.length)];
+  const flip = Math.random() < 0.5;
+  const left = tileById(flip ? g.b : g.a);
+  const right = tileById(flip ? g.a : g.b);
+  if (!left || !right) return null;
+  return { left, right, gold: true, winner: g.winner };
+}
+
+function pickUnknown() {
+  if (tiles.length < 2) return null;
+  const ranked = tiles.slice().sort((a, b) => (cmpCounts[a.id] || 0) - (cmpCounts[b.id] || 0) || Math.random() - 0.5);
+  const first = ranked[0];
+  const others = tiles.filter(t => t.id !== first.id);
+  others.sort((a, b) => {
+    const ca = cmpCounts[a.id] || 0, cb = cmpCounts[b.id] || 0;
+    const da = Math.abs((cmpRating[a.id] || 1000) - (cmpRating[first.id] || 1000));
+    const db = Math.abs((cmpRating[b.id] || 1000) - (cmpRating[first.id] || 1000));
+    const ra = recentPairs.includes(pairKey(first.id, a.id)) ? 1 : 0;
+    const rb = recentPairs.includes(pairKey(first.id, b.id)) ? 1 : 0;
+    return ra - rb || ca - cb || da - db || Math.random() - 0.5;
+  });
+  const second = others[0];
+  const flip = Math.random() < 0.5;
+  const left = flip ? second : first;
+  const right = flip ? first : second;
+  const key = pairKey(left.id, right.id);
+  const gold = goldPairs.find(g => pairKey(g.a, g.b) === key);
+  return { left, right, gold: !!gold, winner: gold ? gold.winner : null };
+}
+
+function showPair() {
+  locked = false;
+  const wantGold = goldPairs.length && (shown % goldEvery === 0);
+  current = wantGold ? pickGold() : pickUnknown();
+  if (!current) current = pickGold() || pickUnknown();
+  card = current ? current.left : null;
   phase = "compare";
-  pending = null;
-  lastAnswer = null;
-  hideMenu();
-  setBefore(false);
-  if (!card) return;
-  $("hurrBefore").src = card.before;
-  $("hurrAfter").src = card.after;
+  if (!current) return;
+  const leftImg = $("hurrLeftImg"), rightImg = $("hurrRightImg");
+  leftImg.src = current.left.after;
+  rightImg.src = current.right.after;
+  leftImg.dataset.before = current.left.before || "";
+  rightImg.dataset.before = current.right.before || "";
+  $("hurrTileLeft").classList.remove("picked");
+  $("hurrTileRight").classList.remove("picked");
+  document.querySelectorAll(".hurr-tile .hurr-side").forEach(s => { s.hidden = true; });
   $("cardImg").removeAttribute("src");
   $("outlineSvg").innerHTML = "";
-  $("naipDate").textContent = card.storm;
-  $("swipePrompt").textContent = "Hold to see before. Swipe to answer.";
-  $("claimQ").textContent = "Damaged since before?";
-  $("claimSub").textContent = "Hold to see before.";
-  $("gestureHint").textContent = "Hold the photo to compare · Swipe to answer";
-  $("modeCount").textContent = "Pair " + (idx + 1) + " of " + cards.length;
+  $("naipDate").textContent = current.left.storm === current.right.storm ? current.left.storm : "Hurricanes";
+  $("claimQ").textContent = "Which is more damaged?";
+  $("claimSub").textContent = "Tap a photo.";
+  $("modeCount").textContent = "Comparison " + (shown + 1);
   $("goldOverlay").hidden = true;
   $("activeCard").hidden = false;
   $("emptyCard").hidden = true;
-  $("hurrBadge").hidden = true;
+  $("hurrCmpBadge").hidden = true;
   $("hurrActions").hidden = true;
   document.body.classList.remove("hurr-pin");
-  document.querySelector(".actions").hidden = false;
-  drawPins();
-  const no = $("btnNo"), yes = $("btnYes"), un = $("btnUnsure");
-  const setLbl = (btn, text) => { for (const n of btn.childNodes) if (n.nodeType === 3 && n.nodeValue.trim()) n.nodeValue = text; };
-  setLbl(no, "Not damaged");
-  setLbl(yes, "Damaged");
-  un.hidden = true;
-  no.setAttribute("aria-label", "Not damaged, swipe left");
-  yes.setAttribute("aria-label", "Damaged, swipe right");
+}
+
+function showTileBefore(side, on) {
+  const img = side === "left" ? $("hurrLeftImg") : $("hurrRightImg");
+  const tile = side === "left" ? current && current.left : current && current.right;
+  const tag = (side === "left" ? $("hurrTileLeft") : $("hurrTileRight")).querySelector(".hurr-side");
+  if (!tile) return;
+  if (on && tile.before) {
+    img.src = tile.before;
+    tag.hidden = false;
+  } else {
+    img.src = tile.after;
+    tag.hidden = true;
+  }
+}
+
+function choose(winner) {
+  if (!current || locked) return;
+  locked = true;
+  const left = current.left, right = current.right;
+  let correct = null;
+  if (current.gold) {
+    if (winner === "same") correct = false;
+    else {
+      const picked = winner === "left" ? left.id : right.id;
+      correct = picked === current.winner;
+    }
+  }
+  const d = loadData();
+  d.records.push({
+    kind: "compare", left_id: left.id, right_id: right.id, winner,
+    gold: !!current.gold, correct, day: today()
+  });
+  saveData(d);
+  sendCompare({ left_id: left.id, right_id: right.id, winner, day: today() });
+
+  cmpCounts[left.id] = (cmpCounts[left.id] || 0) + 1;
+  cmpCounts[right.id] = (cmpCounts[right.id] || 0) + 1;
+  const rl = cmpRating[left.id] || 1000, rr = cmpRating[right.id] || 1000;
+  const el = 1 / (1 + Math.pow(10, (rr - rl) / 400));
+  const sl = winner === "left" ? 1 : winner === "right" ? 0 : 0.5;
+  cmpRating[left.id] = rl + 24 * (sl - el);
+  cmpRating[right.id] = rr + 24 * ((1 - sl) - (1 - el));
+  recentPairs.push(pairKey(left.id, right.id));
+  if (recentPairs.length > 12) recentPairs.shift();
+
+  if (winner === "left") $("hurrTileLeft").classList.add("picked");
+  if (winner === "right") $("hurrTileRight").classList.add("picked");
+
+  const badge = $("hurrCmpBadge");
+  let delay = 280;
+  if (current.gold) {
+    badge.hidden = false;
+    badge.textContent = correct ? "Matches the survey" : "Doesn't match the survey";
+    badge.className = "hurr-badge " + (correct ? "ok" : "bad");
+    delay = 1100;
+  } else {
+    badge.hidden = true;
+  }
+  shown += 1;
+  setTimeout(() => showPair(), delay);
+}
+
+function sendCompare(payload) {
+  const base = apiBase();
+  if (!base) return;
+  try {
+    fetch(base + "/hurricane-compare", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+      credentials: "omit",
+      keepalive: true
+    }).catch(() => {});
+  } catch (e) {}
 }
 
 function setBefore(v) {
@@ -377,11 +540,8 @@ function commitPin(label) {
 }
 
 function nextCard() {
-  if (!cards.length) return;
-  pending = null; hideMenu();
-  idx = (idx + 1) % cards.length;
-  try { localStorage.setItem(POS_KEY, String(idx)); } catch (e) {}
-  showCard();
+  if (!tiles.length) return;
+  showPair();
 }
 
 function exportJson() {
@@ -420,78 +580,100 @@ function enterHurricane(persist) {
 }
 
 function setupEvents() {
+  const cmp = $("hurrCompare");
+  let holdSide = null;
+  let holdMoved = false;
+  let holdStart = null;
+  let heldBefore = false;
+
+  function sideOf(el) {
+    const tile = el && el.closest && el.closest(".hurr-tile");
+    return tile ? tile.dataset.side : null;
+  }
+
+  cmp.addEventListener("pointerdown", e => {
+    if (!on || locked) return;
+    const side = sideOf(e.target);
+    if (!side) return;
+    e.stopPropagation();
+    holdSide = side;
+    holdMoved = false;
+    heldBefore = false;
+    holdStart = { x: e.clientX, y: e.clientY };
+    clearTimeout(holdTimer);
+    holdTimer = setTimeout(() => {
+      if (holdSide && !holdMoved) {
+        heldBefore = true;
+        showTileBefore(holdSide, true);
+      }
+    }, 180);
+  });
+  cmp.addEventListener("pointermove", e => {
+    if (!on || !holdSide || !holdStart) return;
+    if (Math.hypot(e.clientX - holdStart.x, e.clientY - holdStart.y) > 12) {
+      holdMoved = true;
+      clearTimeout(holdTimer);
+      if (heldBefore) showTileBefore(holdSide, false);
+      heldBefore = false;
+    }
+  });
+  const endHold = e => {
+    if (!on) return;
+    clearTimeout(holdTimer);
+    const side = holdSide;
+    const moved = holdMoved;
+    const held = heldBefore;
+    if (side) showTileBefore(side, false);
+    holdSide = null;
+    holdStart = null;
+    heldBefore = false;
+    if (!side || moved || held || locked) return;
+    choose(side);
+  };
+  cmp.addEventListener("pointerup", endHold);
+  cmp.addEventListener("pointercancel", () => {
+    clearTimeout(holdTimer);
+    if (holdSide) showTileBefore(holdSide, false);
+    holdSide = null;
+    heldBefore = false;
+  });
+  cmp.addEventListener("click", e => {
+    // Keyboard activation of a tile button has detail 0; pointer choices are handled on pointerup.
+    if (!on || e.detail !== 0) return;
+    const side = sideOf(e.target);
+    if (side) choose(side);
+  });
+  $("hurrSameBtn").addEventListener("click", e => {
+    if (!on) return;
+    e.stopPropagation();
+    choose("same");
+  });
+
   const cardEl = $("activeCard");
-  let down = null;
   cardEl.addEventListener("pointerdown", e => {
     if (!on) return;
-    if (e.target.closest("button")) return;
+    if (e.target.closest("#hurrCompare")) return;
     e.stopPropagation();
-    down = { x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId, moved: false, dx: 0 };
-    clearTimeout(holdTimer);
-    if (phase === "compare") {
-      holdTimer = setTimeout(() => { if (down && !down.moved) setBefore(true); }, 160);
-    }
-  }, true);
-  cardEl.addEventListener("pointermove", e => {
-    if (!on || !down) return;
-    e.stopPropagation();
-    down.dx = e.clientX - down.x;
-    if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 12) {
-      down.moved = true;
-      clearTimeout(holdTimer);
-      if (showingBefore) setBefore(false);
-      if (phase === "compare") {
-        cardEl.style.transform = "translate3d(" + down.dx + "px,0,0) rotate(" + (down.dx / 30) + "deg)";
-      }
-    }
-  }, true);
-  const end = e => {
-    if (!on) return;
-    if (e.target.closest("button") && !down) return;
-    e.stopPropagation();
-    clearTimeout(holdTimer);
-    if (!down || down.id !== e.pointerId) return;
-    const dx = e.clientX - down.x;
-    const moved = down.moved;
-    const held = showingBefore;
-    down = null;
-    cardEl.style.transform = "";
-    if (showingBefore) setBefore(false);
-    if (phase === "compare" && moved && Math.abs(dx) > 70) {
-      answer(dx > 0 ? "damaged" : "not_damaged");
-      return;
-    }
-    if (phase === "pin" && !moved && !held && e.target.closest("#photoBox")) onPinTap(e.clientX, e.clientY);
-  };
-  cardEl.addEventListener("pointerup", end, true);
-  cardEl.addEventListener("pointercancel", e => {
-    if (!on) return;
-    e.stopPropagation();
-    clearTimeout(holdTimer);
-    down = null;
-    cardEl.style.transform = "";
-    setBefore(false);
   }, true);
 
-  $("btnYes").addEventListener("click", e => { if (!on) return; e.stopPropagation(); e.preventDefault(); answer("damaged"); }, true);
-  $("btnNo").addEventListener("click", e => { if (!on) return; e.stopPropagation(); e.preventDefault(); answer("not_damaged"); }, true);
+  $("btnYes").addEventListener("click", e => { if (!on) return; e.stopPropagation(); e.preventDefault(); }, true);
+  $("btnNo").addEventListener("click", e => { if (!on) return; e.stopPropagation(); e.preventDefault(); }, true);
   $("btnUnsure").addEventListener("click", e => { if (!on) return; e.stopPropagation(); e.preventDefault(); }, true);
 
   document.addEventListener("keydown", e => {
     if (!on) return;
-    if (e.key === "ArrowRight") { e.preventDefault(); e.stopPropagation(); if (phase === "compare") answer("damaged"); else nextCard(); }
-    if (e.key === "ArrowLeft") { e.preventDefault(); e.stopPropagation(); if (phase === "compare") answer("not_damaged"); }
-    if (e.key === "ArrowUp") { e.preventDefault(); e.stopPropagation(); }
+    if (e.key === "ArrowRight") { e.preventDefault(); e.stopPropagation(); choose("right"); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); e.stopPropagation(); choose("left"); }
+    if (e.key === "ArrowUp") { e.preventDefault(); e.stopPropagation(); choose("same"); }
   }, true);
 
   const pb = $("packBtn");
   if (pb) new MutationObserver(() => { if (on) setPackChip(); }).observe(pb, { childList: true, characterData: true, subtree: true });
 
-  // keep hurricane text if swipe code re-renders later
   const cq = $("claimQ");
   new MutationObserver(() => {
-    if (!on || !card) return;
-    const want = phase === "pin" ? (lastAnswer === "damaged" ? "Marked damaged" : "Marked not damaged") : "Damaged since before?";
+    if (!on || !current) return;
+    const want = "Which is more damaged?";
     if (cq.textContent !== want) cq.textContent = want;
   }).observe(cq, { childList: true, characterData: true, subtree: true });
 }
@@ -507,11 +689,13 @@ function init() {
   if (local) window.AE_HURR_DEBUG = {
     get on() { return on; },
     get phase() { return phase; },
-    get pair() { return card && card.id; },
+    get pair() { return current && (current.left.id + "|" + current.right.id); },
+    get current() { return current && { left: current.left.id, right: current.right.id, gold: current.gold, winner: current.winner }; },
     get card() { return card; },
     get records() { return loadData().records; },
-    get order() { return cards.map(c => c.id); },
-    answer, nextCard
+    get order() { return tiles.map(c => c.id); },
+    get goldCount() { return goldPairs.length; },
+    choose, nextCard
   };
 }
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();

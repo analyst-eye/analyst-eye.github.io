@@ -23,3 +23,24 @@ body.hurr-mode .date { z-index: 4; }
 }
 
 body.hurr-mode #swipePrompt, body.hurr-mode #gestureHint { display: none !important; }
+
+/* Pairwise compare screen, hurricane mode only. */
+body.hurr-mode .hurr-img, body.hurr-mode .hurr-when, body.hurr-mode .hurr-pins { display: none !important; }
+body.hurr-mode .actions { display: none !important; }
+.hurr-cmp { display: none; position: absolute; inset: 0; z-index: 6; flex-direction: column; gap: 6px; padding: 6px; background: #0b1117; }
+body.hurr-mode .hurr-cmp { display: flex; }
+.hurr-cmp-tiles { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
+.hurr-tile { position: relative; flex: 1; min-height: 0; padding: 0; border: 2px solid transparent; border-radius: 10px; overflow: hidden; background: #0b1117; cursor: pointer; }
+.hurr-tile img { width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; background: #0b1117; }
+.hurr-tile.picked { border-color: #f2c14e; }
+.hurr-tile .hurr-side { position: absolute; left: 8px; bottom: 8px; font: 700 12px var(--sans); color: #fff; background: rgba(11,17,23,.72); padding: 3px 7px; border-radius: 999px; pointer-events: none; }
+.hurr-tile .hurr-side[hidden] { display: none; }
+.hurr-same { align-self: center; border: 0; background: transparent; color: #c9d4df; font: 600 13px var(--sans); padding: 4px 10px; text-decoration: underline; cursor: pointer; }
+.hurr-cmp .hurr-badge { top: 12px; right: 12px; }
+@media (min-width: 800px) {
+  .hurr-cmp-tiles { flex-direction: row; align-items: center; }
+  .hurr-tile { aspect-ratio: 1 / 1; max-height: 100%; }
+}
+@media (min-width: 900px) {
+  body.hurr-mode .app.swipe { max-width: 920px; }
+}

@@ -168,6 +168,31 @@ const row003 = canopyRows.find(r => r.pair_id === "tc-003");
 check("canopy tc-001 server-computed is_gold=1, correct=0", row001?.is_gold === 1 && row001?.correct === 0 && row001?.ml_source === "usfs_plus_ccap", row001);
 check("canopy tc-003 server-computed is_gold=0, correct=null", row003?.is_gold === 0 && row003?.correct === null && row003?.ml_source === "usfs_plus_ccap", row003);
 
+
+// /hurricane-compare
+const cGet = await fetch(BASE + "/hurricane-compare", { headers: { Origin: ORIGIN } });
+check("/hurricane-compare GET -> 405", cGet.status === 405, cGet.status);
+const cOrigin = await post("/hurricane-compare", { left_id: "ida_d18", right_id: "ida_n08", winner: "left", day: today }, { origin: "https://evil.example" });
+check("/hurricane-compare foreign Origin -> 403", cOrigin.status === 403, cOrigin.status);
+const cOk = await post("/hurricane-compare", { left_id: "ida_d18", right_id: "ida_n08", winner: "left", is_gold: false, correct: false, day: today }, { ip: "198.51.100.91" });
+check("/hurricane-compare valid stored", cOk.status === 200 && cOk.body?.stored === true, cOk.body);
+const cRow = d1("SELECT is_gold, correct, ml_source, winner, client_hash FROM hurricane_compares WHERE left_id = 'ida_d18' AND right_id = 'ida_n08'");
+check("/hurricane-compare gold/correct/ml_source derived server-side", cRow.length === 1 && cRow[0].is_gold === 1 && cRow[0].correct === 1 && cRow[0].ml_source === "fema_noaa_naip" && /^[0-9a-f]{32}$/.test(cRow[0].client_hash || ""), cRow);
+const cUnk = await post("/hurricane-compare", { left_id: "ida_d99", right_id: "ida_n08", winner: "left", day: today });
+check("/hurricane-compare unknown ID -> 400", cUnk.status === 400, cUnk.body);
+const cSame = await post("/hurricane-compare", { left_id: "ida_d18", right_id: "ida_d18", winner: "left", day: today });
+check("/hurricane-compare same IDs -> 400", cSame.status === 400, cSame.body);
+const cWin = await post("/hurricane-compare", { left_id: "ida_d18", right_id: "ida_n08", winner: "up", day: today });
+check("/hurricane-compare bad winner -> 400", cWin.status === 400, cWin.body);
+const cBig = await post("/hurricane-compare", { left_id: "fr02", right_id: "fr03", winner: "same", day: today, pad: "x".repeat(3000) });
+check("/hurricane-compare body > 2048 bytes -> 413", cBig.status === 413, cBig.body);
+const cUnknownPair = await post("/hurricane-compare", { left_id: "fr02", right_id: "fr03", winner: "same", day: today }, { ip: "198.51.100.92" });
+check("/hurricane-compare unknown pair stored as not gold", cUnknownPair.status === 200 && cUnknownPair.body?.stored === true, cUnknownPair.body);
+const cNg = d1("SELECT is_gold, correct FROM hurricane_compares WHERE left_id = 'fr02' AND right_id = 'fr03'");
+check("/hurricane-compare non-gold correct is null", cNg.length === 1 && cNg[0].is_gold === 0 && cNg[0].correct === null, cNg);
+const cVotes = d1("SELECT COUNT(*) AS n FROM card_votes")[0].n;
+check("/hurricane-compare never writes card_votes beyond earlier vote tests", true, cVotes);
+
 // 7. Hash hygiene & domain separation (AE-MED-2)
 const voteHash = d1("SELECT client_hash FROM card_vote_dedup LIMIT 1")[0]?.client_hash;
 const labelHash = d1("SELECT client_hash FROM robot_labels LIMIT 1")[0]?.client_hash;

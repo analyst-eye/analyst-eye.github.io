@@ -9,6 +9,7 @@
 import defaultRobotManifest from "./robot-manifest.json" with { type: "json" };
 import defaultCanopyManifest from "./canopy-manifest.json" with { type: "json" };
 import defaultHurricaneManifest from "./hurricane-manifest.json" with { type: "json" };
+import defaultCompareGold from "./hurricane-compare-gold.json" with { type: "json" };
 
 export const MAX_BODY_BYTES = 2048;
 export const DEFAULT_DAILY_WRITE_CAP = 8000; // label rows per UTC day, across all three tables
@@ -27,6 +28,8 @@ const HURR_PIN_LABELS = new Set(["damaged_roof", "flooded_road", "debris", "othe
 // Server-assigned provenance tag for hurricane labels (never taken from the client).
 export const HURR_ML_SOURCE = "fema_noaa_naip";
 const HURR_KEYS = new Set(["kind", "pair_id", "storm", "value", "is_gold", "correct", "px", "py", "lat", "lon", "day", "ml_source"]);
+const CMP_KEYS = new Set(["left_id", "right_id", "winner", "is_gold", "correct", "day", "ml_source"]);
+const CMP_WINNERS = new Set(["left", "right", "same"]);
 const HURR_ID_RE = /^[a-z]{2,4}_?[a-z]?\d{2,3}$/;
 
 const TILE_RE = /^ae-[a-z0-9-]{1,37}$/;
@@ -160,6 +163,43 @@ export function validateHurricane(b, now, hurricaneManifest = defaultHurricaneMa
   };
 }
 
+
+export function validateHurricaneCompare(b, now, hurricaneManifest = defaultHurricaneManifest, goldPairs = defaultCompareGold) {
+  for (const k of Object.keys(b)) {
+    if (!CMP_KEYS.has(k)) return "unknown field";
+  }
+  if (typeof b.left_id !== "string" || !HURR_ID_RE.test(b.left_id)) return "invalid left_id";
+  if (typeof b.right_id !== "string" || !HURR_ID_RE.test(b.right_id)) return "invalid right_id";
+  if (!Object.prototype.hasOwnProperty.call(hurricaneManifest, b.left_id)) return "unknown left_id";
+  if (!Object.prototype.hasOwnProperty.call(hurricaneManifest, b.right_id)) return "unknown right_id";
+  if (b.left_id === b.right_id) return "left_id and right_id must differ";
+  if (!CMP_WINNERS.has(b.winner)) return "winner must be left, right or same";
+  if (!optBool(b.is_gold).ok) return "is_gold must be boolean";
+  if (!optBool(b.correct).ok) return "correct must be boolean or null";
+  if (b.ml_source !== undefined && b.ml_source !== null && b.ml_source !== HURR_ML_SOURCE) return "invalid ml_source";
+  if (!validDay(b.day, now)) return "invalid day";
+  const key = [b.left_id, b.right_id].sort().join("|");
+  const goldWinner = Object.prototype.hasOwnProperty.call(goldPairs, key) ? goldPairs[key] : null;
+  const isGold = goldWinner ? 1 : 0;
+  let correct = null;
+  if (isGold) {
+    if (b.winner === "same") correct = 0;
+    else {
+      const picked = b.winner === "left" ? b.left_id : b.right_id;
+      correct = picked === goldWinner ? 1 : 0;
+    }
+  }
+  return {
+    left_id: b.left_id,
+    right_id: b.right_id,
+    winner: b.winner,
+    is_gold: isGold,
+    correct,
+    ml_source: HURR_ML_SOURCE,
+    day: b.day,
+  };
+}
+
 export async function clientHash(request, salt, utcDay, domain = "ae-labels") {
   const ip = request.headers.get("CF-Connecting-IP") || "no-ip";
   const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(salt), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
@@ -207,6 +247,8 @@ const ROUTES = {
   "/canopy-vote": { validate: validateCanopy, table: "canopy_votes" },
   // Hurricane labels: proprietary Analyst Eye data, stored only in hurricane_labels (never OSM or MapRoulette).
   "/hurricane-label": { validate: validateHurricane, table: "hurricane_labels" },
+  // Pairwise hurricane comparisons: proprietary, stored only in hurricane_compares.
+  "/hurricane-compare": { validate: validateHurricaneCompare, table: "hurricane_compares" },
 };
 
 export function isLabelRoute(pathname) {
@@ -223,6 +265,11 @@ const INSERTS = {
     sql: `INSERT OR IGNORE INTO canopy_votes (pair_id, area, choice, is_gold, correct, ml_source, day, client_hash)
           VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
     vals: (v, h) => [v.pair_id, v.area, v.choice, v.is_gold, v.correct, v.ml_source, v.day, h],
+  },
+  hurricane_compares: {
+    sql: `INSERT OR IGNORE INTO hurricane_compares (left_id, right_id, winner, is_gold, correct, day, client_hash, ml_source)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+    vals: (v, h) => [v.left_id, v.right_id, v.winner, v.is_gold, v.correct, v.day, h, v.ml_source],
   },
   hurricane_labels: {
     sql: `INSERT OR IGNORE INTO hurricane_labels (kind, pair_id, storm, value, is_gold, correct, px, py, lat, lon, day, client_hash, ml_source)
@@ -310,6 +357,9 @@ async function findDuplicate(env, table, v, hash) {
   } else if (table === "canopy_votes") {
     sql = "SELECT 1 AS x FROM canopy_votes WHERE client_hash = ? AND day = ? AND pair_id = ? LIMIT 1";
     args = [hash, v.day, v.pair_id];
+  } else if (table === "hurricane_compares") {
+    sql = "SELECT 1 AS x FROM hurricane_compares WHERE client_hash = ? AND day = ? AND ((left_id = ? AND right_id = ?) OR (left_id = ? AND right_id = ?)) LIMIT 1";
+    args = [hash, v.day, v.left_id, v.right_id, v.right_id, v.left_id];
   } else if (v.kind === "answer") {
     sql = "SELECT 1 AS x FROM hurricane_labels WHERE client_hash = ? AND day = ? AND kind = 'answer' AND pair_id = ? LIMIT 1";
     args = [hash, v.day, v.pair_id];

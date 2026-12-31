@@ -10,6 +10,7 @@ import {
   validateRobot,
   validateCanopy,
   validateHurricane,
+  validateHurricaneCompare,
   HURR_ML_SOURCE,
   validDay,
   clientHash,
@@ -633,5 +634,39 @@ describe("Analyst Eye Swipe Worker (MapRoulette API v3 + Security Hardening)", (
     const cNonGold = validateCanopy({ pair_id: "tc-003", area: "ms_coast", choice: "left", is_gold: true, correct: true, day: "2026-12-30" }, now);
     expect(cNonGold.is_gold).toBe(0);
     expect(cNonGold.correct).toBeNull();
+  });
+});
+
+describe("/hurricane-compare", () => {
+  const now = new Date("2026-12-31T18:00:00Z");
+  const day = "2026-12-31";
+  it("accepts a valid comparison and derives gold, correct, and ml_source server-side", () => {
+    const gold = validateHurricaneCompare({ left_id: "ida_d18", right_id: "ida_n08", winner: "left", is_gold: false, correct: false, day }, now);
+    expect(typeof gold).toBe("object");
+    expect(gold.is_gold).toBe(1);
+    expect(gold.correct).toBe(1);
+    expect(gold.ml_source).toBe("fema_noaa_naip");
+
+    const flipped = validateHurricaneCompare({ left_id: "ida_n08", right_id: "ida_d18", winner: "left", day }, now);
+    expect(flipped.is_gold).toBe(1);
+    expect(flipped.correct).toBe(0);
+
+    const same = validateHurricaneCompare({ left_id: "ida_d18", right_id: "ida_n08", winner: "same", day }, now);
+    expect(same.is_gold).toBe(1);
+    expect(same.correct).toBe(0);
+
+    const unknown = validateHurricaneCompare({ left_id: "fr02", right_id: "fr03", winner: "right", is_gold: true, correct: true, day }, now);
+    expect(unknown.is_gold).toBe(0);
+    expect(unknown.correct).toBeNull();
+  });
+
+  it("rejects unknown IDs, identical IDs, bad winners, and unknown fields", () => {
+    const base = { left_id: "ida_d18", right_id: "ida_n08", winner: "left", day };
+    expect(validateHurricaneCompare({ ...base, left_id: "ida_d99" }, now)).toBe("unknown left_id");
+    expect(validateHurricaneCompare({ ...base, right_id: "ida_n99" }, now)).toBe("unknown right_id");
+    expect(validateHurricaneCompare({ ...base, right_id: "ida_d18" }, now)).toBe("left_id and right_id must differ");
+    expect(validateHurricaneCompare({ ...base, winner: "up" }, now)).toBe("winner must be left, right or same");
+    expect(validateHurricaneCompare({ ...base, admin: true }, now)).toBe("unknown field");
+    expect(validateHurricaneCompare({ ...base, ml_source: "usfs_only" }, now)).toBe("invalid ml_source");
   });
 });
