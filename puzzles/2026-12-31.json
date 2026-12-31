@@ -45,7 +45,7 @@
    "radius_px": 26.9,
    "difficulty": 1,
    "dscore": 45,
-   "tier": "medium",
+   "tier": "easy",
    "dparts": {
     "size": 0.77,
     "zoom": 0.89,
@@ -108,7 +108,7 @@
    "radius_px": 30.0,
    "difficulty": 2,
    "dscore": 62,
-   "tier": "hard",
+   "tier": "medium",
    "dparts": {
     "size": 0.85,
     "zoom": 0.99,
@@ -137,9 +137,9 @@
    "image": "img/2026-12-31-5.jpg",
    "gsd_m": 0.75,
    "radius_px": 20.0,
-   "difficulty": 2,
+   "difficulty": 3,
    "dscore": 24,
-   "tier": "easy",
+   "tier": "hard",
    "dparts": {
     "size": 0.41,
     "zoom": 0.11,
