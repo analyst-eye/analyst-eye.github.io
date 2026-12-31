@@ -9,6 +9,8 @@ import {
 import {
   validateRobot,
   validateCanopy,
+  validateHurricane,
+  HURR_ML_SOURCE,
   validDay,
   clientHash,
   _resetRateLimits,
@@ -547,16 +549,61 @@ describe("Analyst Eye Swipe Worker (MapRoulette API v3 + Security Hardening)", (
     expect(validDay("2027-01-01", now)).toBe(false);
   });
 
-  it("disables /hurricane-label with 404 by default (AE-MED-4)", async () => {
+  it("enables /hurricane-label (no longer 404) and fails closed without storage", async () => {
     const env = makeEnv(db);
     const res = await handler.fetch(new Request("https://worker.example/hurricane-label", {
       method: "POST",
       headers: { "Content-Type": "application/json", Origin: "https://analyst-eye.github.io" },
-      body: JSON.stringify({ kind: "answer", pair_id: "ida-0001", storm: "ida", value: "damaged", day: "2026-12-30" }),
+      body: JSON.stringify({ kind: "answer", pair_id: "ida_d18", storm: "ida", value: "damaged", day: "2026-12-30" }),
     }), env);
-    expect(res.status).toBe(404);
+    expect(res.status).not.toBe(404);
     expect(res.headers.get("X-Content-Type-Options")).toBe("nosniff");
     expect(res.headers.get("Cache-Control")).toBe("no-store");
+  });
+
+  it("validates /hurricane-label strictly against the hurricane manifest and derives gold/correct/ml_source server-side", () => {
+    const now = new Date("2026-12-30T12:00:00Z");
+    const day = "2026-12-30";
+    const base = { kind: "answer", pair_id: "ida_d18", storm: "ida", value: "damaged", day };
+    const ok = validateHurricane(base, now);
+    expect(typeof ok).toBe("object");
+    // ida_d18 is a FEMA gold "damaged" card
+    expect(ok.is_gold).toBe(1);
+    expect(ok.correct).toBe(1);
+    expect(ok.ml_source).toBe(HURR_ML_SOURCE);
+    expect(HURR_ML_SOURCE).toBe("fema_noaa_naip");
+
+    // client lies about gold/correct -> ignored
+    const lie = validateHurricane({ ...base, value: "not_damaged", is_gold: false, correct: true }, now);
+    expect(lie.is_gold).toBe(1);
+    expect(lie.correct).toBe(0);
+
+    // non-gold Francine card: correct stays null
+    const fr = validateHurricane({ kind: "answer", pair_id: "fr19", storm: "francine", value: "damaged", day }, now);
+    expect(fr.is_gold).toBe(0);
+    expect(fr.correct).toBeNull();
+
+    // Michael cards stay in the manifest for now
+    expect(typeof validateHurricane({ kind: "answer", pair_id: "mi_x01", storm: "michael", value: "damaged", day }, now)).toBe("object");
+
+    expect(validateHurricane({ ...base, pair_id: "ida_d99" }, now)).toBe("unknown pair_id");
+    expect(validateHurricane({ ...base, pair_id: "ida-0001" }, now)).toBe("invalid pair_id");
+    expect(validateHurricane({ ...base, storm: "michael" }, now)).toBe("storm does not match pair_id");
+    expect(validateHurricane({ ...base, extra: 1 }, now)).toBe("unknown field");
+    expect(validateHurricane({ ...base, ml_source: "usfs_only" }, now)).toBe("invalid ml_source");
+    expect(validateHurricane({ ...base, value: "maybe" }, now)).toBe("invalid value");
+    expect(validateHurricane({ ...base, px: 10 }, now)).toBe("answer must not carry coordinates");
+    expect(validateHurricane({ ...base, day: "2026-12-27" }, now)).toBe("invalid day");
+
+    const pin = { kind: "pin", pair_id: "ida_d18", storm: "ida", value: "damaged_roof", px: 100.04, py: 200, lat: 29.6, lon: -90.7, day };
+    const okPin = validateHurricane(pin, now);
+    expect(okPin.px).toBe(100);
+    expect(okPin.correct).toBeNull();
+    expect(okPin.ml_source).toBe("fema_noaa_naip");
+    expect(validateHurricane({ ...pin, value: "damaged roof" }, now)).toBe("invalid value");
+    const { lat, ...noLat } = pin;
+    expect(validateHurricane(noLat, now)).toBe("pin needs px, py, lat, lon");
+    expect(validateHurricane({ ...pin, px: 641 }, now)).toBe("px out of range");
   });
 
   it("validates robot tile_id/pack and canopy pair_id/area + computes is_gold/correct server-side (AE-MED-4)", () => {

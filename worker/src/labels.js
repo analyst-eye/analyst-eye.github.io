@@ -8,6 +8,7 @@
  */
 import defaultRobotManifest from "./robot-manifest.json" with { type: "json" };
 import defaultCanopyManifest from "./canopy-manifest.json" with { type: "json" };
+import defaultHurricaneManifest from "./hurricane-manifest.json" with { type: "json" };
 
 export const MAX_BODY_BYTES = 2048;
 export const DEFAULT_DAILY_WRITE_CAP = 8000; // label rows per UTC day, across all three tables
@@ -23,6 +24,10 @@ const ML_SOURCES = new Set(["usfs_only", "usfs_plus_ccap"]);
 const HURR_KINDS = new Set(["answer", "pin"]);
 const HURR_ANSWERS = new Set(["damaged", "not_damaged"]);
 const HURR_PIN_LABELS = new Set(["damaged_roof", "flooded_road", "debris", "other"]);
+// Server-assigned provenance tag for hurricane labels (never taken from the client).
+export const HURR_ML_SOURCE = "fema_noaa_naip";
+const HURR_KEYS = new Set(["kind", "pair_id", "storm", "value", "is_gold", "correct", "px", "py", "lat", "lon", "day", "ml_source"]);
+const HURR_ID_RE = /^[a-z]{2,4}_?[a-z]?\d{2,3}$/;
 
 const TILE_RE = /^ae-[a-z0-9-]{1,37}$/;
 const BOX_RE = /^b\d{1,4}$/;
@@ -116,15 +121,22 @@ export function validateCanopy(b, now, canopyManifest = defaultCanopyManifest) {
   };
 }
 
-export function validateHurricane(b, now) {
+export function validateHurricane(b, now, hurricaneManifest = defaultHurricaneManifest) {
+  // Strict schema: reject any field outside the known set.
+  for (const k of Object.keys(b)) {
+    if (!HURR_KEYS.has(k)) return "unknown field";
+  }
   if (!HURR_KINDS.has(b.kind)) return "kind must be answer or pin";
-  if (typeof b.pair_id !== "string" || !HURR_PAIR_RE.test(b.pair_id)) return "invalid pair_id";
+  if (typeof b.pair_id !== "string" || !HURR_ID_RE.test(b.pair_id)) return "invalid pair_id";
+  if (!Object.prototype.hasOwnProperty.call(hurricaneManifest, b.pair_id)) return "unknown pair_id";
+  const entry = hurricaneManifest[b.pair_id];
   if (typeof b.storm !== "string" || !STORM_RE.test(b.storm)) return "invalid storm";
+  if (b.storm !== entry.storm) return "storm does not match pair_id";
   if (b.kind === "answer" ? !HURR_ANSWERS.has(b.value) : !HURR_PIN_LABELS.has(b.value)) return "invalid value";
-  const gold = optBool(b.is_gold);
-  if (!gold.ok) return "is_gold must be boolean";
-  const correct = optBool(b.correct);
-  if (!correct.ok) return "correct must be boolean or null";
+  // Client is_gold/correct are accepted for compatibility but never trusted; both are derived below.
+  if (!optBool(b.is_gold).ok) return "is_gold must be boolean";
+  if (!optBool(b.correct).ok) return "correct must be boolean or null";
+  if (b.ml_source !== undefined && b.ml_source !== null && b.ml_source !== HURR_ML_SOURCE) return "invalid ml_source";
   const coords = {};
   for (const [k, lo, hi] of [["px", 0, 640], ["py", 0, 640], ["lat", -90, 90], ["lon", -180, 180]]) {
     const v = b[k];
@@ -132,14 +144,18 @@ export function validateHurricane(b, now) {
       if (b.kind === "pin") return "pin needs px, py, lat, lon";
       coords[k] = null;
     } else {
+      if (b.kind === "answer") return "answer must not carry coordinates";
       if (!inRange(v, lo, hi)) return k + " out of range";
       coords[k] = k === "px" || k === "py" ? round1(v) : round6(v);
     }
   }
   if (!validDay(b.day, now)) return "invalid day";
+  const isGold = entry.gold ? 1 : 0;
+  const correct = b.kind === "answer" && isGold === 1 ? (b.value === entry.answer ? 1 : 0) : null;
   return {
-    kind: b.kind, pair_id: b.pair_id, storm: b.storm, value: b.value,
-    is_gold: gold.value ?? 0, correct: b.kind === "answer" ? correct.value : null,
+    kind: b.kind, pair_id: b.pair_id, storm: entry.storm, value: b.value,
+    is_gold: isGold, correct,
+    ml_source: HURR_ML_SOURCE,
     ...coords, day: b.day,
   };
 }
@@ -189,7 +205,8 @@ export async function readCapped(request, maxBytes = MAX_BODY_BYTES) {
 const ROUTES = {
   "/robot-label": { validate: validateRobot, table: "robot_labels" },
   "/canopy-vote": { validate: validateCanopy, table: "canopy_votes" },
-  "/hurricane-label": { validate: validateHurricane, table: "hurricane_labels", featureFlag: "ENABLE_HURRICANE_LABELS" },
+  // Hurricane labels: proprietary Analyst Eye data, stored only in hurricane_labels (never OSM or MapRoulette).
+  "/hurricane-label": { validate: validateHurricane, table: "hurricane_labels" },
 };
 
 export function isLabelRoute(pathname) {
@@ -208,16 +225,16 @@ const INSERTS = {
     vals: (v, h) => [v.pair_id, v.area, v.choice, v.is_gold, v.correct, v.ml_source, v.day, h],
   },
   hurricane_labels: {
-    sql: `INSERT OR IGNORE INTO hurricane_labels (kind, pair_id, storm, value, is_gold, correct, px, py, lat, lon, day, client_hash)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-    vals: (v, h) => [v.kind, v.pair_id, v.storm, v.value, v.is_gold, v.correct, v.px, v.py, v.lat, v.lon, v.day, h],
+    sql: `INSERT OR IGNORE INTO hurricane_labels (kind, pair_id, storm, value, is_gold, correct, px, py, lat, lon, day, client_hash, ml_source)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    vals: (v, h) => [v.kind, v.pair_id, v.storm, v.value, v.is_gold, v.correct, v.px, v.py, v.lat, v.lon, v.day, h, v.ml_source],
   },
 };
 
 export async function handleLabel(request, env, allowedOrigin, jsonResp) {
   const url = new URL(request.url);
   const route = ROUTES[url.pathname];
-  // Disabled unlaunched routes (e.g. /hurricane-label) return 404 until explicitly enabled.
+  // Routes behind a feature flag return 404 until explicitly enabled.
   if (route.featureFlag && String(env[route.featureFlag] || "false").toLowerCase() !== "true") {
     return jsonResp({ error: "Not found" }, 404, allowedOrigin);
   }

@@ -104,8 +104,35 @@ const pl = d1("SELECT id, locked_until, holder FROM push_lock WHERE id = 1");
 check("push_lock row id=1 exists", pl.length === 1 && pl[0].id === 1, pl);
 
 // 4. /hurricane-label disabled -> 404 (AE-MED-4)
-const hDisabled = await post("/hurricane-label", { kind: "answer", pair_id: "ida-0001", storm: "ida", value: "damaged", day: today });
-check("/hurricane-label disabled -> 404", hDisabled.status === 404, hDisabled.status);
+// 4. /hurricane-label enabled, strict validation against the hurricane manifest
+const hGet = await fetch(BASE + "/hurricane-label", { headers: { Origin: ORIGIN } });
+check("/hurricane-label GET -> 405", hGet.status === 405, hGet.status);
+const hBadOrigin = await post("/hurricane-label", { kind: "answer", pair_id: "ida_d18", storm: "ida", value: "damaged", day: today }, { origin: "https://evil.example" });
+check("/hurricane-label foreign Origin -> 403", hBadOrigin.status === 403, hBadOrigin.status);
+const hUnknown = await post("/hurricane-label", { kind: "answer", pair_id: "ida_d99", storm: "ida", value: "damaged", day: today });
+check("/hurricane-label unknown pair_id -> 400", hUnknown.status === 400, hUnknown.body);
+const hStorm = await post("/hurricane-label", { kind: "answer", pair_id: "ida_d18", storm: "michael", value: "damaged", day: today });
+check("/hurricane-label storm mismatch -> 400", hStorm.status === 400, hStorm.body);
+const hExtra = await post("/hurricane-label", { kind: "answer", pair_id: "ida_d18", storm: "ida", value: "damaged", day: today, admin: true });
+check("/hurricane-label unknown field -> 400", hExtra.status === 400, hExtra.body);
+const hMl = await post("/hurricane-label", { kind: "answer", pair_id: "ida_d18", storm: "ida", value: "damaged", day: today, ml_source: "usfs_only" });
+check("/hurricane-label wrong ml_source -> 400", hMl.status === 400, hMl.body);
+const hDay = await post("/hurricane-label", { kind: "answer", pair_id: "ida_d18", storm: "ida", value: "damaged", day: twoDaysAgo });
+check("/hurricane-label day -2d -> 400", hDay.status === 400, hDay.body);
+const hPinBad = await post("/hurricane-label", { kind: "pin", pair_id: "ida_d18", storm: "ida", value: "damaged roof", px: 10, py: 10, lat: 29.6, lon: -90.7, day: today });
+check("/hurricane-label pin label with space -> 400", hPinBad.status === 400, hPinBad.body);
+const hBig = await post("/hurricane-label", { kind: "answer", pair_id: "ida_d18", storm: "ida", value: "damaged", day: today, pad: "x".repeat(3000) });
+check("/hurricane-label body > 2048 bytes -> 413", hBig.status === 413, hBig.status);
+const hOk = await post("/hurricane-label", { kind: "answer", pair_id: "ida_d18", storm: "ida", value: "not_damaged", is_gold: false, correct: true, day: today }, { ip: "198.51.100.77" });
+check("/hurricane-label valid answer stored", hOk.status === 200 && hOk.body?.stored === true, hOk.body);
+const hRow = d1("SELECT is_gold, correct, ml_source, storm FROM hurricane_labels WHERE pair_id = 'ida_d18' AND kind = 'answer'");
+check("/hurricane-label gold/correct/ml_source derived server-side", hRow.length === 1 && hRow[0].is_gold === 1 && hRow[0].correct === 0 && hRow[0].ml_source === "fema_noaa_naip" && hRow[0].storm === "ida", hRow);
+const hDup = await post("/hurricane-label", { kind: "answer", pair_id: "ida_d18", storm: "ida", value: "damaged", day: today }, { ip: "198.51.100.77" });
+check("/hurricane-label duplicate answer -> stored false", hDup.status === 200 && hDup.body?.duplicate === true, hDup.body);
+const hPin = await post("/hurricane-label", { kind: "pin", pair_id: "mi_x01", storm: "michael", value: "debris", px: 300, py: 310, lat: 30.1, lon: -85.7, day: today }, { ip: "198.51.100.78" });
+check("/hurricane-label valid pin stored", hPin.status === 200 && hPin.body?.stored === true, hPin.body);
+const hVotes = d1("SELECT COUNT(*) AS n FROM card_votes WHERE card_id IN ('ida_d18', 'mi_x01')")[0].n;
+check("/hurricane-label never writes card_votes", hVotes === 0, hVotes);
 
 // 5. /robot-label manifest & day validation (AE-MED-4)
 const rBadTile = await post("/robot-label", { kind: "miss", tile_id: "ae-zz-99999999", pack: "gulf", label: "building", px: 100, py: 100, lat: 30, lon: -90, day: today });
