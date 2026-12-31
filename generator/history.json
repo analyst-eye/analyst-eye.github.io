@@ -552,6 +552,13 @@
    "roundabout",
    "tennis",
    "slipway"
+  ],
+  "2027-01-07": [
+   "dune",
+   "bridge",
+   "field",
+   "golf",
+   "water_tower"
   ]
  },
  "used": {
@@ -653,6 +660,11 @@
   "node/3669428470": {
    "cat": "slipway",
    "date": "2026-12-15",
+   "key": null
+  },
+  "node/3929266698": {
+   "cat": "water_tower",
+   "date": "2027-01-07",
    "key": null
   },
   "node/4065659413": {
@@ -1060,6 +1072,11 @@
    "date": "2026-12-12",
    "key": null
   },
+  "way/1096726243": {
+   "cat": "golf",
+   "date": "2027-01-07",
+   "key": null
+  },
   "way/1105425732": {
    "cat": "marina",
    "date": "2026-10-28",
@@ -1103,6 +1120,11 @@
   "way/113616714": {
    "cat": "field",
    "date": "2026-12-31",
+   "key": null
+  },
+  "way/113616723": {
+   "cat": "field",
+   "date": "2027-01-07",
    "key": null
   },
   "way/1137452639": {
@@ -2345,6 +2367,11 @@
    "date": "2026-12-02",
    "key": null
   },
+  "way/548224666": {
+   "cat": "bridge",
+   "date": "2027-01-07",
+   "key": null
+  },
   "way/548224667": {
    "cat": "bridge",
    "date": "2026-12-11",
@@ -2877,7 +2904,7 @@
   },
   "way/wide:sleeping_bear": {
    "cat": "dune",
-   "date": "2026-11-21",
+   "date": "2027-01-07",
    "key": null
   }
  }
