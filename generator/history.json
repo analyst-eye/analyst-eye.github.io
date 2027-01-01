@@ -559,6 +559,13 @@
    "field",
    "golf",
    "water_tower"
+  ],
+  "2027-01-08": [
+   "baseball",
+   "airliner",
+   "roundabout",
+   "water_tower",
+   "slipway"
   ]
  },
  "used": {
@@ -635,6 +642,11 @@
   "node/13241035757": {
    "cat": "water_tower",
    "date": "2026-12-08",
+   "key": null
+  },
+  "node/13389816648": {
+   "cat": "water_tower",
+   "date": "2027-01-08",
    "key": null
   },
   "node/13408463512": {
@@ -797,6 +809,11 @@
    "date": "2026-12-24",
    "key": null
   },
+  "node/9900779464": {
+   "cat": "slipway",
+   "date": "2027-01-08",
+   "key": null
+  },
   "node/9910673055": {
    "cat": "mast",
    "date": "2026-10-20",
@@ -844,7 +861,7 @@
   },
   "node/wide:msyA2": {
    "cat": "airliner",
-   "date": "2026-11-24",
+   "date": "2027-01-08",
    "key": null
   },
   "node/wide:msyB1": {
@@ -1577,6 +1594,11 @@
    "date": "2026-11-05",
    "key": "pool:coastal curl"
   },
+  "way/1376944503": {
+   "cat": "roundabout",
+   "date": "2027-01-08",
+   "key": "roundabout:graf dairy drive"
+  },
   "way/1382012934": {
    "cat": "substation",
    "date": "2026-12-17",
@@ -2041,6 +2063,11 @@
    "cat": "stadium",
    "date": "2026-12-15",
    "key": "stadium:tad gormley stadium"
+  },
+  "way/292384884": {
+   "cat": "baseball",
+   "date": "2027-01-08",
+   "key": null
   },
   "way/300593903": {
    "cat": "wastewater",
