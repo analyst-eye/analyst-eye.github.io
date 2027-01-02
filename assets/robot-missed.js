@@ -408,7 +408,8 @@ function setMode(next) {
   mode = next;
   try { localStorage.setItem(MODE_KEY, mode); } catch (e) {}
   updateModeButtons();
-  if (mode === "robot") enterRobot(); else leaveRobot();
+  if (mode === "robot") { enterRobot(); closeModeSheet(); }
+  else leaveRobot();
 }
 
 function enterRobot() {
@@ -418,13 +419,32 @@ function enterRobot() {
   loadRobotPack(currentPackId());
 }
 
+function closeModeSheet() {
+  const m = $("packModal");
+  if (m) m.hidden = true;
+}
+
+function reloadWithoutModeParam() {
+  // location.href = same URL is ignored by some mobile browsers, so the switch never finishes.
+  // replaceState drops ?mode=robot, then reload always loads the stored destination.
+  try {
+    const u = new URL(location.href);
+    if (u.searchParams.has("mode")) {
+      u.searchParams.delete("mode");
+      history.replaceState(null, "", u.pathname + u.search + u.hash);
+    }
+  } catch (e) {}
+  location.reload();
+}
+
 function leaveRobot() {
   document.body.classList.remove("robot-mode");
   $("robotActions").hidden = true;
   hideMenu();
   pending = null;
+  closeModeSheet();
   // reload so the swipe deck, outline and counters come back exactly as the swipe code renders them
-  location.reload();
+  reloadWithoutModeParam();
 }
 
 function setupEvents() {

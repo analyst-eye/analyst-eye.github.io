@@ -204,7 +204,8 @@ function buildDom() {
       try { localStorage.setItem(MODE_KEY, opt.dataset.mode === "robot" ? "robot" : "swipe"); } catch (err) {}
       const u = new URL(location.href);
       u.searchParams.delete("mode");
-      location.href = u.toString();
+      history.replaceState(null, "", u.pathname + u.search + u.hash);
+      location.reload();
     }, true);
   }
   syncPicker();
@@ -565,7 +566,8 @@ function enterHurricane(persist) {
     try { localStorage.setItem(H_KEY, "1"); } catch (e) {}
     const u = new URL(location.href);
     u.searchParams.delete("mode");
-    location.href = u.toString();
+    history.replaceState(null, "", u.pathname + u.search + u.hash);
+    location.reload();
     return;
   }
   saved = {
@@ -575,6 +577,7 @@ function enterHurricane(persist) {
     sub: $("claimSub").textContent
   };
   document.body.classList.add("hurr-mode");
+  if ($("packModal")) $("packModal").hidden = true;
   setPackChip();
   syncPicker();
   loadPack().catch(err => { $("claimQ").textContent = "Hurricane pack unavailable."; console.error(err); });
@@ -589,7 +592,7 @@ function setupEvents() {
   let heldBefore = false;
 
   function sideOf(el) {
-    if (!el || !el.closest || el.closest(".zoom-pick, #zoomCtrls")) return null;
+    if (!el || !el.closest || el.closest("#zoomCtrls")) return null;
     const tile = el.closest(".hurr-tile");
     return tile ? tile.dataset.side : null;
   }
@@ -600,24 +603,6 @@ function setupEvents() {
     holdPointer = null;
     holdStart = null;
     heldBefore = false;
-  }
-
-  for (const side of ["left", "right"]) {
-    const tile = $(side === "left" ? "hurrTileLeft" : "hurrTileRight");
-    const pick = document.createElement("span");
-    pick.className = "zoom-pick zc";
-    pick.setAttribute("role", "button");
-    pick.setAttribute("tabindex", "0");
-    pick.setAttribute("aria-label", side === "left" ? "Pick first photo as more damaged" : "Pick second photo as more damaged");
-    pick.textContent = "✓";
-    pick.addEventListener("click", e => {
-      e.stopPropagation();
-      if (on && !locked && window.AE_ZOOM.zoomed) choose(side);
-    });
-    pick.addEventListener("keydown", e => {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); pick.click(); }
-    });
-    tile.appendChild(pick);
   }
 
   document.addEventListener("ae:zoom-gesture", () => {
@@ -669,17 +654,14 @@ function setupEvents() {
       return;
     }
     const side = holdSide;
-    const moved = holdMoved || window.AE_ZOOM.blocked || Math.hypot(e.clientX - holdStart.x, e.clientY - holdStart.y) > 12;
+    const moved = holdMoved || window.AE_ZOOM.blocked || Math.hypot(e.clientX - holdStart.x, e.clientY - holdStart.y) > 10;
     const held = heldBefore;
     const samePair = holdStart.pair === current;
     const elapsed = performance.now() - holdStart.t;
     const releasedOn = sideOf(e.target);
     clearHold();
-    if (moved || held || locked || !samePair || elapsed > 450 || releasedOn !== side) return;
-    if (window.AE_ZOOM.zoomed) {
-      window.AE_ZOOM.zoomedTap($(side === "left" ? "hurrTileLeft" : "hurrTileRight"));
-      return;
-    }
+    // Clean tap picks this photo at any zoom. Double-tap reset is dropped; − or the zoom badge resets.
+    if (moved || held || locked || !samePair || elapsed > 300 || releasedOn !== side) return;
     choose(side);
   }
   cmp.addEventListener("pointerup", endHold);

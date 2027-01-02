@@ -278,6 +278,29 @@ const view = { scale: 1, tx: 0, ty: 0 };
 const MIN_SCALE = 1;
 const MAX_SCALE = 4;
 let zoomTile = null;
+const tileViews = new WeakMap();
+
+function ownView(tile) {
+  let v = tileViews.get(tile);
+  if (!v) {
+    v = { scale: 1, tx: 0, ty: 0 };
+    tileViews.set(tile, v);
+  }
+  return v;
+}
+function saveActiveHurricane() {
+  if (zoomMode() !== "hurricane" || !zoomTile) return;
+  const v = ownView(zoomTile);
+  v.scale = view.scale;
+  v.tx = view.tx;
+  v.ty = view.ty;
+}
+function loadHurricaneTile(tile) {
+  const v = ownView(tile);
+  view.scale = v.scale;
+  view.tx = v.tx;
+  view.ty = v.ty;
+}
 
 function zoomMode() {
   const c = document.body.classList;
@@ -309,6 +332,13 @@ function zoomContent(box) {
 }
 function activateZoomTile(tile) {
   if (!tile || !pairTiles().includes(tile)) return;
+  if (zoomMode() === "hurricane") {
+    if (zoomTile && zoomTile !== tile) saveActiveHurricane();
+    zoomTile = tile;
+    loadHurricaneTile(tile);
+    applyView();
+    return;
+  }
   const old = zoomBox();
   if (old !== tile) {
     const a = zoomContent(old), b = zoomContent(tile);
@@ -330,7 +360,14 @@ function placeZoomControls() {
 function applyView() {
   const layer = $("zoomLayer");
   const tiles = pairTiles();
-  if (tiles.length) {
+  if (tiles.length && zoomMode() === "hurricane") {
+    saveActiveHurricane();
+    for (const tile of tiles) {
+      const src = tile === zoomTile || (!zoomTile && tile === tiles[0]) ? view : ownView(tile);
+      const img = tile.querySelector("img");
+      img.style.transform = "translate3d(" + src.tx + "px, " + src.ty + "px, 0) scale(" + src.scale + ")";
+    }
+  } else if (tiles.length) {
     const ref = zoomContent(zoomBox());
     for (const tile of tiles) {
       const size = zoomContent(tile);
@@ -340,7 +377,13 @@ function applyView() {
   } else {
     layer.style.transform = "translate3d(" + view.tx + "px, " + view.ty + "px, 0) scale(" + view.scale + ")";
   }
-  const zoomed = view.scale > 1.01;
+  let zoomed = view.scale > 1.01;
+  if (zoomMode() === "hurricane") {
+    zoomed = pairTiles().some(tile => {
+      const src = tile === zoomTile || (!zoomTile && tile === pairTiles()[0]) ? view : ownView(tile);
+      return src.scale > 1.01;
+    }) || view.scale > 1.01;
+  }
   $("photoBox").classList.toggle("is-zoomed", zoomed);
   if (zoomed && zoomMode() !== "swipe") document.body.classList.add("mode-zoomed");
   else if (document.body.classList.contains("mode-zoomed")) document.body.classList.remove("mode-zoomed");
@@ -387,7 +430,11 @@ function resetView() {
   view.scale = 1;
   view.tx = 0;
   view.ty = 0;
-  document.querySelectorAll(".hurr-tile img, .canopy-tile img").forEach(img => { if (img.style.transform) img.style.transform = ""; });
+  document.querySelectorAll(".hurr-tile, .canopy-tile").forEach(tile => {
+    tileViews.delete(tile);
+    const img = tile.querySelector("img");
+    if (img && img.style.transform) img.style.transform = "";
+  });
   applyView();
 }
 

@@ -58,7 +58,8 @@ function today() {
 function reloadClean() {
   const u = new URL(location.href);
   u.searchParams.delete("mode");
-  location.href = u.toString();
+  history.replaceState(null, "", u.pathname + u.search + u.hash);
+  location.reload();
 }
 
 function buildDom() {
