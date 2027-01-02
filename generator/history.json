@@ -566,6 +566,13 @@
    "roundabout",
    "water_tower",
    "slipway"
+  ],
+  "2027-01-09": [
+   "pier",
+   "field",
+   "cemetery",
+   "substation",
+   "small_plane"
   ]
  },
  "used": {
@@ -916,7 +923,7 @@
   },
   "node/wide:pib3": {
    "cat": "small_plane",
-   "date": "2026-11-25",
+   "date": "2027-01-09",
    "key": null
   },
   "node/wide:pib4": {
@@ -1229,6 +1236,11 @@
    "date": "2026-12-04",
    "key": null
   },
+  "way/1151355731": {
+   "cat": "field",
+   "date": "2027-01-09",
+   "key": null
+  },
   "way/1151416801": {
    "cat": "substation",
    "date": "2026-12-26",
@@ -1358,6 +1370,11 @@
    "cat": "water_tower",
    "date": "2026-11-23",
    "key": null
+  },
+  "way/1230456321": {
+   "cat": "cemetery",
+   "date": "2027-01-09",
+   "key": "cemetery:oak lawn cemetery"
   },
   "way/1235137616": {
    "cat": "track",
@@ -1994,6 +2011,11 @@
    "date": "2026-11-18",
    "key": null
   },
+  "way/221974842": {
+   "cat": "pier",
+   "date": "2027-01-09",
+   "key": null
+  },
   "way/230018277": {
    "cat": "cemetery",
    "date": "2026-12-02",
@@ -2138,6 +2160,11 @@
    "cat": "field",
    "date": "2026-11-15",
    "key": "field:behrman stadium"
+  },
+  "way/346051139": {
+   "cat": "substation",
+   "date": "2027-01-09",
+   "key": null
   },
   "way/352602637": {
    "cat": "baseball",
