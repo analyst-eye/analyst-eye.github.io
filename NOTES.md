@@ -107,3 +107,10 @@ Green when: leaving robot reaches the chosen mode within 2 s, including robot de
 - [x] H1 robot teardown: reload after dropping ?mode=, so a robot deep link cannot reopen robot, and use location.reload instead of assigning the same URL. Close the mode sheet on in-place switches.
 - [x] H2 hurricane zoom is per photo. Clean tap (one finger, <=10 px, <=300 ms, not a pinch or hold) picks at any zoom. Double-tap reset dropped; − or the zoom badge resets. The ✓ buttons are removed from hurricane photos.
 - [x] H3 all 12 switches 12/12 at 390 touch and 12/12 at 1280; robot zoom+pin exits 6/6 and destination votes; independent hurricane zoom 20/20; hold while zoomed shows before and does not vote; vitest 19/19; HTTP 50/50; existing headless 10/10; mode picker 36/36. Older linked-hurricane zoom checks fail because hurricane zoom is now independent and a zoomed tap now picks. Screenshots sm/hurricane_one_zoomed.jpg and sm/hurricane_pick_while_zoomed.jpg. Local commit only.
+
+## Robot undo, feature types, and Wrong box label (Jan 2, 2027)
+Green when: Undo removes the last pin or X; type list includes pier; wrong box shows Wrong box; worker validates feature_type; migration 0006 adds feature_type default building. Local commit only.
+- [x] R0 worktree /workspace/ae-robot-types, branch robot-types, off modefix ee5c77c.
+- [x] R1 Undo, scrollable type sheet, Wrong box label. Building is stored on the pin tap.
+- [x] R2 worker feature_type from assets/robot-feature-types.json; migration 0006.
+- [x] R3 vitest 19/19; HTTP 50/50; feature HTTP 4/4; headless 10/10; picker 36/36; robot UI 20/20; switches 12/12 at 390 and 1280.

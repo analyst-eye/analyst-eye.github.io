@@ -7,6 +7,7 @@
  * cannot be linked across days.
  */
 import defaultRobotManifest from "./robot-manifest.json" with { type: "json" };
+import robotFeatureTypes from "../../assets/robot-feature-types.json" with { type: "json" };
 import defaultCanopyManifest from "./canopy-manifest.json" with { type: "json" };
 import defaultHurricaneManifest from "./hurricane-manifest.json" with { type: "json" };
 import defaultCompareGold from "./hurricane-compare-gold.json" with { type: "json" };
@@ -18,6 +19,7 @@ const PER_ISOLATE_PER_MINUTE = 600;
 
 const ROBOT_KINDS = new Set(["miss", "wrong_box"]);
 const ROBOT_LABELS = new Set(["building", "water", "road", "tower", "other"]);
+const ROBOT_FEATURE_TYPES = new Set(robotFeatureTypes.map(row => row[0]));
 const ROBOT_PACKS = new Set(["gulf", "fl", "ga", "sc"]);
 const CANOPY_AREAS = { atlanta: "usfs_only", ms_coast: "usfs_plus_ccap", savannah: "usfs_plus_ccap" };
 const CANOPY_CHOICES = new Set(["left", "right"]);
@@ -76,6 +78,14 @@ export function validateRobot(b, now, robotManifest = defaultRobotManifest) {
   if (!ROBOT_PACKS.has(b.pack)) return "invalid pack";
   if (robotManifest[b.tile_id] !== b.pack) return "pack does not match tile_id";
   if (!ROBOT_LABELS.has(b.label)) return "invalid label";
+  let feature = "building";
+  if (b.feature_type !== undefined && b.feature_type !== null && b.feature_type !== "") {
+    if (typeof b.feature_type !== "string" || b.feature_type.length > 32) return "invalid feature_type";
+    if (!ROBOT_FEATURE_TYPES.has(b.feature_type)) return "invalid feature_type";
+    feature = b.feature_type;
+  } else if (typeof b.label === "string" && ROBOT_FEATURE_TYPES.has(b.label)) {
+    feature = b.label;
+  }
   if (!inRange(b.px, 0, 640) || !inRange(b.py, 0, 640)) return "px/py out of range";
   if (!inRange(b.lat, -90, 90) || !inRange(b.lon, -180, 180)) return "lat/lon out of range";
   let box = null;
@@ -92,7 +102,7 @@ export function validateRobot(b, now, robotManifest = defaultRobotManifest) {
   }
   if (!validDay(b.day, now)) return "invalid day";
   return {
-    kind: b.kind, tile_id: b.tile_id, pack: b.pack, label: b.label,
+    kind: b.kind, tile_id: b.tile_id, pack: b.pack, label: b.label, feature_type: feature,
     px: round1(b.px), py: round1(b.py), lat: round6(b.lat), lon: round6(b.lon),
     box_id: box, model_version: mv, day: b.day,
   };
@@ -257,9 +267,9 @@ export function isLabelRoute(pathname) {
 
 const INSERTS = {
   robot_labels: {
-    sql: `INSERT OR IGNORE INTO robot_labels (kind, tile_id, pack, label, px, py, lat, lon, box_id, model_version, day, client_hash)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-    vals: (v, h) => [v.kind, v.tile_id, v.pack, v.label, v.px, v.py, v.lat, v.lon, v.box_id, v.model_version, v.day, h],
+    sql: `INSERT OR IGNORE INTO robot_labels (kind, tile_id, pack, label, feature_type, px, py, lat, lon, box_id, model_version, day, client_hash)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    vals: (v, h) => [v.kind, v.tile_id, v.pack, v.label, v.feature_type || "building", v.px, v.py, v.lat, v.lon, v.box_id, v.model_version, v.day, h],
   },
   canopy_votes: {
     sql: `INSERT OR IGNORE INTO canopy_votes (pair_id, area, choice, is_gold, correct, ml_source, day, client_hash)

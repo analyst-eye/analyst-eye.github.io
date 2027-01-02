@@ -35,3 +35,23 @@ body.robot-mode #behindCard { display: none !important; }
 .robot-actions { display: grid; margin-top: 4px; flex-shrink: 0; }
 .robot-actions[hidden] { display: none; }
 .robot-next { border-color: rgba(90, 209, 230, .55); color: var(--cyan); flex-direction: row; gap: 8px; }
+
+/* Compact scrollable feature list and undo. */
+.robot-labels.robot-type-sheet {
+  left: 8px !important;
+  right: 8px;
+  top: auto !important;
+  bottom: 8px;
+  max-height: 42%;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  -webkit-overflow-scrolling: touch;
+}
+.robot-actions { grid-template-columns: auto 1fr; gap: 8px; }
+.robot-undo { border-color: rgba(255, 176, 46, .55); color: #ffb02e; min-width: 84px; }
+.robot-undo[hidden] { display: none; }
+.rb-wrong-lbl { font: 700 13px var(--sans, sans-serif); fill: #ff6b6b; stroke: rgba(0,0,0,.8); stroke-width: 3; paint-order: stroke; }
+
+.robot-labels.robot-type-sheet[hidden] { display: none; }

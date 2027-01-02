@@ -6,7 +6,10 @@
 const $ = id => document.getElementById(id);
 const MODE_KEY = "ae:robot:mode";
 const DATA_KEY = "ae:robot:v1";
-const LABELS = ["building", "water", "road", "tower", "other"];
+let FEATURE_TYPES = [["building", "Building"], ["other", "Other"]];
+let editing = null;
+let menuOpenedAt = 0;
+let shownPin = null;
 const SVGNS = "http://www.w3.org/2000/svg";
 
 let mode = "swipe";
@@ -88,15 +91,12 @@ function buildDom() {
   menu.hidden = true;
   menu.setAttribute("role", "group");
   menu.setAttribute("aria-label", "What did the robot miss?");
-  for (const l of LABELS) {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "rl";
-    b.dataset.label = l;
-    b.textContent = l[0].toUpperCase() + l.slice(1);
-    b.onclick = e => { e.stopPropagation(); commitPin(l); };
-    menu.appendChild(b);
-  }
+  menu.classList.add("robot-type-sheet");
+  fetch("assets/robot-feature-types.json").then(r => r.json()).then(rows => {
+    if (Array.isArray(rows) && rows.length) FEATURE_TYPES = rows;
+    fillTypeMenu();
+  }).catch(() => fillTypeMenu());
+  fillTypeMenu();
   $("photoBox").appendChild(menu);
 
   const actions = document.createElement("div");
@@ -109,6 +109,14 @@ function buildDom() {
   next.id = "robotNextBtn";
   next.innerHTML = 'Next photo <span aria-hidden="true">→</span>';
   next.onclick = nextTile;
+  const undo = document.createElement("button");
+  undo.type = "button";
+  undo.className = "act robot-undo";
+  undo.id = "robotUndoBtn";
+  undo.textContent = "Undo";
+  undo.hidden = true;
+  undo.onclick = e => { e.stopPropagation(); undoLast(); };
+  actions.appendChild(undo);
   actions.appendChild(next);
   $("deck").insertAdjacentElement("afterend", actions);
 
@@ -203,6 +211,8 @@ function showTile() {
   if (window.AE_ZOOM) window.AE_ZOOM.reset();
   card = cards[idx] || null;
   pending = null;
+  editing = null;
+  shownPin = null;
   hideMenu();
   if (!card) return;
   $("cardImg").src = card.image;
@@ -239,10 +249,19 @@ function draw() {
       x.setAttribute("d", "M" + (cx - s) + " " + (cy - s) + "L" + (cx + s) + " " + (cy + s) + "M" + (cx + s) + " " + (cy - s) + "L" + (cx - s) + " " + (cy + s));
       x.setAttribute("class", "rb-x");
       svg.appendChild(x);
+      const t = document.createElementNS(SVGNS, "text");
+      t.setAttribute("x", cx + 12);
+      t.setAttribute("y", cy + 4);
+      t.setAttribute("class", "rb-wrong-lbl");
+      t.textContent = "Wrong box";
+      svg.appendChild(t);
     }
   }
-  for (const r of recs.filter(r => r.kind === "miss")) addPin(pins, r.px, r.py, r.label, false);
-  if (pending) addPin(pins, pending.px, pending.py, null, true);
+  for (const r of recs.filter(r => r.kind === "miss")) {
+    const name = shownPin && shownPin.tile_id === r.tile_id && shownPin.px === r.px && shownPin.py === r.py ? typeName(r.feature_type || r.label || "building") : null;
+    addPin(pins, r.px, r.py, name, false);
+  }
+  syncUndo();
 }
 
 function addPin(svg, px, py, label, isPending) {
@@ -319,20 +338,37 @@ function boxAt(px, py) {
 
 function onTap(clientX, clientY) {
   if (!card) return;
-  if (pending) { pending = null; hideMenu(); draw(); return; }
+  if (!$("robotLabels").hidden) { hideMenu(); editing = null; draw(); return; }
   const [px, py] = screenToChip(clientX, clientY);
   if (px < 0 || py < 0 || px > 640 || py > 640) return;
-  const hit = boxAt(px, py);
-  if (hit) { toggleWrong(hit); return; }
   const d = loadData();
   const near = d.records.find(r => r.kind === "miss" && r.tile_id === card.id && Math.hypot(r.px - px, r.py - py) < 14);
-  if (near) { d.records = d.records.filter(r => r !== near); saveData(d); draw(); return; }
-  pending = { px: Math.round(px * 10) / 10, py: Math.round(py * 10) / 10 };
+  if (near) {
+    editing = near;
+    shownPin = near;
+    draw();
+    showMenu(near.px, near.py);
+    return;
+  }
+  const hit = boxAt(px, py);
+  if (hit) { toggleWrong(hit); return; }
+  const [lat, lon] = toLatLon(card, px, py);
+  const rec = {
+    kind: "miss", tile_id: card.id, pack: pack.id, label: "building", feature_type: "building",
+    px: Math.round(px * 10) / 10, py: Math.round(py * 10) / 10, lat, lon, box_id: null,
+    model_version: robot ? robot.model_version : null, day: today()
+  };
+  d.records.push(rec);
+  saveData(d);
+  sendLabel("/robot-label", rec);
+  editing = rec;
+  shownPin = rec;
   draw();
-  showMenu(px, py);
+  showMenu(rec.px, rec.py);
 }
 
 function showMenu(px, py) {
+  menuOpenedAt = performance.now();
   const menu = $("robotLabels");
   menu.hidden = false;
   const box = $("photoBox");
@@ -348,6 +384,64 @@ function showMenu(px, py) {
   menu.style.top = top + "px";
 }
 function hideMenu() { const m = $("robotLabels"); if (m) m.hidden = true; }
+function typeName(id) {
+  const row = FEATURE_TYPES.find(r => r[0] === id);
+  return row ? row[1] : id;
+}
+
+function fillTypeMenu() {
+  const menu = $("robotLabels");
+  if (!menu) return;
+  menu.innerHTML = "";
+  for (const row of FEATURE_TYPES) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "rl";
+    b.dataset.label = row[0];
+    b.textContent = row[1];
+    b.onclick = e => { e.stopPropagation(); chooseType(row[0]); };
+    menu.appendChild(b);
+  }
+}
+
+function chooseType(type) {
+  if (performance.now() - menuOpenedAt < 450) return;
+  if (!editing || !card) { hideMenu(); return; }
+  const d = loadData();
+  const rec = d.records.find(r => r.kind === "miss" && r.tile_id === editing.tile_id && r.px === editing.px && r.py === editing.py);
+  if (!rec) { hideMenu(); return; }
+  rec.feature_type = type;
+  rec.label = ["building", "water", "road", "tower", "other"].includes(type) ? type : "building";
+  saveData(d);
+  sendLabel("/robot-label", rec);
+  shownPin = rec;
+  editing = null;
+  hideMenu();
+  draw();
+}
+
+function undoLast() {
+  if (!card) return;
+  const d = loadData();
+  for (let i = d.records.length - 1; i >= 0; i--) {
+    if (d.records[i].tile_id === card.id) {
+      d.records.splice(i, 1);
+      break;
+    }
+  }
+  saveData(d);
+  editing = null;
+  shownPin = null;
+  hideMenu();
+  draw();
+}
+
+function syncUndo() {
+  const b = $("robotUndoBtn");
+  if (!b) return;
+  const has = !!(card && tileRecords().length);
+  b.hidden = !has;
+}
 
 function commitPin(label) {
   if (!pending || !card) return;
