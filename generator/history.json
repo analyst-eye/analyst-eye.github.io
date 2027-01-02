@@ -1314,6 +1314,11 @@
    "date": "2026-12-19",
    "key": "substation:abita springs substation"
   },
+  "way/1174568224": {
+   "cat": "bridge",
+   "date": "2027-01-02",
+   "key": "bridge:chef menteur bridge"
+  },
   "way/1176577573": {
    "cat": "solar",
    "date": "2026-11-27",
