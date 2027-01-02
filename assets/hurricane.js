@@ -291,6 +291,7 @@ function pickUnknown() {
 }
 
 function showPair() {
+  if (window.AE_ZOOM) window.AE_ZOOM.reset();
   locked = false;
   const wantGold = goldPairs.length && (shown % goldEvery === 0);
   current = wantGold ? pickGold() : pickUnknown();
@@ -582,27 +583,71 @@ function enterHurricane(persist) {
 function setupEvents() {
   const cmp = $("hurrCompare");
   let holdSide = null;
+  let holdPointer = null;
   let holdMoved = false;
   let holdStart = null;
   let heldBefore = false;
 
   function sideOf(el) {
-    const tile = el && el.closest && el.closest(".hurr-tile");
+    if (!el || !el.closest || el.closest(".zoom-pick, #zoomCtrls")) return null;
+    const tile = el.closest(".hurr-tile");
     return tile ? tile.dataset.side : null;
   }
+  function clearHold() {
+    clearTimeout(holdTimer);
+    if (holdSide) showTileBefore(holdSide, false);
+    holdSide = null;
+    holdPointer = null;
+    holdStart = null;
+    heldBefore = false;
+  }
+
+  for (const side of ["left", "right"]) {
+    const tile = $(side === "left" ? "hurrTileLeft" : "hurrTileRight");
+    const pick = document.createElement("span");
+    pick.className = "zoom-pick zc";
+    pick.setAttribute("role", "button");
+    pick.setAttribute("tabindex", "0");
+    pick.setAttribute("aria-label", side === "left" ? "Pick first photo as more damaged" : "Pick second photo as more damaged");
+    pick.textContent = "✓";
+    pick.addEventListener("click", e => {
+      e.stopPropagation();
+      if (on && !locked && window.AE_ZOOM.zoomed) choose(side);
+    });
+    pick.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); pick.click(); }
+    });
+    tile.appendChild(pick);
+  }
+
+  document.addEventListener("ae:zoom-gesture", () => {
+    if (!on || !holdSide) return;
+    clearTimeout(holdTimer);
+    showTileBefore(holdSide, false);
+    holdMoved = true;
+    heldBefore = false;
+  });
 
   cmp.addEventListener("pointerdown", e => {
     if (!on || locked) return;
     const side = sideOf(e.target);
     if (!side) return;
     e.stopPropagation();
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    if (holdSide || window.AE_ZOOM.blocked) {
+      clearTimeout(holdTimer);
+      if (holdSide) showTileBefore(holdSide, false);
+      holdMoved = true;
+      return;
+    }
     holdSide = side;
+    holdPointer = e.pointerId;
     holdMoved = false;
     heldBefore = false;
-    holdStart = { x: e.clientX, y: e.clientY };
+    holdStart = { x: e.clientX, y: e.clientY, t: performance.now(), pair: current };
     clearTimeout(holdTimer);
     holdTimer = setTimeout(() => {
-      if (holdSide && !holdMoved) {
+      if (holdSide && !holdMoved && !window.AE_ZOOM.blocked) {
         heldBefore = true;
         showTileBefore(holdSide, true);
       }
@@ -610,32 +655,38 @@ function setupEvents() {
   });
   cmp.addEventListener("pointermove", e => {
     if (!on || !holdSide || !holdStart) return;
-    if (Math.hypot(e.clientX - holdStart.x, e.clientY - holdStart.y) > 12) {
+    if (e.pointerId === holdPointer && Math.hypot(e.clientX - holdStart.x, e.clientY - holdStart.y) > 12) {
       holdMoved = true;
       clearTimeout(holdTimer);
-      if (heldBefore) showTileBefore(holdSide, false);
+      showTileBefore(holdSide, false);
       heldBefore = false;
     }
   });
-  const endHold = e => {
-    if (!on) return;
-    clearTimeout(holdTimer);
+  function endHold(e) {
+    if (!on || !holdSide) return;
+    if (e.pointerId !== holdPointer) {
+      holdMoved = true;
+      return;
+    }
     const side = holdSide;
-    const moved = holdMoved;
+    const moved = holdMoved || window.AE_ZOOM.blocked || Math.hypot(e.clientX - holdStart.x, e.clientY - holdStart.y) > 12;
     const held = heldBefore;
-    if (side) showTileBefore(side, false);
-    holdSide = null;
-    holdStart = null;
-    heldBefore = false;
-    if (!side || moved || held || locked) return;
+    const samePair = holdStart.pair === current;
+    const elapsed = performance.now() - holdStart.t;
+    const releasedOn = sideOf(e.target);
+    clearHold();
+    if (moved || held || locked || !samePair || elapsed > 450 || releasedOn !== side) return;
+    if (window.AE_ZOOM.zoomed) {
+      window.AE_ZOOM.zoomedTap($(side === "left" ? "hurrTileLeft" : "hurrTileRight"));
+      return;
+    }
     choose(side);
-  };
+  }
   cmp.addEventListener("pointerup", endHold);
-  cmp.addEventListener("pointercancel", () => {
-    clearTimeout(holdTimer);
-    if (holdSide) showTileBefore(holdSide, false);
-    holdSide = null;
-    heldBefore = false;
+  cmp.addEventListener("pointercancel", () => { clearHold(); });
+  window.addEventListener("pointerup", e => {
+    // Release outside the comparison must not leave the before-image showing.
+    if (holdSide && e.pointerId === holdPointer && !cmp.contains(e.target)) clearHold();
   });
   cmp.addEventListener("click", e => {
     // Keyboard activation of a tile button has detail 0; pointer choices are handled on pointerup.

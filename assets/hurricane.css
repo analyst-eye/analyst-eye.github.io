@@ -3,7 +3,7 @@
 body.hurr-mode .hurr-img { display: block; }
 body.hurr-mode #cardImg, body.hurr-mode .outline-svg, body.hurr-mode .mapped-pill, body.hurr-mode .outline-toggle,
 body.hurr-mode .claim-tag, body.hurr-mode .stats, body.hurr-mode .status-line, body.hurr-mode #behindCard,
-body.hurr-mode .zoom-ctrls, body.hurr-mode .robot-svg, body.hurr-mode #robotActions { display: none !important; }
+body.hurr-mode .robot-svg, body.hurr-mode #robotActions { display: none !important; }
 body.hurr-mode #btnUnsure { display: none !important; }
 body.hurr-mode .actions { grid-template-columns: 1fr 1fr; }
 body.hurr-pin .actions { display: none !important; }

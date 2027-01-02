@@ -277,12 +277,73 @@ let outlineOn = true;
 const view = { scale: 1, tx: 0, ty: 0 };
 const MIN_SCALE = 1;
 const MAX_SCALE = 4;
+let zoomTile = null;
+
+function zoomMode() {
+  const c = document.body.classList;
+  if (c.contains("canopy-mode")) return "canopy";
+  if (c.contains("hurr-mode")) return "hurricane";
+  if (c.contains("robot-mode")) return "robot";
+  return "swipe";
+}
+function pairTiles() {
+  const m = zoomMode();
+  if (m === "hurricane") return Array.from(document.querySelectorAll(".hurr-tile"));
+  if (m === "canopy") return Array.from(document.querySelectorAll(".canopy-tile"));
+  return [];
+}
+function zoomBox() {
+  const tiles = pairTiles();
+  if (!tiles.length) return $("photoBox");
+  return tiles.includes(zoomTile) ? zoomTile : tiles[0];
+}
+function zoomContent(box) {
+  const W = box.clientWidth || 1, H = box.clientHeight || 1;
+  if (box.matches(".hurr-tile, .canopy-tile")) {
+    const img = box.querySelector("img");
+    const iw = img && img.naturalWidth || 1, ih = img && img.naturalHeight || 1;
+    const s = Math.min(W / iw, H / ih);
+    return { w: iw * s, h: ih * s };
+  }
+  return { w: W, h: H };
+}
+function activateZoomTile(tile) {
+  if (!tile || !pairTiles().includes(tile)) return;
+  const old = zoomBox();
+  if (old !== tile) {
+    const a = zoomContent(old), b = zoomContent(tile);
+    view.tx *= b.w / a.w;
+    view.ty *= b.h / a.h;
+  }
+  zoomTile = tile;
+}
+function placeZoomControls() {
+  const z = $("zoomCtrls");
+  const canopy = $("canopyStage");
+  if (zoomMode() === "canopy" && canopy) {
+    if (z.parentElement !== canopy) canopy.appendChild(z);
+  } else if (z.parentElement !== $("photoBox")) {
+    $("photoBox").insertBefore(z, $("goldOverlay"));
+  }
+}
 
 function applyView() {
   const layer = $("zoomLayer");
-  layer.style.transform = `translate3d(${view.tx}px, ${view.ty}px, 0) scale(${view.scale})`;
+  const tiles = pairTiles();
+  if (tiles.length) {
+    const ref = zoomContent(zoomBox());
+    for (const tile of tiles) {
+      const size = zoomContent(tile);
+      const img = tile.querySelector("img");
+      img.style.transform = "translate3d(" + (view.tx * size.w / ref.w) + "px, " + (view.ty * size.h / ref.h) + "px, 0) scale(" + view.scale + ")";
+    }
+  } else {
+    layer.style.transform = "translate3d(" + view.tx + "px, " + view.ty + "px, 0) scale(" + view.scale + ")";
+  }
   const zoomed = view.scale > 1.01;
   $("photoBox").classList.toggle("is-zoomed", zoomed);
+  if (zoomed && zoomMode() !== "swipe") document.body.classList.add("mode-zoomed");
+  else if (document.body.classList.contains("mode-zoomed")) document.body.classList.remove("mode-zoomed");
   const badge = $("zoomResetBtn");
   badge.hidden = !zoomed;
   badge.textContent = (Math.round(view.scale * 10) / 10).toFixed(1).replace(/\.0$/, "") + "×";
@@ -291,9 +352,7 @@ function applyView() {
 }
 
 function clampPan() {
-  const box = $("photoBox");
-  const W = box.clientWidth || 1;
-  const H = box.clientHeight || 1;
+  const { w: W, h: H } = zoomContent(zoomBox());
   const maxX = Math.max(0, (view.scale - 1) * W / 2);
   const maxY = Math.max(0, (view.scale - 1) * H / 2);
   view.tx = Math.max(-maxX, Math.min(maxX, view.tx));
@@ -306,7 +365,7 @@ function clampPan() {
 }
 
 function setScale(next, focalX, focalY) {
-  const box = $("photoBox");
+  const box = zoomBox();
   const rect = box.getBoundingClientRect();
   const cx = rect.left + rect.width / 2;
   const cy = rect.top + rect.height / 2;
@@ -328,6 +387,7 @@ function resetView() {
   view.scale = 1;
   view.tx = 0;
   view.ty = 0;
+  document.querySelectorAll(".hurr-tile img, .canopy-tile img").forEach(img => { if (img.style.transform) img.style.transform = ""; });
   applyView();
 }
 
@@ -350,7 +410,7 @@ function renderCard(card) {
   currentCard = card;
   awaitingGoldNext = false;
   setOutline(true);
-  resetView();
+  if (zoomMode() === "swipe") resetView();
   $("goldOverlay").hidden = true;
   setActionsEnabled(true);
 
@@ -703,12 +763,168 @@ function setupGestures() {
   cardEl.addEventListener("pointercancel", e => endPointer(e, true));
 
   photo.addEventListener("wheel", e => {
+    if (zoomMode() !== "swipe") return;
     if (!currentCard || awaitingGoldNext) return;
     e.preventDefault();
     const factor = e.deltaY < 0 ? 1.12 : 1 / 1.12;
     setScale(view.scale * factor, e.clientX, e.clientY);
   }, { passive: false });
 }
+
+// Shared gestures for hurricane, robot-missed and tree cover. Uses map check's view and zoom controls.
+(() => {
+  const pointers = new Map();
+  let g = null;
+  const gesture = { blocked: false, start: 0, moved: false };
+  const pts = () => Array.from(pointers.values());
+  const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  const mid = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
+
+  function surface(target) {
+    if (!target || !target.closest || target.closest("#zoomCtrls, .zoom-pick, .robot-labels")) return null;
+    const m = zoomMode();
+    if (m === "hurricane") return target.closest(".hurr-tile");
+    if (m === "canopy") return target.closest(".canopy-tile");
+    if (m === "robot") return target.closest("button") ? null : target.closest("#photoBox");
+    return null;
+  }
+  function notify() { document.dispatchEvent(new CustomEvent("ae:zoom-gesture")); }
+  function beginPinch() {
+    const p = pts();
+    if (p.length < 2 || !g) return;
+    g.pinched = true;
+    gesture.blocked = true;
+    g.pinchDist = Math.max(1, dist(p[0], p[1]));
+    g.pinchScale = view.scale;
+    g.pinchTx = view.tx;
+    g.pinchTy = view.ty;
+    g.pinchMid = mid(p[0], p[1]);
+    notify();
+  }
+
+  window.addEventListener("pointerdown", e => {
+    if (zoomMode() === "swipe") return;
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    const s = surface(e.target);
+    if (!s) {
+      if (pointers.size === 0) gesture.blocked = false;
+      return;
+    }
+    placeZoomControls();
+    if (pointers.size === 0) {
+      activateZoomTile(s);
+      gesture.blocked = false;
+      gesture.moved = false;
+      gesture.start = performance.now();
+      g = { surface: s, x: e.clientX, y: e.clientY, pinched: false, panX: view.tx, panY: view.ty, ox: e.clientX, oy: e.clientY };
+    }
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.size >= 2) beginPinch();
+  }, true);
+
+  window.addEventListener("pointermove", e => {
+    if (!g || !pointers.has(e.pointerId)) return;
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.size >= 2) {
+      if (g.stale) return;
+      const p = pts();
+      const d = dist(p[0], p[1]);
+      const m = mid(p[0], p[1]);
+      const box = zoomBox().getBoundingClientRect();
+      const cx = box.left + box.width / 2, cy = box.top + box.height / 2;
+      const next = Math.max(MIN_SCALE, Math.min(MAX_SCALE, g.pinchScale * d / g.pinchDist));
+      const ratio = next / (g.pinchScale || 1);
+      const fx = g.pinchMid.x - cx, fy = g.pinchMid.y - cy;
+      view.scale = next;
+      view.tx = fx - ratio * (fx - g.pinchTx) + (m.x - g.pinchMid.x);
+      view.ty = fy - ratio * (fy - g.pinchTy) + (m.y - g.pinchMid.y);
+      clampPan();
+      applyView();
+      return;
+    }
+    const dx = e.clientX - g.x, dy = e.clientY - g.y;
+    if (Math.hypot(dx, dy) > 12) {
+      gesture.moved = true;
+      gesture.blocked = true;
+      notify();
+    }
+    if (!g.stale && view.scale > 1.01 && (gesture.moved || g.pinched)) {
+      view.tx = g.panX + (e.clientX - g.ox);
+      view.ty = g.panY + (e.clientY - g.oy);
+      clampPan();
+      applyView();
+    }
+  }, true);
+
+  function end(e, cancelled) {
+    if (!g || !pointers.has(e.pointerId)) return;
+    if (!cancelled && !g.pinched && Math.hypot(e.clientX - g.x, e.clientY - g.y) > 12) {
+      gesture.moved = true;
+      gesture.blocked = true;
+    }
+    pointers.delete(e.pointerId);
+    if (cancelled) gesture.blocked = true;
+    if (pointers.size > 0) {
+      const r = pts()[0];
+      g.panX = view.tx; g.panY = view.ty; g.ox = r.x; g.oy = r.y;
+      if (pointers.size >= 2) beginPinch();
+      return;
+    }
+    g = null;
+  }
+  window.addEventListener("pointerup", e => end(e, false), true);
+  window.addEventListener("pointercancel", e => end(e, true), true);
+
+  document.addEventListener("wheel", e => {
+    if (zoomMode() === "swipe") return;
+    const s = surface(e.target);
+    if (!s) return;
+    e.preventDefault();
+    activateZoomTile(s);
+    const factor = e.deltaY < 0 ? 1.12 : 1 / 1.12;
+    setScale(view.scale * factor, e.clientX, e.clientY);
+  }, { passive: false });
+
+  document.addEventListener("contextmenu", e => {
+    if (zoomMode() !== "swipe" && surface(e.target)) e.preventDefault();
+  });
+
+  let lastMode = zoomMode();
+  new MutationObserver(() => {
+    const m = zoomMode();
+    placeZoomControls();
+    if (m !== lastMode) {
+      lastMode = m;
+      resetView();
+    }
+  }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+
+  let lastZoomTap = null;
+  window.AE_ZOOM = {
+    reset() {
+      if (g) { g.stale = true; gesture.blocked = true; }
+      lastZoomTap = null;
+      resetView();
+      placeZoomControls();
+    },
+    // A double tap while zoomed resets a comparison without voting.
+    zoomedTap(tile) {
+      const now = performance.now();
+      if (lastZoomTap && lastZoomTap.tile === tile && now - lastZoomTap.t < 320) {
+        lastZoomTap = null;
+        resetView();
+        return;
+      }
+      lastZoomTap = { tile, t: now };
+    },
+    get scale() { return view.scale; },
+    get tx() { return view.tx; },
+    get ty() { return view.ty; },
+    get blocked() { return gesture.blocked; },
+    get duration() { return performance.now() - gesture.start; },
+    get zoomed() { return view.scale > 1.01; }
+  };
+})();
 
 // Modal controls
 function openModal() {

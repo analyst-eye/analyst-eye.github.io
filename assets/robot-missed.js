@@ -200,6 +200,7 @@ function tileRecords() {
 }
 
 function showTile() {
+  if (window.AE_ZOOM) window.AE_ZOOM.reset();
   card = cards[idx] || null;
   pending = null;
   hideMenu();
@@ -427,30 +428,42 @@ function leaveRobot() {
 }
 
 function setupEvents() {
+  if (window.MutationObserver) {
+    new MutationObserver(() => {
+      if (mode === "robot" && pending && !$("robotLabels").hidden) showMenu(pending.px, pending.py);
+    }).observe($("zoomLayer"), { attributes: true, attributeFilter: ["style"] });
+  }
   const cardEl = $("activeCard");
   let down = null;
   cardEl.addEventListener("pointerdown", e => {
     if (mode !== "robot") return;
     if (e.target.closest("button")) return;
     e.stopPropagation();
+    if (down || window.AE_ZOOM.blocked) {
+      if (down) down.moved = true;
+      return;
+    }
     down = { x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId, moved: false };
   }, true);
   cardEl.addEventListener("pointermove", e => {
     if (mode !== "robot") return;
     if (e.target.closest("button") && !down) return;
     e.stopPropagation();
-    if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) > 12) down.moved = true;
+    if (down && (window.AE_ZOOM.blocked || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 12)) down.moved = true;
   }, true);
   cardEl.addEventListener("pointerup", e => {
     if (mode !== "robot") return;
     if (e.target.closest("button") && !down) return;
     e.stopPropagation();
     if (!down || down.id !== e.pointerId) return;
-    const wasTap = !down.moved && performance.now() - down.t < 600;
+    const wasTap = !down.moved && !window.AE_ZOOM.blocked && performance.now() - down.t < 600;
     down = null;
     if (wasTap && e.target.closest("#photoBox")) onTap(e.clientX, e.clientY);
   }, true);
   cardEl.addEventListener("pointercancel", e => { if (mode === "robot") { e.stopPropagation(); down = null; } }, true);
+  window.addEventListener("pointerup", e => {
+    if (mode === "robot" && down && e.pointerId === down.id && !cardEl.contains(e.target)) down = null;
+  });
   document.addEventListener("keydown", e => {
     if (mode !== "robot") return;
     if (["ArrowLeft", "ArrowRight", "ArrowUp"].includes(e.key)) { e.preventDefault(); e.stopPropagation(); }

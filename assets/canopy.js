@@ -77,7 +77,23 @@ function buildDom() {
     img.alt = "Aerial photo";
     img.draggable = false;
     b.appendChild(img);
-    b.addEventListener("click", e => { e.stopPropagation(); answer(side); });
+    const pick = document.createElement("span");
+    pick.className = "zoom-pick zc";
+    // The enclosing tile is itself a button and supports keyboard activation.
+    pick.setAttribute("aria-hidden", "true");
+    pick.textContent = "✓";
+    b.appendChild(pick);
+    b.addEventListener("click", e => {
+      e.stopPropagation();
+      if (e.target.closest(".zoom-pick")) {
+        if (window.AE_ZOOM.zoomed) answer(side);
+        return;
+      }
+      if (e.detail === 0) { answer(side); return; }
+      if (window.AE_ZOOM.blocked || window.AE_ZOOM.duration > 450) return;
+      if (window.AE_ZOOM.zoomed) { window.AE_ZOOM.zoomedTap(b); return; }
+      answer(side);
+    });
     stage.appendChild(b);
   }
   const badge = document.createElement("div");
@@ -193,13 +209,14 @@ function verdictText() {
 }
 
 function showPair() {
+  if (window.AE_ZOOM) window.AE_ZOOM.reset();
   pair = pairs[idx] || null;
   answered = false;
   lastCorrect = null;
   if (!pair) return;
   $("canopyLeft").querySelector("img").src = tiles[pair.left].image;
   $("canopyRight").querySelector("img").src = tiles[pair.right].image;
-  for (const id of ["canopyLeft", "canopyRight"]) { $(id).classList.remove("is-answer", "is-picked", "is-wrong"); $(id).disabled = false; }
+  for (const id of ["canopyLeft", "canopyRight"]) { $(id).classList.remove("is-answer", "is-picked", "is-wrong"); $(id).disabled = false; $(id).removeAttribute("aria-disabled"); }
   $("canopyBadge").hidden = true;
   $("canopyActions").hidden = true;
   $("activeCard").hidden = false;
@@ -235,8 +252,9 @@ function answer(side) {
     badge.textContent = correct ? "Correct" : "Not quite";
     badge.className = "canopy-badge " + (correct ? "ok" : "bad");
   }
-  $("canopyLeft").disabled = true;
-  $("canopyRight").disabled = true;
+  // Keep the tiles responsive to zoom and pan after answering; answer() prevents another vote.
+  $("canopyLeft").setAttribute("aria-disabled", "true");
+  $("canopyRight").setAttribute("aria-disabled", "true");
   $("canopyActions").hidden = false;
   setText();
 }

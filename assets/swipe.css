@@ -838,3 +838,25 @@ body.about-body {
   .mode .pack-btn { padding: 4px 9px; font-size: 11.5px; }
   .mode .cnt { min-width: 0; letter-spacing: 0; font-size: 10px; text-align: right; line-height: 1.25; }
 }
+
+/* Shared map-check zoom controls and linked images in the other modes. */
+body.hurr-mode #zoomCtrls { z-index: 8; }
+body.canopy-mode #canopyStage #zoomCtrls { z-index: 8; }
+.zoom-pick { display: none; }
+body.mode-zoomed .hurr-tile > .zoom-pick,
+body.mode-zoomed .canopy-tile:not([aria-disabled="true"]) > .zoom-pick {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  z-index: 7;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: #7dffa3;
+  border-color: rgba(125, 255, 163, .75);
+}
+.hurr-tile img, .canopy-tile img { transform-origin: 50% 50%; }
+.hurr-tile, .canopy-tile { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+body.mode-zoomed .hurr-tile, body.mode-zoomed .canopy-tile { cursor: grab; }
