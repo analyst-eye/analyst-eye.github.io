@@ -85,3 +85,10 @@ Green when: compare screen replaces damaged/undamaged inside Hurricane damage mo
 - [x] C4 vitest 19/19; local HTTP 50/50; existing headless 10/10; local compare browser 30/34 because production API URL posts /hurricane-compare and loads /stats (expected locally). Preview browser from outside 34/34, 0 console/page errors, 0 CSP, 0 POSTs.
 - [x] C5 deployed frontend only to ae-rm-7754cd55. https://ae-rm-7754cd55.pages.dev/swipe HTTP 200, X-Robots-Tag noindex, nofollow, robots.txt Disallow /, noindex meta, SWIPE_API_URL blank. Outside Chrome 390 and 1280: 34/34, 0 errors, 0 POSTs. Worker not deployed, no remote migration, no GitHub push.
 - [x] C6 screenshots in sm/ as JPG max 768px. Local commit on hurricane-compare.
+
+## Make modes easy to find (Jan 2, 2027)
+Green when: homepage banner names the modes; swipe mode pill is visibly tappable with a one-time first-visit hint; four ?mode= deep links open the right mode from empty storage; cache versions bumped; existing unit/HTTP/headless suites and new browser checks pass at 390x844 and 1280x800 with 0 errors, 0 CSP, 0 non-GET; screenshots exist. Local commit only.
+- [x] F0 new worktree /workspace/ae-modes-findable, branch modes-findable, off origin/main 7c4656f (newer than 112f5e4).
+- [x] F1 homepage banner and Keep swiping name the modes; existing pill shows current mode, 44px tall; one-time 5-second hint; changed asset versions bumped. All four deep links already worked on fresh visits.
+- [x] F2 vitest 19/19; local HTTP 50/50; existing headless 10/10; new browser checks 36/36 at 390x844 touch and 1280x800 with fresh contexts: 0 console/page errors, 0 CSP violations, 0 non-GET requests.
+- [x] F3 10 JPG screenshots (max 768px) in /workspace/ae-modes-findable/sm/, untracked. Local commit on modes-findable only; no push, no deploy, no Worker changes.

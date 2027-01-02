@@ -781,3 +781,60 @@ body.about-body {
 .pack-opt .pm { display: block; font: 500 11.5px var(--mono); color: var(--dim); margin-top: 3px; letter-spacing: .03em; }
 .pack-opt .pk { font: 600 11px var(--mono); color: var(--amber); text-transform: uppercase; letter-spacing: .08em; white-space: nowrap; }
 .pack-note { font-size: 12px; color: var(--dim); margin: 12px 2px 0; }
+
+/* Current mode and one-time first-visit hint on the existing picker. */
+.mode { position: relative; }
+.mode .pack-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 4px 12px;
+  font: 600 12px var(--sans);
+  letter-spacing: .01em;
+  text-transform: none;
+  white-space: nowrap;
+  background: rgba(79, 209, 224, .12);
+  border: 1px solid rgba(79, 209, 224, .75);
+  border-radius: 12px;
+}
+.mode .pack-btn::before { content: "MODE:"; font-weight: 500; margin-right: 1px; }
+.mode .pack-btn .pack-caret { opacity: 1; }
+.mode-hint {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 30;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--amber, #ffb02e);
+  color: #0b1117;
+  font: 700 12px var(--sans);
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .35);
+}
+.mode-hint::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 24px;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-bottom: 6px solid var(--amber, #ffb02e);
+}
+@keyframes modeHintPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 176, 46, .55); }
+  50% { box-shadow: 0 0 0 6px rgba(255, 176, 46, 0); }
+}
+.mode .pack-btn.mode-hint-pulse { animation: modeHintPulse 1.4s ease-out 3; }
+@media (prefers-reduced-motion: reduce) {
+  .mode .pack-btn.mode-hint-pulse { animation: none; }
+}
+@media (max-width: 520px) {
+  .mode { gap: 6px; }
+  .mode .pack-btn { padding: 4px 9px; font-size: 11.5px; }
+  .mode .cnt { min-width: 0; letter-spacing: 0; font-size: 10px; text-align: right; line-height: 1.25; }
+}

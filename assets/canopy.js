@@ -145,7 +145,7 @@ function setPackChip() {
   const b = $("packBtn");
   if (!b || !on) return;
   for (const n of b.childNodes) {
-    if (n.nodeType === 3 && n.nodeValue.trim() && n.nodeValue.trim() !== "TREE COVER") n.nodeValue = "TREE COVER ";
+    if (n.nodeType === 3 && n.nodeValue.trim() && n.nodeValue.trim() !== "Trees") n.nodeValue = "Trees ";
   }
   b.setAttribute("aria-label", "Tree cover mode");
 }

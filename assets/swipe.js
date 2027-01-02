@@ -164,7 +164,7 @@ function updateHUD() {
 
   if ($("packBtn")) {
     $("packBtn").innerHTML = "";
-    $("packBtn").append(document.createTextNode((currentPack ? currentPack.name : "Gulf Coast") + " "));
+    $("packBtn").append(document.createTextNode(modeDisplayName() + " "));
     const caret = document.createElement("span");
     caret.className = "pack-caret";
     caret.setAttribute("aria-hidden", "true");
@@ -1257,6 +1257,63 @@ function closePackPicker() {
   if (packReturnFocus && packReturnFocus.focus) packReturnFocus.focus();
 }
 if ($("packBtn")) $("packBtn").onclick = openPackPicker;
+
+// Show the current mode on the existing picker button, including robot mode.
+function syncModeButton() {
+  const b = $("packBtn");
+  if (!b) return;
+  const name = modeDisplayName();
+  for (const n of b.childNodes) {
+    if (n.nodeType === 3 && n.nodeValue.trim() && n.nodeValue.trim() !== name) n.nodeValue = name + " ";
+  }
+  const label = "MODE: " + name + ". Switch modes";
+  if (b.getAttribute("aria-label") !== label) b.setAttribute("aria-label", label);
+}
+if ($("packBtn")) {
+  new MutationObserver(syncModeButton).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  new MutationObserver(syncModeButton).observe($("packBtn"), { childList: true, characterData: true, subtree: true });
+  syncModeButton();
+
+  // One-time, non-blocking hint for first-time visitors.
+  const HINT_KEY = "ae:swipe:modeHintSeen";
+  let seen = false;
+  try { seen = localStorage.getItem(HINT_KEY) === "1"; } catch (e) {}
+  if (!seen) {
+    const b = $("packBtn");
+    const hint = document.createElement("div");
+    hint.id = "modeHint";
+    hint.className = "mode-hint";
+    hint.setAttribute("role", "status");
+    hint.textContent = "Tap to switch modes";
+    b.parentElement.appendChild(hint);
+    b.classList.add("mode-hint-pulse");
+    try { localStorage.setItem(HINT_KEY, "1"); } catch (e) {}
+    let timer = null;
+    const dismiss = e => {
+      if (e && e.type === "keydown") {
+        const target = e.target;
+        if (!(target === b && (e.key === "Enter" || e.key === " "))) return;
+      }
+      hint.remove();
+      b.classList.remove("mode-hint-pulse");
+      clearTimeout(timer);
+      document.removeEventListener("pointerdown", dismiss, true);
+      document.removeEventListener("click", dismiss, true);
+      document.removeEventListener("keydown", dismiss, true);
+    };
+    document.addEventListener("pointerdown", dismiss, true);
+    document.addEventListener("click", dismiss, true);
+    document.addEventListener("keydown", dismiss, true);
+    timer = setTimeout(() => dismiss(), 5000);
+  }
+}
+function modeDisplayName() {
+  const c = document.body.classList;
+  if (c.contains("hurr-mode")) return "Hurricanes";
+  if (c.contains("canopy-mode")) return "Trees";
+  if (c.contains("robot-mode")) return "Robot missed";
+  return "Map check";
+}
 if ($("closePackBtn")) $("closePackBtn").onclick = closePackPicker;
 if ($("packModal")) $("packModal").addEventListener("click", e => { if (e.target === $("packModal")) closePackPicker(); });
 document.addEventListener("keydown", e => {

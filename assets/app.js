@@ -194,7 +194,7 @@ function bonusHTML() {
 function swipeEntryHTML() {
   const on = !!(C.SWIPE_ENABLED || qs.get("swipe") === "1");
   if (EMBED || !on) return "";
-  return `<a class="bonusbar swipebar" id="homeswipe" href="swipe.html"><b>Swipe mode · Map check</b><span>Does the map match the photo? Swipe to answer.</span></a>`;
+  return `<a class="bonusbar swipebar" id="homeswipe" href="swipe.html"><b>More ways to play</b><span>Map check · Robot missed · Trees · Hurricanes</span></a>`;
 }
 const dayPage = ds => `${SITE}p/${ds}.html`;
 
@@ -628,7 +628,7 @@ function keepHTML() {
   return `<div class="keep" id="keep"><h3 class="kicker">Keep playing</h3><div class="row keepbtns">
     ${hasY ? `<a class="btn" id="playyday" href="?date=${y}" target="_self">▶ Play yesterday · #${dayNum(y)}${ys != null ? ` <small>· ${ys}</small>` : ""}</a>` : ""}
     ${HID.length ? `<a class="btn" id="keephidden" href="hidden.html">🛰 Hidden · LiDAR bonus</a>` : ""}
-    ${swipeOn ? `<a class="btn" id="keepswipe" href="swipe.html">◫ Keep swiping · Map check</a>` : ""}</div>
+    ${swipeOn ? `<a class="btn" id="keepswipe" href="swipe.html">◫ Keep swiping · Map check, robots, trees, hurricanes</a>` : ""}</div>
     ${past ? `<div class="keepline"><span class="dim small">Practice by difficulty</span><div class="seg">${["easy", "medium", "hard"].map(t => `<a href="${esc(q(t))}" target="_self">${TIER_NAME[t]}</a>`).join("")}</div></div>` : ""}</div>`;
 }
 
