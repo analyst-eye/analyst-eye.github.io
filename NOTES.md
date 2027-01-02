@@ -114,3 +114,11 @@ Green when: Undo removes the last pin or X; type list includes pier; wrong box s
 - [x] R1 Undo, scrollable type sheet, Wrong box label. Building is stored on the pin tap.
 - [x] R2 worker feature_type from assets/robot-feature-types.json; migration 0006.
 - [x] R3 vitest 19/19; HTTP 50/50; feature HTTP 4/4; headless 10/10; picker 36/36; robot UI 20/20; switches 12/12 at 390 and 1280.
+
+## Robot pin upsert and undo retract (Jan 2, 2027)
+Green when: one stored row per pin after a type change; non-legacy types store label other; undo sets retracted=1 on that client's row only; exports exclude retracted rows; local tests pass. Local commit only. No push, no deploy, no remote migration.
+- [x] P0 worktree /workspace/ae-robot-fix, branch robot-fix, off origin/main 356b89c.
+- [x] P1 read-only remote count: robot_labels has 2 rows, 0 duplicate miss groups. Migration worker/migrations/0007_robot_pin_upsert.sql adds retracted default 0, dedupes misses keeping the newest id, corrects label building to other only when feature_type is a non-legacy type, drops uq_robot_miss, and adds uq_robot_miss_spot on (client_hash, day, tile_id, px, py) WHERE kind='miss'. Older rows whose feature_type defaulted to building while label is a legacy choice are left alone.
+- [x] P2 /robot-label upserts a miss and maps label from feature_type. A legacy label sent without feature_type (water, road, tower, other) is kept. Retract sets retracted=1 only for the same client_hash, day, tile and px/py, or box_id for wrong_box. Retracts and updates of an existing pin do not spend the daily label budget. Client sends are chained so undo cannot arrive before the pin insert. robot-missed.js cache v=7.
+- [x] P3 exports: D1_DEPLOY.md says to select robot_labels WHERE retracted = 0. No scoring script reads robot_labels. The browser export already omits undone pins.
+- [x] P4 vitest 26/26 (19 existing + 7 new); HTTP 50/50; feature HTTP 4/4; pin HTTP 6/6; headless existing 10/10; picker 36/36; robot UI 20/20; switches 12/12 at 390 and 1280; local D1 browser pin-pier-undo 10/10 at 390 and 1280.

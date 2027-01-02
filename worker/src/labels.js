@@ -77,17 +77,19 @@ export function validateRobot(b, now, robotManifest = defaultRobotManifest) {
   if (!Object.prototype.hasOwnProperty.call(robotManifest, b.tile_id)) return "unknown tile_id";
   if (!ROBOT_PACKS.has(b.pack)) return "invalid pack";
   if (robotManifest[b.tile_id] !== b.pack) return "pack does not match tile_id";
-  if (!ROBOT_LABELS.has(b.label)) return "invalid label";
+  if (b.action !== undefined && b.action !== null && b.action !== "retract") return "invalid action";
+  const retract = b.action === "retract";
+  if (!retract && !ROBOT_LABELS.has(b.label)) return "invalid label";
   let feature = "building";
   if (b.feature_type !== undefined && b.feature_type !== null && b.feature_type !== "") {
     if (typeof b.feature_type !== "string" || b.feature_type.length > 32) return "invalid feature_type";
     if (!ROBOT_FEATURE_TYPES.has(b.feature_type)) return "invalid feature_type";
     feature = b.feature_type;
-  } else if (typeof b.label === "string" && ROBOT_FEATURE_TYPES.has(b.label)) {
+  } else if (typeof b.label === "string" && (ROBOT_FEATURE_TYPES.has(b.label) || ROBOT_LABELS.has(b.label))) {
     feature = b.label;
   }
   if (!inRange(b.px, 0, 640) || !inRange(b.py, 0, 640)) return "px/py out of range";
-  if (!inRange(b.lat, -90, 90) || !inRange(b.lon, -180, 180)) return "lat/lon out of range";
+  if (!retract && (!inRange(b.lat, -90, 90) || !inRange(b.lon, -180, 180))) return "lat/lon out of range";
   let box = null;
   if (b.kind === "wrong_box") {
     if (typeof b.box_id !== "string" || !BOX_RE.test(b.box_id)) return "wrong_box needs box_id";
@@ -101,8 +103,11 @@ export function validateRobot(b, now, robotManifest = defaultRobotManifest) {
     mv = b.model_version;
   }
   if (!validDay(b.day, now)) return "invalid day";
+  const legacy = new Set(["building", "water", "road", "tower", "other"]);
+  const mappedLabel = legacy.has(feature) ? feature : "other";
   return {
-    kind: b.kind, tile_id: b.tile_id, pack: b.pack, label: b.label, feature_type: feature,
+    action: retract ? "retract" : "store",
+    kind: b.kind, tile_id: b.tile_id, pack: b.pack, label: retract ? (b.label || "building") : mappedLabel, feature_type: feature,
     px: round1(b.px), py: round1(b.py), lat: round6(b.lat), lon: round6(b.lon),
     box_id: box, model_version: mv, day: b.day,
   };
@@ -267,8 +272,14 @@ export function isLabelRoute(pathname) {
 
 const INSERTS = {
   robot_labels: {
-    sql: `INSERT OR IGNORE INTO robot_labels (kind, tile_id, pack, label, feature_type, px, py, lat, lon, box_id, model_version, day, client_hash)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    sql: `INSERT INTO robot_labels (kind, tile_id, pack, label, feature_type, px, py, lat, lon, box_id, model_version, day, client_hash, retracted)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0)
+          ON CONFLICT(client_hash, day, tile_id, px, py) WHERE kind = 'miss'
+          DO UPDATE SET feature_type = excluded.feature_type, label = excluded.label, retracted = 0`,
+    wrongSql: `INSERT INTO robot_labels (kind, tile_id, pack, label, feature_type, px, py, lat, lon, box_id, model_version, day, client_hash, retracted)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0)
+          ON CONFLICT(client_hash, day, tile_id, box_id) WHERE kind = 'wrong_box'
+          DO UPDATE SET retracted = 0`,
     vals: (v, h) => [v.kind, v.tile_id, v.pack, v.label, v.feature_type || "building", v.px, v.py, v.lat, v.lon, v.box_id, v.model_version, v.day, h],
   },
   canopy_votes: {
@@ -326,9 +337,32 @@ export async function handleLabel(request, env, allowedOrigin, jsonResp) {
   const ins = INSERTS[route.table];
 
   try {
-    // Duplicate from the same client + item + day: acknowledge without writing.
-    const dup = await findDuplicate(env, route.table, v, hash);
-    if (dup) return jsonResp({ ok: true, stored: false, duplicate: true }, 200, allowedOrigin);
+    if (route.table === "robot_labels" && v.action === "retract") {
+      let rsql, rargs;
+      if (v.kind === "miss") {
+        rsql = "UPDATE robot_labels SET retracted = 1 WHERE client_hash = ? AND day = ? AND kind = 'miss' AND tile_id = ? AND px = ? AND py = ? AND retracted = 0";
+        rargs = [hash, v.day, v.tile_id, v.px, v.py];
+      } else {
+        rsql = "UPDATE robot_labels SET retracted = 1 WHERE client_hash = ? AND day = ? AND kind = 'wrong_box' AND tile_id = ? AND box_id = ? AND retracted = 0";
+        rargs = [hash, v.day, v.tile_id, v.box_id];
+      }
+      const rres = await env.DB.prepare(rsql).bind(...rargs).run();
+      const rchanged = Number(rres?.meta?.changes ?? 0);
+      return jsonResp({ ok: true, retracted: rchanged > 0 }, 200, allowedOrigin);
+    }
+
+    // Same client, same pin: update the existing row and do not spend the daily budget again.
+    if (route.table === "robot_labels") {
+      const existing = await findDuplicate(env, route.table, v, hash);
+      if (existing) {
+        const usql = v.kind === "miss" ? ins.sql : ins.wrongSql;
+        await env.DB.prepare(usql).bind(...ins.vals(v, hash)).run();
+        return jsonResp({ ok: true, stored: true, updated: true }, 200, allowedOrigin);
+      }
+    } else {
+      const dup = await findDuplicate(env, route.table, v, hash);
+      if (dup) return jsonResp({ ok: true, stored: false, duplicate: true }, 200, allowedOrigin);
+    }
 
     // Fast read-only cap check (0 writes when already at cap).
     const budget = await env.DB.prepare("SELECT writes FROM label_write_budget WHERE utc_day = ?").bind(utcDay).first();
@@ -343,7 +377,8 @@ export async function handleLabel(request, env, allowedOrigin, jsonResp) {
       return jsonResp({ error: "Daily label limit reached" }, 429, allowedOrigin);
     }
 
-    const res = await env.DB.prepare(ins.sql).bind(...ins.vals(v, hash)).run();
+    const writeSql = route.table === "robot_labels" ? (v.kind === "miss" ? ins.sql : ins.wrongSql) : ins.sql;
+    const res = await env.DB.prepare(writeSql).bind(...ins.vals(v, hash)).run();
     const changed = Number(res?.meta?.changes ?? 0);
     if (!changed) return jsonResp({ ok: true, stored: false, duplicate: true }, 200, allowedOrigin);
 
@@ -358,8 +393,8 @@ async function findDuplicate(env, table, v, hash) {
   let sql, args;
   if (table === "robot_labels") {
     if (v.kind === "miss") {
-      sql = "SELECT 1 AS x FROM robot_labels WHERE client_hash = ? AND day = ? AND kind = 'miss' AND tile_id = ? AND label = ? AND px = ? AND py = ? LIMIT 1";
-      args = [hash, v.day, v.tile_id, v.label, v.px, v.py];
+      sql = "SELECT 1 AS x FROM robot_labels WHERE client_hash = ? AND day = ? AND kind = 'miss' AND tile_id = ? AND px = ? AND py = ? LIMIT 1";
+      args = [hash, v.day, v.tile_id, v.px, v.py];
     } else {
       sql = "SELECT 1 AS x FROM robot_labels WHERE client_hash = ? AND day = ? AND kind = 'wrong_box' AND tile_id = ? AND box_id = ? LIMIT 1";
       args = [hash, v.day, v.tile_id, v.box_id];

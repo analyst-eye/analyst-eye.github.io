@@ -90,6 +90,17 @@ npx wrangler d1 execute analyst-eye-swipe --remote --json \
 npx wrangler d1 execute analyst-eye-swipe --remote --command "SELECT 'robot' t, COUNT(*) n FROM robot_labels UNION ALL SELECT 'canopy', COUNT(*) FROM canopy_votes UNION ALL SELECT 'hurricane', COUNT(*) FROM hurricane_labels"
 ```
 
+
+Robot rows with retracted = 1 are undone pins. Exports and any scoring of robot labels must exclude them.
+wrangler d1 export cannot filter rows, so use this query instead of the robot_labels table export:
+
+npx wrangler d1 execute analyst-eye-swipe --remote --json --command "SELECT * FROM robot_labels WHERE retracted = 0" > ./label-exports/robot_labels_active.json
+
+Count active robot rows with:
+npx wrangler d1 execute analyst-eye-swipe --remote --command "SELECT COUNT(*) n FROM robot_labels WHERE retracted = 0"
+
+No scoring script in this repo reads robot_labels. The browser export in assets/robot-missed.js writes only pins still on the device, and undo removes those locally.
+
 Note: `d1 export` reads every exported row, which counts toward the 5,000,000 rows read/day free limit. Fine at this scale.
 
 ## Rollback

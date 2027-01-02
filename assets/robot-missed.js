@@ -46,18 +46,30 @@ function apiBase() {
   const c = window.AE_CONFIG || {};
   return typeof c.SWIPE_API_URL === "string" ? c.SWIPE_API_URL.replace(/\/$/, "") : "";
 }
+let labelChain = Promise.resolve();
 function sendLabel(path, payload) {
   const base = apiBase();
   if (!base) return;
-  try {
-    fetch(base + path, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-      credentials: "omit",
-      keepalive: true
-    }).catch(() => {});
-  } catch (e) {}
+  // Keep pin, type change, and undo in send order so a retract cannot land before its insert.
+  labelChain = labelChain.then(() => fetch(base + path, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+    credentials: "omit",
+    keepalive: true
+  })).catch(() => {});
+}
+function retractLabel(rec) {
+  sendLabel("/robot-label", {
+    action: "retract",
+    kind: rec.kind,
+    tile_id: rec.tile_id,
+    pack: rec.pack,
+    px: rec.px,
+    py: rec.py,
+    box_id: rec.kind === "wrong_box" ? rec.box_id : null,
+    day: rec.day
+  });
 }
 
 function today() {
@@ -411,7 +423,7 @@ function chooseType(type) {
   const rec = d.records.find(r => r.kind === "miss" && r.tile_id === editing.tile_id && r.px === editing.px && r.py === editing.py);
   if (!rec) { hideMenu(); return; }
   rec.feature_type = type;
-  rec.label = ["building", "water", "road", "tower", "other"].includes(type) ? type : "building";
+  rec.label = ["building", "water", "road", "tower", "other"].includes(type) ? type : "other";
   saveData(d);
   sendLabel("/robot-label", rec);
   shownPin = rec;
@@ -425,7 +437,9 @@ function undoLast() {
   const d = loadData();
   for (let i = d.records.length - 1; i >= 0; i--) {
     if (d.records[i].tile_id === card.id) {
+      const gone = d.records[i];
       d.records.splice(i, 1);
+      retractLabel(gone);
       break;
     }
   }
@@ -462,7 +476,11 @@ function commitPin(label) {
 function toggleWrong(b) {
   const d = loadData();
   const i = d.records.findIndex(r => r.kind === "wrong_box" && r.tile_id === card.id && r.box_id === b[0]);
-  if (i >= 0) { d.records.splice(i, 1); }
+  if (i >= 0) {
+    const gone = d.records[i];
+    d.records.splice(i, 1);
+    retractLabel(gone);
+  }
   else {
     const cx = (b[1] + b[3]) / 2, cy = (b[2] + b[4]) / 2;
     const [lat, lon] = toLatLon(card, cx, cy);
